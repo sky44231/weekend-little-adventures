@@ -1,0 +1,23 @@
+name: 來源可讀性稽核
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'requests>=2.32,<3'
+      - run: python audit.py
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-audit
+          path: source-audit.json
+      - name: 驗收 182 個直接來源
+        run: python -c "import json; d=json.load(open('source-audit.json')); assert d['host_count'] == d['readable_hosts'] and d['host_count'] >= 182, d['status_counts']"
