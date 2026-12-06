@@ -1,5 +1,13 @@
 name: 來源可讀性稽核
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audit.yml'
+      - 'research/**'
+      - 'sources.py'
+      - 'page_reader.py'
+      - 'audit.py'
 permissions:
   contents: read
 jobs:
