@@ -1,0 +1,46 @@
+{
+  "https://www.chimeimuseum.org/": [
+    "https://www.chimeimuseum.org/event"
+  ],
+  "https://www.tnpl.tn.edu.tw/": [
+    "https://www.tnpl.tn.edu.tw/u4659524864856330454/n1?d=5178532693137851426",
+    "https://www.tnpl.tn.edu.tw/u5623037360385286938/n1KID"
+  ],
+  "https://swcoast-nsa.gov.tw/": [
+    "https://www.swcoast-nsa.gov.tw/zh-tw/news",
+    "https://www.swcoast-nsa.gov.tw/zh-tw/news?category=news"
+  ],
+  "https://www.beclass.com/": [
+    "https://www.beclass.com/default.php?name=ShowList"
+  ],
+  "https://www.evergreen-hotels.com/": [
+    "https://www.evergreen-hotels.com/chain2/offer/index.jsp",
+    "https://www.evergreen-hotels.com/servlet/WUF1_ControllerServlet.do?action=VIEW_LIST&func=INDEX&lang=zh-TW&menu=CHAIN2_OFFER"
+  ],
+  "https://www.joye.com.tw/": [
+    "https://www.joye.com.tw/index/news.php",
+    "https://www.joye.com.tw/index/news.php?PKey=2"
+  ],
+  "https://ptc.familyedu.moe.gov.tw/": [
+    "https://ptc.familyedu.moe.gov.tw/fileRename.aspx?fid=131035&kid=1&site_id=19&uid=3463#page=1",
+    "https://ptc.familyedu.moe.gov.tw/fileRename.aspx?fid=41676&kid=2&site_id=19&uid=3454#page=1"
+  ],
+  "https://www.ktnp.gov.tw/": [
+    "https://www.ktnp.gov.tw/Calendar_List.aspx?n=3DFC33E1B00D3FC7&sms=36A0BB334ECB4011"
+  ],
+  "https://www.twglobalmall.com/": [
+    "https://www.twglobalmall.com/branch_service/2/course",
+    "https://www.twglobalmall.com/page_list/0/new"
+  ],
+  "https://www.dream-mall.com.tw/": [
+    "https://www.dream-mall.com.tw/news",
+    "https://www.dream-mall.com.tw/news/p/sharingflower"
+  ],
+  "https://www.khhmarriott.com/": [
+    "https://www.khhmarriott.com/News/List"
+  ],
+  "https://www.sogo.com.tw/kh/": [
+    "https://www.sogo.com.tw/promotion/",
+    "https://www.sogo.com.tw/edm/EDM1796195911189"
+  ]
+}
