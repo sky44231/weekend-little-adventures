@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週末小探險｜南高屏親子活動試用版</title>
+<meta name="description" content="用大圖卡探索台南、高雄、屏東的週末親子活動。">
+<style>
+:root{color-scheme:light;--paper:#f9f6ea;--card:#fffff8;--green:#1f5e48;--ink:#15372c;--muted:#4d6257;--line:#d8ddca;--amber:#ffdb76;--soft:#e7efdd;font:100%/1.55 system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}.wrap{max-width:1080px;width:calc(100% - 32px);margin:auto}.sitebar{background:var(--card);border-bottom:1px solid var(--line)}.bar{display:flex;min-height:64px;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.15rem;font-weight:850}.spark{color:var(--green);background:var(--amber);border-radius:8px;padding:2px 6px}.regions{color:var(--muted);font-size:.9rem}.intro{padding:32px 0 12px}.eyebrow{color:var(--green);font-weight:800;margin:0}.intro h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1.15;margin:4px 0 14px;letter-spacing:-.05em}.status,.week{color:var(--muted);margin:4px 0 0}.hero{margin:8px auto 28px;max-width:760px}.hero img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 3px 12px #113c2615}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.result-head h2{font-size:1.4rem;margin:0}.result-head select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:5px 10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 3px 8px #113c2610;padding:17px}.card h3{font-size:1.23rem;line-height:1.35;margin:7px 0 11px;overflow-wrap:anywhere}.city{align-self:flex-start;background:var(--amber);padding:2px 10px;border-radius:999px;font-size:.9rem;font-weight:750}.facts{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px}.facts p,.summary{margin:0}.facts span{color:var(--green);font-weight:750;margin-right:.45em}.summary{color:var(--muted);margin-top:12px}.card ul{margin:7px 0 12px;padding-left:1.3em}.card a{align-self:flex-start;margin-top:auto;padding-top:8px;font-weight:750;color:var(--green);text-underline-offset:3px}.empty{padding:15px;background:var(--soft);border-radius:12px}footer{margin:28px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.grid{grid-template-columns:1fr}.intro{padding-top:24px}.bar{min-height:56px}}
+</style>
+</head>
+<body>
+<header class="sitebar"><div class="wrap bar"><span class="brand"><span class="spark" aria-hidden="true">✦</span> 週末小探險</span><span class="regions">台南・高雄・屏東</span></div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="main-title">
+<p class="eyebrow">南高屏限定 · 親子週末提案</p>
+<h1 id="main-title">這週末去哪玩？</h1>
+<p id="week" class="week" hidden></p>
+<p id="status" class="status" role="status">正在載入最新週末情報...</p>
+</section>
+<section class="hero" aria-label="最新週末圖卡" id="hero" hidden>
+<img id="latest-card" alt="本週末親子活動資訊圖卡">
+</section>
+<section aria-labelledby="results-title">
+<div class="result-head"><h2 id="results-title">週末親子活動</h2>
+<label>地區 <select id="city"><option value="">全部地區</option><option>台南</option><option>高雄</option><option>屏東</option></select></label></div>
+<div id="cards" class="grid">
+<article class="card"><span class="city">台南</span><h3>台江文化中心・親子活動</h3><p class="summary">可查圖書館繪本與電影放映公告。</p><a href="https://tkcc.tnc.gov.tw/" target="_blank" rel="noopener noreferrer">查看場館公告</a></article>
+<article class="card"><span class="city">高雄</span><h3>衛武營・親子節目</h3><p class="summary">可查親子表演與北廣場活動。</p><a href="https://www.npac-weiwuying.org/" target="_blank" rel="noopener noreferrer">查看場館公告</a></article>
+<article class="card"><span class="city">屏東</span><h3>屏東縣立圖書館・親子共讀</h3><p class="summary">可查說故事、親子手作與報名消息。</p><a href="https://www.cultural.pthg.gov.tw/library/" target="_blank" rel="noopener noreferrer">查看場館公告</a></article>
+</div>
+<p id="empty" class="empty" hidden>這個地區目前沒有符合的活動。</p>
+</section>
+<footer>活動場次及報名以主辦方最新公告為準。</footer>
+</main>
+<noscript><div class="wrap">請啟用 JavaScript 以讀取最新資訊，或查閱上方場館公告。</div></noscript>
+<script>
+"use strict";
+// 放到原網站時，把空字串改成你的 GitHub Pages 專案根網址（保留尾端 /）。
+// 放在本專案自己的 GitHub Pages 時，留空就會讀取同一目錄的固定網址。
+const PAGES_BASE = ""; // 例如 https://YOUR-ACCOUNT.github.io/YOUR-REPO/
+const base = PAGES_BASE || new URL("./", window.location.href).href;
+const node = (tag, value = "", className = "") => {
+  const item = document.createElement(tag);
+  if (value) item.textContent = value;
+  if (className) item.className = className;
+  return item;
+};
+const status = document.getElementById("status");
+const cards = document.getElementById("cards");
+const city = document.getElementById("city");
+const week = document.getElementById("week");
+const empty = document.getElementById("empty");
+const fallback = [...cards.children];
+let events = null;
+const allowedCities = new Set(["台南", "高雄", "屏東"]);
+
+function sourceLink(value) {
+  try {
+    const url = new URL(value);
+    if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) return url.href;
+  } catch { return null; }
+  return null;
+}
+function makeCard(event) {
+  const card = node("article", "", "card");
+  const facts = node("div", "", "facts");
+  for (const [label, value] of [["日期", event.date_label || event.date], ["地點", event.location]]) {
+    const line = node("p");
+    line.append(node("span", label), document.createTextNode(value));
+    facts.append(line);
+  }
+  card.append(node("span", event.city, "city"), node("h3", event.title), facts);
+  if (event.summary) card.append(node("p", event.summary, "summary"));
+  if (event.highlights.length) {
+    const list = node("ul");
+    for (const line of event.highlights.slice(0, 3)) list.append(node("li", line));
+    card.append(list);
+  }
+  const source = node("a", "查看原始公告");
+  source.href = sourceLink(event.source_url);
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  card.append(source);
+  return card;
+}
+function render() {
+  const matches = events
+    ? events.filter(event => !city.value || event.city === city.value).map(makeCard)
+    : fallback.filter(card => !city.value || card.querySelector(".city").textContent === city.value);
+  cards.replaceChildren(...matches);
+  empty.hidden = matches.length !== 0;
+}
+city.addEventListener("change", render);
+
+async function load() {
+  try {
+    const dataUrl = new URL("data.json", base);
+    const response = await fetch(dataUrl, { cache: "no-store", signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error("資料讀取失敗");
+    const data = await response.json();
+    const isDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+    if (data.schema_version !== 1 || !Array.isArray(data.events) ||
+        !isDate(data.weekend_start) || !isDate(data.weekend_end) ||
+        !data.events.every(event => event && allowedCities.has(event.city) &&
+          ["title", "date_label", "location", "summary"].every(key => typeof event[key] === "string") &&
+          isDate(event.date) && Array.isArray(event.highlights) &&
+          event.highlights.every(line => typeof line === "string") && sourceLink(event.source_url))) {
+      throw new Error("資料格式錯誤");
+    }
+    events = data.events;
+    week.textContent = data.weekend_start + " 至 " + data.weekend_end;
+    week.hidden = false;
+    status.textContent = events.length ? "" : "本次未找到可確認的週末活動。";
+    status.hidden = Boolean(events.length);
+    render();
+
+    const image = document.getElementById("latest-card");
+    const hero = document.getElementById("hero");
+    image.addEventListener("load", () => { hero.hidden = false; }, { once: true });
+    image.addEventListener("error", () => {
+      hero.hidden = true;
+      status.hidden = false;
+      status.textContent = [status.textContent, "圖卡暫時無法載入。"].filter(Boolean).join(" ");
+    }, { once: true });
+    const imageUrl = new URL("latest_card.png", base);
+    image.src = `${imageUrl.href}?t=${Date.now()}`;
+  } catch {
+    status.hidden = false;
+    status.textContent = "暫時無法取得最新週末情報，以下是場館公告入口。";
+    render();
+  }
+}
+load();
+</script>
+</body>
+</html>
