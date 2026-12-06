@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><title>週末小探險</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ea;color:#15372c;font:26px/1.45 "Noto Sans CJK TC",sans-serif}
+main{height:100vh;padding:45px 56px;overflow:hidden;display:flex;flex-direction:column;gap:22px;border-top:14px solid #1f5e48}
+header{display:flex;align-items:end;justify-content:space-between;gap:30px}h1{font-size:70px;line-height:1.12;margin:0;letter-spacing:-.06em}.dates{font-size:20px;margin:0;color:#365a49;white-space:nowrap}
+.cards{display:grid;gap:14px}.wide .cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.wide h1{font-size:58px}.wide main{padding:28px 42px;gap:16px}
+article{padding:15px 22px;background:#fffff8;border:2px solid #d8ddca;border-radius:19px;min-width:0}.city{display:inline-block;padding:1px 11px;background:#ffdb76;border-radius:99px;font-size:17px;font-weight:700}
+h2{font-size:30px;line-height:1.25;margin:6px 0;overflow-wrap:anywhere}.wide h2{font-size:25px}.meta{color:#315b49;font-size:20px;margin:0}.wide .meta{font-size:17px}
+ul{margin:6px 0 0;padding-left:1.45em;font-size:19px}.wide ul{font-size:17px}footer{margin-top:auto;font-size:18px;color:#365a49}
+</style>
+<body{% if wide %} class="wide"{% endif %}><main>
+<header><h1>週末小探險</h1><p class="dates">{{ payload.weekend_start }} 至 {{ payload.weekend_end }}</p></header>
+<div class="cards">
+{% for event in featured %}
+<article><span class="city">{{ event.city }}</span><h2>{{ event.title }}</h2>
+<p class="meta">{{ event.date_label or event.date }}<br>{{ event.location }}</p>
+{% if event.highlights %}<ul>{% for line in event.highlights %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+</article>
+{% else %}
+<p>本次未找到可確認的週末活動。</p>
+{% endfor %}
+</div>
+<footer>台南・高雄・屏東｜出發前請查主辦方最新公告</footer>
+</main></body></html>
