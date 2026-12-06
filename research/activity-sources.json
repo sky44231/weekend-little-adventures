@@ -1,0 +1,1825 @@
+{
+  "timezone": "Asia/Taipei",
+  "columns": [
+    "縣市",
+    "日期時間",
+    "活動名稱",
+    "地點",
+    "適合年齡",
+    "費用",
+    "報名連結"
+  ],
+  "instructions": "依指定縣市與台灣時間日期聯網搜尋，台南、高雄、屏東優先使用 sources 內對應縣市的清單。以名稱區分共用網域的場館，以名稱、地區和日期搜尋未提供網址的來源。查公開 Facebook、Instagram、Threads 及地方公告。只收與日期重疊、適合 0–12 歲任一階段的限時活動（含遊行、農作、手繪、展覽、市集）。跨來源去重，以主辦公告或正式報名頁核對。未知明示，免報名須查證，可附活動公告。",
+  "sources": {
+    "台南": [
+      {
+        "id": 1,
+        "category": "週末活動與媒體",
+        "name": "台南意向",
+        "url": "https://www.tainanoutlook.com/"
+      },
+      {
+        "id": 2,
+        "category": "週末活動與媒體",
+        "name": "台南旅遊網（觀旅局）",
+        "url": "https://www.twtainan.net/"
+      },
+      {
+        "id": 3,
+        "category": "週末活動與媒體",
+        "name": "台南美食地圖",
+        "url": "https://foodintainan.com.tw/"
+      },
+      {
+        "id": 4,
+        "category": "週末活動與媒體",
+        "name": "妳好南搞",
+        "url": "https://nangao.tw/"
+      },
+      {
+        "id": 5,
+        "category": "週末活動與媒體",
+        "name": "熱血玩台南",
+        "url": "https://decing.tw/"
+      },
+      {
+        "id": 6,
+        "category": "週末活動與媒體",
+        "name": "懷陞足跡",
+        "url": "https://hsuan.tw/"
+      },
+      {
+        "id": 7,
+        "category": "週末活動與媒體",
+        "name": "媽媽經（台南專區）",
+        "url": "https://mamaclub.com/"
+      },
+      {
+        "id": 8,
+        "category": "週末活動與媒體",
+        "name": "親子天下（活動情報）",
+        "url": "https://www.parenting.com.tw/"
+      },
+      {
+        "id": 9,
+        "category": "親子館、社福與教育",
+        "name": "臺南市育兒資源網",
+        "url": "https://childcare.tainan.gov.tw/"
+      },
+      {
+        "id": 10,
+        "category": "親子館、社福與教育",
+        "name": "臺南市政府社會局",
+        "url": "https://sab.tainan.gov.tw/"
+      },
+      {
+        "id": 11,
+        "category": "親子館、社福與教育",
+        "name": "臺南市政府文化局",
+        "url": "https://culture.tainan.gov.tw/"
+      },
+      {
+        "id": 12,
+        "category": "親子館、社福與教育",
+        "name": "臺南市立圖書館",
+        "url": "https://www.tnpl.tn.edu.tw/"
+      },
+      {
+        "id": 13,
+        "category": "親子館、社福與教育",
+        "name": "文化部藝文活動平台",
+        "url": "https://event.culture.tw/"
+      },
+      {
+        "id": 14,
+        "category": "親子館、社福與教育",
+        "name": "臺南市家庭教育中心",
+        "url": "https://family.tn.edu.tw/"
+      },
+      {
+        "id": 15,
+        "category": "親子館、社福與教育",
+        "name": "臺南市環境保護局（藏金閣）",
+        "url": "https://epb2.tainan.gov.tw/"
+      },
+      {
+        "id": 16,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "國立臺灣歷史博物館",
+        "url": "https://www.nmth.gov.tw/"
+      },
+      {
+        "id": 17,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "臺南市美術館",
+        "url": "https://www.tnam.museum/"
+      },
+      {
+        "id": 18,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "奇美博物館",
+        "url": "https://www.chimeimuseum.org/"
+      },
+      {
+        "id": 19,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "臺南左鎮化石園區",
+        "url": "https://fossil.tnc.gov.tw/"
+      },
+      {
+        "id": 20,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "臺南山上花園水道博物館",
+        "url": "https://waterworks.tainan.gov.tw/"
+      },
+      {
+        "id": 21,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "蕭壠文化園區",
+        "url": "https://soulangh.tnc.gov.tw/"
+      },
+      {
+        "id": 22,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "總爺藝文中心",
+        "url": "https://tyart.tnc.gov.tw/"
+      },
+      {
+        "id": 23,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "水交社文化園區",
+        "url": "https://shueijiaoshe.tainan.gov.tw/"
+      },
+      {
+        "id": 24,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "藍晒圖文創園區",
+        "url": "https://bcp.culture.tainan.gov.tw/"
+      },
+      {
+        "id": 25,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "十鼓文創園區",
+        "url": "https://tendrum.com.tw/"
+      },
+      {
+        "id": 26,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "奇美食品幸福工廠",
+        "url": "https://www.happychimei.com.tw/"
+      },
+      {
+        "id": 27,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "黑橋牌香腸博物館",
+        "url": "https://www.blackbridge.com.tw/"
+      },
+      {
+        "id": 28,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "台鉅美妝觀光工廠",
+        "url": "https://www.tjcos.com.tw/"
+      },
+      {
+        "id": 29,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "樹谷生活科學館",
+        "url": "https://www.tvsm.com.tw/"
+      },
+      {
+        "id": 30,
+        "category": "博物館、文化園區與觀光工廠",
+        "name": "南瀛天文館",
+        "url": "https://taea.tn.edu.tw/"
+      },
+      {
+        "id": 31,
+        "category": "農作、生態與戶外",
+        "name": "農業易遊網",
+        "url": "https://ezgo.ardswc.gov.tw/"
+      },
+      {
+        "id": 32,
+        "category": "農作、生態與戶外",
+        "name": "臺南市政府農業局",
+        "url": "https://agribiz.tainan.gov.tw/"
+      },
+      {
+        "id": 33,
+        "category": "農作、生態與戶外",
+        "name": "西拉雅國家風景區管理處",
+        "url": "https://www.siraya-nsa.gov.tw/"
+      },
+      {
+        "id": 34,
+        "category": "農作、生態與戶外",
+        "name": "雲嘉南濱海國家風景區管理處",
+        "url": "https://swcoast-nsa.gov.tw/"
+      },
+      {
+        "id": 35,
+        "category": "農作、生態與戶外",
+        "name": "台江國家公園管理處",
+        "url": "https://www.tjnp.gov.tw/"
+      },
+      {
+        "id": 36,
+        "category": "農作、生態與戶外",
+        "name": "走馬瀨農場",
+        "url": "https://www.farm.com.tw/"
+      },
+      {
+        "id": 37,
+        "category": "農作、生態與戶外",
+        "name": "大坑休閒農場",
+        "url": "https://www.idakeng.com.tw/"
+      },
+      {
+        "id": 38,
+        "category": "農作、生態與戶外",
+        "name": "仙湖休閒農場",
+        "url": "https://www.senwho.com/"
+      },
+      {
+        "id": 39,
+        "category": "農作、生態與戶外",
+        "name": "七股鹽山",
+        "url": "https://cigu.tybio.com.tw/"
+      },
+      {
+        "id": 40,
+        "category": "農作、生態與戶外",
+        "name": "尖山埤渡假村",
+        "url": "https://www.chiensan.com.tw/"
+      },
+      {
+        "id": 41,
+        "category": "農作、生態與戶外",
+        "name": "頑皮世界野生動物園",
+        "url": "https://www.wanpiworldzoo.com.tw/"
+      },
+      {
+        "id": 42,
+        "category": "報名與票券",
+        "name": "BeClass 線上報名系統",
+        "url": "https://www.beclass.com/"
+      },
+      {
+        "id": 43,
+        "category": "報名與票券",
+        "name": "Accupass 活動通",
+        "url": "https://www.accupass.com/"
+      },
+      {
+        "id": 44,
+        "category": "報名與票券",
+        "name": "Niceday 玩體驗",
+        "url": "https://play.niceday.tw/"
+      },
+      {
+        "id": 45,
+        "category": "報名與票券",
+        "name": "Pinkoi 體驗活動",
+        "url": "https://www.pinkoi.com/"
+      },
+      {
+        "id": 46,
+        "category": "報名與票券",
+        "name": "Klook 客路",
+        "url": "https://www.klook.com/zh-TW/"
+      },
+      {
+        "id": 47,
+        "category": "報名與票券",
+        "name": "KKday",
+        "url": "https://www.kkday.com/"
+      },
+      {
+        "id": 48,
+        "category": "報名與票券",
+        "name": "OPENTIX 兩廳院文化生活",
+        "url": "https://www.opentix.life/"
+      },
+      {
+        "id": 49,
+        "category": "演藝廳與地方文化館",
+        "name": "臺南文化中心",
+        "url": "https://www.tmcc.gov.tw/"
+      },
+      {
+        "id": 50,
+        "category": "演藝廳與地方文化館",
+        "name": "台江文化中心",
+        "url": "https://tkcc.tnc.gov.tw/"
+      },
+      {
+        "id": 51,
+        "category": "演藝廳與地方文化館",
+        "name": "新營文化中心",
+        "url": "https://xinying-culture.tainan.gov.tw/"
+      },
+      {
+        "id": 52,
+        "category": "演藝廳與地方文化館",
+        "name": "歸仁文化中心",
+        "url": "https://gueiren-culture.tainan.gov.tw/"
+      },
+      {
+        "id": 53,
+        "category": "演藝廳與地方文化館",
+        "name": "文創 PLUS 臺南創意中心",
+        "url": "https://creativetainan.culture.tainan.gov.tw/"
+      },
+      {
+        "id": 54,
+        "category": "演藝廳與地方文化館",
+        "name": "國立成功大學博物館",
+        "url": "https://museum.ncku.edu.tw/"
+      },
+      {
+        "id": 55,
+        "category": "演藝廳與地方文化館",
+        "name": "國立臺南生活美學館",
+        "url": "https://www.tncsec.gov.tw/"
+      },
+      {
+        "id": 56,
+        "category": "商場及飯店",
+        "name": "新光三越 台南新天地",
+        "url": "https://www.skm.com.tw/"
+      },
+      {
+        "id": 57,
+        "category": "商場及飯店",
+        "name": "新光三越 台南中山店",
+        "url": "https://www.skm.com.tw/"
+      },
+      {
+        "id": 58,
+        "category": "商場及飯店",
+        "name": "南紡購物中心",
+        "url": "https://www.tsrd.com.tw/"
+      },
+      {
+        "id": 59,
+        "category": "商場及飯店",
+        "name": "MITSUI OUTLET PARK 台南",
+        "url": "https://www.mitsui-shopping-park.com.tw/mop/tainan/tw/news_list.html?type=7"
+      },
+      {
+        "id": 60,
+        "category": "商場及飯店",
+        "name": "FOCUS 時尚流行館",
+        "url": "https://www.focus-square.com.tw/"
+      },
+      {
+        "id": 61,
+        "category": "商場及飯店",
+        "name": "林百貨 HAYASHI",
+        "url": "https://www.hayashi.com.tw/"
+      },
+      {
+        "id": 62,
+        "category": "商場及飯店",
+        "name": "台南晶英酒店",
+        "url": "https://tainan.silksplace.com/"
+      },
+      {
+        "id": 63,
+        "category": "商場及飯店",
+        "name": "和逸飯店 台南西門館",
+        "url": "https://hotelcozzi.com/"
+      },
+      {
+        "id": 64,
+        "category": "商場及飯店",
+        "name": "台南遠東香格里拉",
+        "url": "https://www.shangri-la.com/tc/tainan/fareasternplazashangrila/"
+      },
+      {
+        "id": 65,
+        "category": "商場及飯店",
+        "name": "台糖長榮酒店（台南）",
+        "url": "https://www.evergreen-hotels.com/"
+      },
+      {
+        "id": 66,
+        "category": "商場及飯店",
+        "name": "桂田酒店",
+        "url": "https://www.queenaplaza.com/"
+      },
+      {
+        "id": 67,
+        "category": "手作與烘焙",
+        "name": "卓也藍染（藍晒圖）",
+        "url": "https://www.joye.com.tw/"
+      },
+      {
+        "id": 68,
+        "category": "手作與烘焙",
+        "name": "廣富號手製帆布包",
+        "url": "https://www.gfh1995.com/"
+      },
+      {
+        "id": 69,
+        "category": "手作與烘焙",
+        "name": "起士公爵（烘焙DIY）",
+        "url": "https://www.cheeseduke.com.tw/"
+      },
+      {
+        "id": 70,
+        "category": "手作與烘焙",
+        "name": "亞尼克（親子DIY）",
+        "url": "https://www.yannick.com.tw/"
+      },
+      {
+        "id": 71,
+        "category": "手作與烘焙",
+        "name": "Funsiamo 玩美烘焙體驗",
+        "url": "https://www.funsiamo.com/"
+      },
+      {
+        "id": 72,
+        "category": "手作與烘焙",
+        "name": "木匠兄妹木工房",
+        "url": "https://www.carpenter.com.tw/"
+      },
+      {
+        "id": 73,
+        "category": "手作與烘焙",
+        "name": "原印臺南 IMPRINT TAINAN",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 74,
+        "category": "手作與烘焙",
+        "name": "又又美 FotoShop",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 75,
+        "category": "手作與烘焙",
+        "name": "小房子書舖",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 76,
+        "category": "農會與農漁體驗",
+        "name": "官田區農會（菱角節）",
+        "search": "公開網站及社群關鍵字",
+        "url": "https://fae.moa.gov.tw/theme_data.php?id=423&theme=field"
+      },
+      {
+        "id": 77,
+        "category": "農會與農漁體驗",
+        "name": "麻豆區農會（文旦節）",
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.madou.org.tw/"
+      },
+      {
+        "id": 78,
+        "category": "農會與農漁體驗",
+        "name": "新化區農會（種苗節）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 79,
+        "category": "農會與農漁體驗",
+        "name": "善化區農會（草莓季）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 80,
+        "category": "農會與農漁體驗",
+        "name": "下營區農會（桑椹季）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 81,
+        "category": "農會與農漁體驗",
+        "name": "七股區農會（海鮮節）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 82,
+        "category": "農會與農漁體驗",
+        "name": "將軍區農會（紅蘿蔔木棉道）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 83,
+        "category": "農會與農漁體驗",
+        "name": "後壁區農會（菁寮無米樂社區）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 84,
+        "category": "農會與農漁體驗",
+        "name": "楠西區梅嶺休閒農業區",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 85,
+        "category": "農會與農漁體驗",
+        "name": "玉井區農會（芒果節）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 86,
+        "category": "農會與農漁體驗",
+        "name": "大內石子瀨社區（酪梨採果）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 87,
+        "category": "農會與農漁體驗",
+        "name": "七股潟湖生態遊船（龍海號/永順號）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 88,
+        "category": "農會與農漁體驗",
+        "name": "台江漁樂園",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 89,
+        "category": "農會與農漁體驗",
+        "name": "安平運河遊船（立驛國際）",
+        "url": "https://www.liyi-yachts.com/"
+      },
+      {
+        "id": 90,
+        "category": "市集與社群",
+        "name": "森山市集",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 91,
+        "category": "市集與社群",
+        "name": "草木森花之市",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 92,
+        "category": "市集與社群",
+        "name": "小人類市集",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 93,
+        "category": "市集與社群",
+        "name": "散步計畫市集",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 94,
+        "category": "市集與社群",
+        "name": "愛開玩笑的人市集",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 95,
+        "category": "市集與社群",
+        "name": "西門淺草青春新天地",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 96,
+        "category": "市集與社群",
+        "name": "海安商圈",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 97,
+        "category": "市集與社群",
+        "name": "荒野保護協會台南分會",
+        "url": "https://www.sow.org.tw/"
+      },
+      {
+        "id": 98,
+        "category": "市集與社群",
+        "name": "亞果遊艇碼頭（安平）",
+        "url": "https://www.argoyacht.com/"
+      },
+      {
+        "id": 99,
+        "category": "市集與社群",
+        "name": "FB社團：台南親子玩樂團 / 台南親子好去處",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 100,
+        "category": "市集與社群",
+        "name": "FB社團：台南大小事 / 台南媽媽大小事",
+        "search": "公開網站及社群關鍵字"
+      }
+    ],
+    "屏東": [
+      {
+        "id": 1,
+        "category": "週末活動與媒體",
+        "name": "屏東旅遊網",
+        "url": "https://www.i-pingtung.com/"
+      },
+      {
+        "id": 2,
+        "category": "週末活動與媒體",
+        "name": "屏東縣政府全球資訊網",
+        "url": "https://www.pthg.gov.tw/"
+      },
+      {
+        "id": 3,
+        "category": "週末活動與媒體",
+        "name": "屏東縣政府文化處",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 4,
+        "category": "週末活動與媒體",
+        "name": "屏東小鎮資訊",
+        "url": "https://www.pttown.tw/"
+      },
+      {
+        "id": 5,
+        "category": "週末活動與媒體",
+        "name": "跟著左豪吃不胖",
+        "url": "https://permio1.com/"
+      },
+      {
+        "id": 6,
+        "category": "週末活動與媒體",
+        "name": "尼力",
+        "url": "https://nellydyu.tw/"
+      },
+      {
+        "id": 7,
+        "category": "週末活動與媒體",
+        "name": "媽媽經（屏東親子專區）",
+        "url": "https://mamaclub.com/"
+      },
+      {
+        "id": 8,
+        "category": "週末活動與媒體",
+        "name": "親子天下（屏東活動情報）",
+        "url": "https://www.parenting.com.tw/"
+      },
+      {
+        "id": 9,
+        "category": "親子館、社福與教育",
+        "name": "屏東縣育兒資源網",
+        "url": "https://childcare.pthg.gov.tw/"
+      },
+      {
+        "id": 10,
+        "category": "親子館、社福與教育",
+        "name": "屏東縣政府社會處",
+        "url": "https://www.pthg.gov.tw/planjdp/"
+      },
+      {
+        "id": 11,
+        "category": "親子館、社福與教育",
+        "name": "屏東縣立圖書館總館及各鄉鎮分館",
+        "url": "https://www.ptlib.nat.gov.tw/"
+      },
+      {
+        "id": 12,
+        "category": "親子館、社福與教育",
+        "name": "文化部藝文活動平台（屏東縣）",
+        "url": "https://event.culture.tw/"
+      },
+      {
+        "id": 13,
+        "category": "親子館、社福與教育",
+        "name": "屏東縣家庭教育中心",
+        "url": "https://ptc.familyedu.moe.gov.tw/"
+      },
+      {
+        "id": 14,
+        "category": "親子館、社福與教育",
+        "name": "屏東縣政府環境保護局",
+        "url": "https://www.ptepb.gov.tw/"
+      },
+      {
+        "id": 15,
+        "category": "親子館、社福與教育",
+        "name": "屏東縣政府勞動暨青年發展處",
+        "url": "https://www.pthg.gov.tw/planlyd/"
+      },
+      {
+        "id": 16,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "勝利星村創意生活園區",
+        "url": "https://vipzone.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 17,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏菸 1936 文化基地",
+        "url": "https://www.pt1936.com.tw/"
+      },
+      {
+        "id": 18,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏東演藝廳",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 19,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏東戲曲故事館（潮州）",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 20,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏東美術館",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 21,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "六堆客家文化園區（內埔）",
+        "url": "https://thcdc.hakka.gov.tw/"
+      },
+      {
+        "id": 22,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "臺灣原住民族文化園區（瑪家）",
+        "url": "https://www.tacp.gov.tw/"
+      },
+      {
+        "id": 23,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "國立海洋生物博物館（夜宿與體驗）",
+        "url": "https://www.nmmba.gov.tw/"
+      },
+      {
+        "id": 24,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏東縣王船文化館（東港）",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 25,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "恆春民謠館 / 恆春文化中心",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 26,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏東西市場",
+        "url": "https://www.pthg.gov.tw/"
+      },
+      {
+        "id": 27,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "潮州鐵道園區",
+        "url": "https://www.taisugar.com.tw/"
+      },
+      {
+        "id": 28,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "南州糖廠",
+        "url": "https://www.taisugar.com.tw/"
+      },
+      {
+        "id": 29,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "枋寮 F3 藝文特區（鐵道藝術村）",
+        "url": "https://www.cultural.pthg.gov.tw/"
+      },
+      {
+        "id": 30,
+        "category": "文創園區、博物館與演藝場館",
+        "name": "屏東縣民公園（殺蛇溪畔）",
+        "url": "https://www.i-pingtung.com/"
+      },
+      {
+        "id": 31,
+        "category": "觀光工廠、農場與樂園",
+        "name": "可茵山可可莊園休閒農場（萬巒）",
+        "url": "https://www.coinn.com.tw/"
+      },
+      {
+        "id": 32,
+        "category": "觀光工廠、農場與樂園",
+        "name": "屏東可可巧克力園區（萬巒）",
+        "url": "https://www.ptcocoa.com.tw/"
+      },
+      {
+        "id": 33,
+        "category": "觀光工廠、農場與樂園",
+        "name": "鮮饌道海洋食品文化館（林邊）",
+        "url": "https://www.hsien-chuan.com.tw/"
+      },
+      {
+        "id": 34,
+        "category": "觀光工廠、農場與樂園",
+        "name": "天明製藥農科觀光藥廠（長治）",
+        "url": "https://www.tcmm.com.tw/"
+      },
+      {
+        "id": 35,
+        "category": "觀光工廠、農場與樂園",
+        "name": "農業部農業科技園區（亞太水族營運中心）",
+        "url": "https://www.pabp.gov.tw/"
+      },
+      {
+        "id": 36,
+        "category": "觀光工廠、農場與樂園",
+        "name": "大路觀主題樂園（高樹）",
+        "url": "https://www.dalukuan.com.tw/"
+      },
+      {
+        "id": 37,
+        "category": "觀光工廠、農場與樂園",
+        "name": "薰之園香草休閒農場（里港）",
+        "url": "https://www.fang-herbs.com.tw/"
+      },
+      {
+        "id": 38,
+        "category": "觀光工廠、農場與樂園",
+        "name": "銘泉生態休閒農場（瑪家/鳳梨體驗）",
+        "url": "https://www.mingquan.com.tw/"
+      },
+      {
+        "id": 39,
+        "category": "觀光工廠、農場與樂園",
+        "name": "鹿境梅花鹿生態園區（恆春）",
+        "url": "https://www.paradisedeer.com.tw/"
+      },
+      {
+        "id": 40,
+        "category": "觀光工廠、農場與樂園",
+        "name": "墾丁鹿ㄦ島水豚生態園區（恆春）",
+        "url": "https://www.kendingluerdao.com/"
+      },
+      {
+        "id": 41,
+        "category": "觀光工廠、農場與樂園",
+        "name": "阿信巧克力農場（恆春/可可與梅花鹿DIY）",
+        "url": "https://www.taiwanchoco.com.tw/"
+      },
+      {
+        "id": 42,
+        "category": "國家公園、林業與農漁村",
+        "name": "屏東縣政府農業處（農產季與食農活動）",
+        "url": "https://www.pthg.gov.tw/planaff/"
+      },
+      {
+        "id": 43,
+        "category": "國家公園、林業與農漁村",
+        "name": "農業易遊網（屏東專區）",
+        "url": "https://ezgo.ardswc.gov.tw/"
+      },
+      {
+        "id": 44,
+        "category": "國家公園、林業與農漁村",
+        "name": "墾丁國家公園管理處",
+        "url": "https://www.ktnp.gov.tw/"
+      },
+      {
+        "id": 45,
+        "category": "國家公園、林業與農漁村",
+        "name": "大鵬灣國家風景區管理處",
+        "url": "https://www.dbnsa.gov.tw/"
+      },
+      {
+        "id": 46,
+        "category": "國家公園、林業與農漁村",
+        "name": "茂林國家風景區管理處",
+        "url": "https://www.maolin-nsa.gov.tw/"
+      },
+      {
+        "id": 47,
+        "category": "國家公園、林業與農漁村",
+        "name": "林業及自然保育署屏東分署",
+        "url": "https://pingtung.forest.gov.tw/"
+      },
+      {
+        "id": 48,
+        "category": "國家公園、林業與農漁村",
+        "name": "雙流國家森林遊樂區（獅子鄉）",
+        "url": "https://recreation.forest.gov.tw/"
+      },
+      {
+        "id": 49,
+        "category": "國家公園、林業與農漁村",
+        "name": "墾丁國家森林遊樂區",
+        "url": "https://recreation.forest.gov.tw/"
+      },
+      {
+        "id": 50,
+        "category": "國家公園、林業與農漁村",
+        "name": "林後四林平地森林園區（潮州/二峰圳玩水與市集）",
+        "url": "https://recreation.forest.gov.tw/"
+      },
+      {
+        "id": 51,
+        "category": "國家公園、林業與農漁村",
+        "name": "小琉球旅遊網（潮間帶生態與獨木舟體驗）",
+        "url": "https://liuqiu.pthg.gov.tw/"
+      },
+      {
+        "id": 52,
+        "category": "國家公園、林業與農漁村",
+        "name": "社頂部落發展文化促進會（恆春生態旅遊）",
+        "url": "https://www.shirding.org.tw/"
+      },
+      {
+        "id": 53,
+        "category": "國家公園、林業與農漁村",
+        "name": "港口社區發展協會（滿州採茶/陸蟹生態導覽）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 54,
+        "category": "國家公園、林業與農漁村",
+        "name": "里德社區發展協會（滿州賞鷹/生態體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 55,
+        "category": "國家公園、林業與農漁村",
+        "name": "水蛙窟社區發展協會（恆春草原生態與梅花鹿）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 56,
+        "category": "報名與票券",
+        "name": "BeClass 線上報名系統",
+        "url": "https://www.beclass.com/"
+      },
+      {
+        "id": 57,
+        "category": "報名與票券",
+        "name": "Accupass 活動通（屏東縣）",
+        "url": "https://www.accupass.com/"
+      },
+      {
+        "id": 58,
+        "category": "報名與票券",
+        "name": "Niceday 玩體驗（屏東親子）",
+        "url": "https://play.niceday.tw/"
+      },
+      {
+        "id": 59,
+        "category": "報名與票券",
+        "name": "Pinkoi 體驗活動（屏東地區）",
+        "url": "https://www.pinkoi.com/"
+      },
+      {
+        "id": 60,
+        "category": "報名與票券",
+        "name": "Klook 客路（屏東/墾丁親子體驗）",
+        "url": "https://www.klook.com/zh-TW/"
+      },
+      {
+        "id": 61,
+        "category": "報名與票券",
+        "name": "KKday（屏東/小琉球體驗）",
+        "url": "https://www.kkday.com/"
+      },
+      {
+        "id": 62,
+        "category": "報名與票券",
+        "name": "OPENTIX 兩廳院文化生活",
+        "url": "https://www.opentix.life/"
+      },
+      {
+        "id": 63,
+        "category": "商場及飯店",
+        "name": "太平洋百貨 屏東店",
+        "url": "https://www.pacific-mall.com.tw/"
+      },
+      {
+        "id": 64,
+        "category": "商場及飯店",
+        "name": "環球購物中心 Global Mall 屏東店",
+        "url": "https://www.twglobalmall.com/"
+      },
+      {
+        "id": 65,
+        "category": "商場及飯店",
+        "name": "驛前大和咖啡館 / 屏東火車站商場（假日市集）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 66,
+        "category": "商場及飯店",
+        "name": "墾丁凱撒大飯店（小凱撒俱樂部親子活動）",
+        "url": "https://kenting.caesarpark.com.tw/"
+      },
+      {
+        "id": 67,
+        "category": "商場及飯店",
+        "name": "墾丁福華渡假飯店（梅花鹿園與水世界）",
+        "url": "https://www.howard-hotels.com.tw/zh_TW/Resort/Kenting"
+      },
+      {
+        "id": 68,
+        "category": "商場及飯店",
+        "name": "墾丁夏都沙灘酒店（沙灘尋寶與手作營）",
+        "url": "https://www.ktchateau.com.tw/"
+      },
+      {
+        "id": 69,
+        "category": "商場及飯店",
+        "name": "墾丁悠活渡假村（兒童旅館與潮間帶導覽）",
+        "url": "https://www.yoho.com.tw/"
+      },
+      {
+        "id": 70,
+        "category": "商場及飯店",
+        "name": "牡丹灣 Villa / 旭海溫泉區（生態探索）",
+        "url": "https://www.mudanwan.com.tw/"
+      },
+      {
+        "id": 71,
+        "category": "商場及飯店",
+        "name": "大鵬灣東方渡假酒店（帆船與濕地體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 72,
+        "category": "手作、烘焙與繪本",
+        "name": "繫。本屋（屏東市獨立書店/繪本與文化手作）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 73,
+        "category": "手作、烘焙與繪本",
+        "name": "小陽。日栽書屋（勝利星村獨立書店/親子共讀與手繪）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 74,
+        "category": "手作、烘焙與繪本",
+        "name": "永勝5號（勝利星村藝文空間）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 75,
+        "category": "手作、烘焙與繪本",
+        "name": "竹田驛園 / 頓物所（竹田釀造與客家手作體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 76,
+        "category": "手作、烘焙與繪本",
+        "name": "豆油伯（竹田醬油觀光體驗）",
+        "url": "https://www.mitdub.com/"
+      },
+      {
+        "id": 77,
+        "category": "手作、烘焙與繪本",
+        "name": "三地門工藝步道（蜻蜓雅築琉璃珠DIY/地磨兒藝術）",
+        "url": "https://www.pu-cad.com.tw/"
+      },
+      {
+        "id": 78,
+        "category": "手作、烘焙與繪本",
+        "name": "禮納里部落（瑪家/好茶/大社原民工藝與烘焙體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 79,
+        "category": "手作、烘焙與繪本",
+        "name": "吾拉魯滋部落（泰武咖啡與排灣族手作體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 80,
+        "category": "手作、烘焙與繪本",
+        "name": "恆春鎮獨立手作工作室（手捏陶、藍染、衝浪板彩繪）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 81,
+        "category": "農漁會與農作",
+        "name": "東港區漁會（黑鮪魚文化觀光季/魚市場拍賣體驗）",
+        "url": "https://www.tkfish.org.tw/"
+      },
+      {
+        "id": 82,
+        "category": "農漁會與農作",
+        "name": "林邊區漁會（石斑魚與蓮霧食農體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 83,
+        "category": "農漁會與農作",
+        "name": "枋寮區漁會（吻仔魚與漁村體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 84,
+        "category": "農漁會與農作",
+        "name": "恆春區漁會（後壁湖海洋生態與漁村活動）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 85,
+        "category": "農漁會與農作",
+        "name": "萬丹鄉農會（萬丹紅豆牛奶節/採紅豆與紅豆餅DIY）",
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.pwfa.org.tw/m/"
+      },
+      {
+        "id": 86,
+        "category": "農漁會與農作",
+        "name": "高樹鄉農會（蜜棗與鳳梨採果體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 87,
+        "category": "農漁會與農作",
+        "name": "里港鄉農會（檸檬與泰國蝦食農體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 88,
+        "category": "農漁會與農作",
+        "name": "九如鄉農會（檸檬與花卉園區體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 89,
+        "category": "農漁會與農作",
+        "name": "枋山地區農會（愛文芒果採果與芒果乾DIY）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 90,
+        "category": "農漁會與農作",
+        "name": "恆春鎮農會（洋蔥採收體驗與洋蔥染DIY）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 91,
+        "category": "農漁會與農作",
+        "name": "車城地區農會（紅仁鴨蛋與洋蔥食農體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 92,
+        "category": "農漁會與農作",
+        "name": "滿州鄉農會（黑豆與港口茶採茶體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 93,
+        "category": "市集與社群",
+        "name": "屏東三大日音樂節 / 屏東夏日狂歡祭（遊行與氣墊樂園）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 94,
+        "category": "市集與社群",
+        "name": "屏東聖誕節 / 屏東燈節（萬年溪、勝利星村、縣民公園遊行與市集）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 95,
+        "category": "市集與社群",
+        "name": "潮州春節市集 / 屏東市集聯盟",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 96,
+        "category": "市集與社群",
+        "name": "恆春半島慢生活市集 / 墾丁大街主題快閃",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 97,
+        "category": "市集與社群",
+        "name": "荒野保護協會屏東分會（親子自然觀察、夜觀、淨灘）",
+        "url": "https://www.sow.org.tw/"
+      },
+      {
+        "id": 98,
+        "category": "市集與社群",
+        "name": "屏東縣愛鄉協會 / 在地文史導覽團隊",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 99,
+        "category": "市集與社群",
+        "name": "FB社團：屏東親子玩樂團 / 屏東親子好去處",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 100,
+        "category": "市集與社群",
+        "name": "FB社團：屏東大小事 / 屏東人屏東事 / 潮州大小事",
+        "search": "公開網站及社群關鍵字"
+      }
+    ],
+    "高雄": [
+      {
+        "id": 1,
+        "category": "週末活動與媒體",
+        "name": "高雄旅遊網（觀光局）",
+        "url": "https://khh.travel/"
+      },
+      {
+        "id": 2,
+        "category": "週末活動與媒體",
+        "name": "高雄畫刊 / 高雄款（市府新聞局）",
+        "url": "https://takao.kcg.gov.tw/"
+      },
+      {
+        "id": 3,
+        "category": "週末活動與媒體",
+        "name": "跟著左豪吃不胖（高雄週末情報）",
+        "url": "https://permio1.com/"
+      },
+      {
+        "id": 4,
+        "category": "週末活動與媒體",
+        "name": "尼力（高雄生活美食與市集）",
+        "url": "https://nellydyu.tw/"
+      },
+      {
+        "id": 5,
+        "category": "週末活動與媒體",
+        "name": "高雄美食地圖",
+        "url": "https://khfood.tw/"
+      },
+      {
+        "id": 6,
+        "category": "週末活動與媒體",
+        "name": "捲捲和土豆拿鐵",
+        "url": "https://nigi33.tw/"
+      },
+      {
+        "id": 7,
+        "category": "週末活動與媒體",
+        "name": "媽媽經（高雄親子專區）",
+        "url": "https://mamaclub.com/"
+      },
+      {
+        "id": 8,
+        "category": "週末活動與媒體",
+        "name": "親子天下（高雄活動情報）",
+        "url": "https://www.parenting.com.tw/"
+      },
+      {
+        "id": 9,
+        "category": "親子館、社福與教育",
+        "name": "高雄市育兒資源網（18區親子館統一報名）",
+        "url": "https://childcare.kcg.gov.tw/"
+      },
+      {
+        "id": 10,
+        "category": "親子館、社福與教育",
+        "name": "高雄市政府社會局（兒福中心）",
+        "url": "https://socbu.kcg.gov.tw/"
+      },
+      {
+        "id": 11,
+        "category": "親子館、社福與教育",
+        "name": "高雄市政府文化局",
+        "url": "https://www.khcc.gov.tw/"
+      },
+      {
+        "id": 12,
+        "category": "親子館、社福與教育",
+        "name": "高雄市立圖書館（總館及各分館）",
+        "url": "https://www.ksml.edu.tw/"
+      },
+      {
+        "id": 13,
+        "category": "親子館、社福與教育",
+        "name": "文化部藝文活動平台（高雄市）",
+        "url": "https://event.culture.tw/"
+      },
+      {
+        "id": 14,
+        "category": "親子館、社福與教育",
+        "name": "高雄市家庭教育中心",
+        "url": "https://kfc.kcg.gov.tw/"
+      },
+      {
+        "id": 15,
+        "category": "親子館、社福與教育",
+        "name": "高雄市政府環境保護局",
+        "url": "https://ksepb.kcg.gov.tw/"
+      },
+      {
+        "id": 16,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "駁二藝術特區（市集、特展、遊行）",
+        "url": "https://pier2.org/"
+      },
+      {
+        "id": 17,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "衛武營國家藝術文化中心",
+        "url": "https://www.npac-weiwuying.org/"
+      },
+      {
+        "id": 18,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "國立科學工藝博物館（科工館）",
+        "url": "https://www.nstm.gov.tw/"
+      },
+      {
+        "id": 19,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "高雄市立美術館（內惟藝術中心/兒美館）",
+        "url": "https://www.kmfa.gov.tw/"
+      },
+      {
+        "id": 20,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "內惟藝術中心",
+        "url": "https://www.nwac.org.tw/"
+      },
+      {
+        "id": 21,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "高雄流行音樂中心（愛河灣活動）",
+        "url": "https://kpmc.com.tw/"
+      },
+      {
+        "id": 22,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "高雄市立歷史博物館",
+        "url": "https://khm.org.tw/"
+      },
+      {
+        "id": 23,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "哈瑪星台灣鐵道館",
+        "url": "https://hamasen.khm.gov.tw/"
+      },
+      {
+        "id": 24,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "紅毛港文化園區",
+        "url": "https://hongmaogang.khcc.gov.tw/"
+      },
+      {
+        "id": 25,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "鳳儀書院",
+        "url": "https://fongyi.khcc.gov.tw/"
+      },
+      {
+        "id": 26,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "旗山生活文化園區",
+        "url": "https://cishan.khcc.gov.tw/"
+      },
+      {
+        "id": 27,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "壽山動物園",
+        "url": "https://zoo.kcg.gov.tw/"
+      },
+      {
+        "id": 28,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "高雄市電影館",
+        "url": "https://kfa.kcg.gov.tw/"
+      },
+      {
+        "id": 29,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "大東文化藝術中心",
+        "url": "https://dadongcenter.khcc.gov.tw/"
+      },
+      {
+        "id": 30,
+        "category": "藝文特區、博物館與科學場館",
+        "name": "岡山文化中心",
+        "url": "https://gangshan.khcc.gov.tw/"
+      },
+      {
+        "id": 31,
+        "category": "觀光工廠與主題樂園",
+        "name": "鈴鹿賽道樂園（SKM Park）",
+        "url": "https://www.suzukacircuitpark.com/"
+      },
+      {
+        "id": 32,
+        "category": "觀光工廠與主題樂園",
+        "name": "義大遊樂世界",
+        "url": "https://www.edathemepark.com.tw/"
+      },
+      {
+        "id": 33,
+        "category": "觀光工廠與主題樂園",
+        "name": "淨園農場（小港看飛機/動物體驗）",
+        "url": "https://www.aircoffee.com.tw/"
+      },
+      {
+        "id": 34,
+        "category": "觀光工廠與主題樂園",
+        "name": "裕賀牛觀光工廠（燕巢牛肉/食農體驗）",
+        "url": "https://www.yuhobeef.com.tw/"
+      },
+      {
+        "id": 35,
+        "category": "觀光工廠與主題樂園",
+        "name": "台灣滷味博物館（岡山）",
+        "url": "https://www.de-food.com.tw/"
+      },
+      {
+        "id": 36,
+        "category": "觀光工廠與主題樂園",
+        "name": "珍芳烏魚子見學工廠（前鎮）",
+        "url": "https://www.a-ten588.com.tw/"
+      },
+      {
+        "id": 37,
+        "category": "觀光工廠與主題樂園",
+        "name": "宏裕行花枝丸館（前鎮）",
+        "url": "https://www.hongyuhang.com.tw/"
+      },
+      {
+        "id": 38,
+        "category": "觀光工廠與主題樂園",
+        "name": "維格餅家黃金菠蘿城堡（三民）",
+        "url": "https://www.taiwan-vigor.com.tw/"
+      },
+      {
+        "id": 39,
+        "category": "觀光工廠與主題樂園",
+        "name": "彪琥台灣鞋故事館（三民）",
+        "url": "https://www.puhu.com.tw/"
+      },
+      {
+        "id": 40,
+        "category": "觀光工廠與主題樂園",
+        "name": "紅頂穀創穀物文創樂園（左營）",
+        "url": "https://www.redbarn709.com/"
+      },
+      {
+        "id": 41,
+        "category": "觀光工廠與主題樂園",
+        "name": "袋寶觀光工場（前鎮）",
+        "url": "https://www.tda-bag.org.tw/"
+      },
+      {
+        "id": 42,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "高雄市政府農業局（一日農夫體驗趣）",
+        "url": "https://agri.kcg.gov.tw/"
+      },
+      {
+        "id": 43,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "農業易遊網（高雄專區）",
+        "url": "https://ezgo.ardswc.gov.tw/"
+      },
+      {
+        "id": 44,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "茂林國家風景區管理處（六龜/茂林/桃源）",
+        "url": "https://www.maolin-nsa.gov.tw/"
+      },
+      {
+        "id": 45,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "壽山國家自然公園",
+        "url": "https://www.nnp.gov.tw/ch/titlelist/shoushan"
+      },
+      {
+        "id": 46,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "高雄市輪船公司（海上巴士/文化遊艇）",
+        "url": "https://kcs.kcg.gov.tw/"
+      },
+      {
+        "id": 47,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "亞果遊艇碼頭（高雄愛河灣）",
+        "url": "https://www.argoyacht.com/"
+      },
+      {
+        "id": 48,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "橋頭糖廠（五分車與文創聚落）",
+        "url": "https://www.taisugar.com.tw/"
+      },
+      {
+        "id": 49,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "旗津海水浴場與貝殼館（風箏節/沙雕展）",
+        "url": "https://khh.travel/"
+      },
+      {
+        "id": 50,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "梓官區漁會（蚵仔寮魚市場與食魚教育）",
+        "url": "https://www.tzukuan.org.tw/"
+      },
+      {
+        "id": 51,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "永安區漁會（石斑魚節與漁村體驗）",
+        "url": "https://www.yungan.org.tw/"
+      },
+      {
+        "id": 52,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "彌陀區漁會（虱目魚文化節）",
+        "url": "https://www.mituo.org.tw/"
+      },
+      {
+        "id": 53,
+        "category": "港灣、生態與農漁村體驗",
+        "name": "林園區紅樹林保育學會（濕地生態與夜觀）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 54,
+        "category": "報名與票券",
+        "name": "BeClass 線上報名系統",
+        "url": "https://www.beclass.com/"
+      },
+      {
+        "id": 55,
+        "category": "報名與票券",
+        "name": "Accupass 活動通（高雄市）",
+        "url": "https://www.accupass.com/"
+      },
+      {
+        "id": 56,
+        "category": "報名與票券",
+        "name": "Niceday 玩體驗（高雄親子）",
+        "url": "https://play.niceday.tw/"
+      },
+      {
+        "id": 57,
+        "category": "報名與票券",
+        "name": "Pinkoi 體驗活動（高雄地區）",
+        "url": "https://www.pinkoi.com/"
+      },
+      {
+        "id": 58,
+        "category": "報名與票券",
+        "name": "Klook 客路（高雄親子體驗）",
+        "url": "https://www.klook.com/zh-TW/"
+      },
+      {
+        "id": 59,
+        "category": "報名與票券",
+        "name": "KKday（高雄體驗）",
+        "url": "https://www.kkday.com/"
+      },
+      {
+        "id": 60,
+        "category": "報名與票券",
+        "name": "OPENTIX 兩廳院文化生活",
+        "url": "https://www.opentix.life/"
+      },
+      {
+        "id": 61,
+        "category": "商場及飯店",
+        "name": "統一夢時代購物中心",
+        "url": "https://www.dream-mall.com.tw/"
+      },
+      {
+        "id": 62,
+        "category": "商場及飯店",
+        "name": "漢神巨蛋購物廣場",
+        "url": "https://www.hanshinarena.com.tw/"
+      },
+      {
+        "id": 63,
+        "category": "商場及飯店",
+        "name": "漢神百貨（成功店）",
+        "url": "https://www.hanshin.com.tw/"
+      },
+      {
+        "id": 64,
+        "category": "商場及飯店",
+        "name": "義享時尚廣場",
+        "url": "https://www.esky-mall.com.tw/"
+      },
+      {
+        "id": 65,
+        "category": "商場及飯店",
+        "name": "SKM Park Outlets 高雄草衙",
+        "url": "https://www.skmpark.com/"
+      },
+      {
+        "id": 66,
+        "category": "商場及飯店",
+        "name": "大立百貨 / 大立精品",
+        "url": "https://www.talee.com.tw/"
+      },
+      {
+        "id": 67,
+        "category": "商場及飯店",
+        "name": "遠東 SOGO 高雄店",
+        "url": "https://www.sogo.com.tw/kh/"
+      },
+      {
+        "id": 68,
+        "category": "商場及飯店",
+        "name": "新光三越 高雄左營店",
+        "url": "https://www.skm.com.tw/"
+      },
+      {
+        "id": 69,
+        "category": "商場及飯店",
+        "name": "新光三越 高雄三多店",
+        "url": "https://www.skm.com.tw/"
+      },
+      {
+        "id": 70,
+        "category": "商場及飯店",
+        "name": "高雄大遠百",
+        "url": "https://www.feds.com.tw/"
+      },
+      {
+        "id": 71,
+        "category": "商場及飯店",
+        "name": "棧貳庫 KW2 / 大港倉（鼓山港區市集與遊艇）",
+        "url": "https://www.kw2.com.tw/"
+      },
+      {
+        "id": 72,
+        "category": "商場及飯店",
+        "name": "高雄萬豪酒店",
+        "url": "https://www.khhmarriott.com/"
+      },
+      {
+        "id": 73,
+        "category": "商場及飯店",
+        "name": "高雄洲際酒店",
+        "url": "https://ickaohsiung.com/"
+      },
+      {
+        "id": 74,
+        "category": "商場及飯店",
+        "name": "承億酒店 TAI Urban Resort",
+        "url": "https://www.taiurbanresort.com.tw/"
+      },
+      {
+        "id": 75,
+        "category": "商場及飯店",
+        "name": "義大皇家酒店",
+        "url": "https://www.edaroyal.com.tw/"
+      },
+      {
+        "id": 76,
+        "category": "商場及飯店",
+        "name": "義大天悅飯店",
+        "url": "https://www.edaskylark.com.tw/"
+      },
+      {
+        "id": 77,
+        "category": "商場及飯店",
+        "name": "翰品酒店 高雄",
+        "url": "https://kaohsiung.chateaudechine.com/"
+      },
+      {
+        "id": 78,
+        "category": "手作、烘焙與繪本",
+        "name": "自己做烘焙聚樂部（高雄門市）",
+        "url": "https://www.mydiybc.com/"
+      },
+      {
+        "id": 79,
+        "category": "手作、烘焙與繪本",
+        "name": "Funsiamo 玩美烘焙體驗（高雄門市）",
+        "url": "https://www.funsiamo.com/"
+      },
+      {
+        "id": 80,
+        "category": "手作、烘焙與繪本",
+        "name": "亞尼克（高雄旗艦店親子DIY）",
+        "url": "https://www.yannick.com.tw/"
+      },
+      {
+        "id": 81,
+        "category": "手作、烘焙與繪本",
+        "name": "木匠兄妹木工房（高雄據點）",
+        "url": "https://www.carpenter.com.tw/"
+      },
+      {
+        "id": 82,
+        "category": "手作、烘焙與繪本",
+        "name": "三餘書店（獨立書店/親子講座與手繪）",
+        "url": "https://www.takaobooks.tw/"
+      },
+      {
+        "id": 83,
+        "category": "手作、烘焙與繪本",
+        "name": "蒲公英故事閱讀推廣協會（高雄親子繪本與手作）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 84,
+        "category": "手作、烘焙與繪本",
+        "name": "豆皮文藝咖啡館 / 鹽埕區獨立藝文空間",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 85,
+        "category": "手作、烘焙與繪本",
+        "name": "美濃客家文物館 / 美濃紙傘手繪工坊（如廣進勝、原鄉緣）",
+        "url": "https://www.yuanxiang.com.tw/"
+      },
+      {
+        "id": 86,
+        "category": "農會與農作",
+        "name": "美濃區農會（白玉蘿蔔季、橙蜜香番茄採果）",
+        "search": "公開網站及社群關鍵字",
+        "url": "https://ec.meinong.org.tw/Product/List?kidCode=S100003"
+      },
+      {
+        "id": 87,
+        "category": "農會與農作",
+        "name": "大樹區農會（玉荷包荔枝節、鳳梨採收與鳳梨酥DIY）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 88,
+        "category": "農會與農作",
+        "name": "旗山區農會（香蕉文化節、蕉農體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 89,
+        "category": "農會與農作",
+        "name": "燕巢區農會（芭樂與蜜棗採果體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 90,
+        "category": "農會與農作",
+        "name": "六龜區農會（蓮霧、金煌芒果與山茶體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 91,
+        "category": "農會與農作",
+        "name": "杉林區農會（瓜果文化節、向日葵花海迷宮）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 92,
+        "category": "農會與農作",
+        "name": "內門區農會（宋江陣文化季、總舖師辦桌體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 93,
+        "category": "農會與農作",
+        "name": "甲仙區農會（芋筍節、貓巷彩繪與生態遊）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 94,
+        "category": "農會與農作",
+        "name": "大寮區農會（紅豆節、菱角採收與控窯體驗）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 95,
+        "category": "市集與社群",
+        "name": "邊緣人市集（駁二、流行音樂中心主力市集）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 96,
+        "category": "市集與社群",
+        "name": "雄店市集（高雄大型主題市集與快閃活動）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 97,
+        "category": "市集與社群",
+        "name": "好好手感微笑市集（常駐衛武營、美術館草地）",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 98,
+        "category": "市集與社群",
+        "name": "荒野保護協會高雄分會（親子自然觀察、夜觀、淨灘）",
+        "url": "https://www.sow.org.tw/"
+      },
+      {
+        "id": 99,
+        "category": "市集與社群",
+        "name": "FB社團：高雄親子玩樂團 / 高雄親子好去處",
+        "search": "公開網站及社群關鍵字"
+      },
+      {
+        "id": 100,
+        "category": "市集與社群",
+        "name": "FB社團：高雄大小事 / 高雄媽媽寶寶交流團",
+        "search": "公開網站及社群關鍵字"
+      }
+    ]
+  }
+}
