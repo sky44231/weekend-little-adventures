@@ -1,0 +1,15 @@
+import json
+from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from sources import scan, ROOT, domain
+
+if __name__ == "__main__":
+    records, pages, missing = scan()
+    result = dict(checked_at=datetime.now(ZoneInfo("Asia/Taipei")).isoformat(),
+                  source_count=len(records), host_count=len({domain(r["url"]) for r in records}),
+                  readable_hosts=len({domain(r["url"]) for r in records if r["checked_pages"]}), readable=sum(r["checked_pages"] > 0 for r in records),
+                  status_counts=dict(Counter(r["status"] for r in records)),
+                  discovered_candidate_pages=len(pages), keyword_only=missing, sources=records)
+    (ROOT / "source-audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    print({k: v for k, v in result.items() if k != "sources"})
