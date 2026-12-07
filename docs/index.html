@@ -80,11 +80,20 @@ function makeCard(event) {
     for (const line of event.highlights.slice(0, 3)) list.append(node("li", line));
     card.append(list);
   }
-  const source = node("a", "查看原始公告");
-  source.href = sourceLink(event.source_url);
-  source.target = "_blank";
-  source.rel = "noopener noreferrer";
-  card.append(source);
+  const sources = new Map([[sourceLink(event.source_url), "查看原始公告"]]);
+  if (Array.isArray(event.sessions)) {
+    for (const slot of event.sessions) {
+      if (slot && sourceLink(slot.source_url)) sources.set(sourceLink(slot.source_url), "查看 " + slot.date.slice(5).replace("-", "/") + " 公告");
+    }
+    if (sources.size === 1) sources.set(sourceLink(event.source_url), "查看原始公告");
+  }
+  for (const [href, label] of sources) {
+    const source = node("a", label);
+    source.href = href;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    card.append(source);
+  }
   return card;
 }
 function render() {
@@ -114,8 +123,15 @@ async function load() {
     events = data.events;
     week.textContent = data.weekend_start + " 至 " + data.weekend_end;
     week.hidden = false;
-    status.textContent = events.length ? "" : "本次未找到可確認的週末活動。";
-    status.hidden = Boolean(events.length);
+    const todayParts = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Taipei", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts();
+    const getPart = type => todayParts.find(part => part.type === type).value;
+    const today = [getPart("year"), getPart("month"), getPart("day")].join("-");
+    if (data.weekend_end < today) {
+      status.textContent = "新一週仍在核對，目前顯示的是上一版，場次已過期。";
+    } else {
+      status.textContent = events.length ? "" : "本次未找到可確認的週末活動。";
+    }
+    status.hidden = !status.textContent;
     render();
 
     const image = document.getElementById("latest-card");

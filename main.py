@@ -301,15 +301,11 @@ def main():
     payload, selected_count = combine(candidates, datetime.now(TZ).date())
     report.update(selected_for_openai=selected_count, generated_events=len(payload["events"]))
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    docs = ROOT / "docs"
-    with TemporaryDirectory(dir=docs) as temporary:
-        folder = Path(temporary)
-        render(payload, folder / "latest_card.png", width, height)
-        (folder / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-                                         encoding="utf-8")
-        for name in ("latest_card.png", "data.json"):
-            (folder / name).replace(docs / name)
-    print(f"完成：{len(payload['events'])} 筆活動，圖卡 {width}×{height}")
+    # Discovery deliberately cannot overwrite public data or the image.
+    draft = ROOT / "candidate-events.json"
+    draft.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"候選清單：{len(payload['events'])} 筆，需與主辦原文核對，未發布")
+
 
 
 if __name__ == "__main__":

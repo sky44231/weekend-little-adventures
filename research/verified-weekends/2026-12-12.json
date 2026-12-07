@@ -1,0 +1,155 @@
+{
+  "weekend_start": "2026-12-12",
+  "weekend_end": "2026-12-13",
+  "events": [
+    {
+      "city": "台南",
+      "district": "麻豆區",
+      "title": "2026台南萌市力 萌力爭霸戰",
+      "venue": "曾文市政願景園區",
+      "summary": "和吉祥物見面、玩氣墊、逛市集。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "10:00",
+          "end": "16:00",
+          "source_url": "https://info.tainan.gov.tw/News_Content.aspx?n=25742&s=8849915"
+        }
+      ]
+    },
+    {
+      "city": "台南",
+      "district": "東區",
+      "title": "聖誕魔法奇幻夜",
+      "venue": "臺南文化中心假日廣場",
+      "summary": "在戶外看聖誕主題演出。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "16:00",
+          "end": "18:00",
+          "source_url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25538"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "16:00",
+          "end": "18:00",
+          "source_url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25539"
+        }
+      ]
+    },
+    {
+      "city": "台南",
+      "district": "安平區",
+      "title": "親子廚房聖誕節特別活動：水果夏洛特＆DIY 聖誕珍珠花環",
+      "venue": "安平兒福中心",
+      "summary": "親子一起做水果蛋糕和花環。適合滿 2 歲半至未滿 13 歲，費用及報名見公告。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "10:30",
+          "end": "12:00",
+          "source_url": "https://childcare.tainan.gov.tw/ParentingActDt?a_id=9637"
+        }
+      ]
+    },
+    {
+      "city": "高雄",
+      "district": "鹽埕區",
+      "title": "2026 街頭玩童｜鹽埕兒童街區遊戲日",
+      "venue": "鹽埕綠廊",
+      "summary": "玩木棧板遊具、逛紙箱商店街；遊具及演出免報名。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "11:30",
+          "source_url": "https://www.accupass.com/event/2611180246187315645700"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "11:30",
+          "source_url": "https://www.accupass.com/event/2611180246187315645700"
+        }
+      ]
+    },
+    {
+      "city": "高雄",
+      "district": "鹽埕區",
+      "title": "《野，不遠》野生動物保育祭",
+      "venue": "駁二藝術特區 P2 倉庫",
+      "summary": "從野生動物主題展示認識台灣生態。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.wildonetaiwan.org/news/1016"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.wildonetaiwan.org/news/1016"
+        }
+      ]
+    },
+    {
+      "city": "高雄",
+      "district": "鳳山區",
+      "title": "《海象莫雷的漂流日誌》",
+      "venue": "衛武營國家藝術文化中心",
+      "summary": "跟著海象莫雷展開舞台冒險；票價及入場規定以節目頁為準。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "15:00",
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        },
+        {
+          "date": "2026-12-12",
+          "start": "19:30",
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "11:00",
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "15:00",
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        }
+      ]
+    },
+    {
+      "city": "屏東",
+      "district": "恆春鎮",
+      "title": "繪本故事時光｜耶誕節特別活動",
+      "venue": "誠品書店恆春限定店 1F 主題書展區",
+      "summary": "聽《尋找世界上最棒的聖誕樹》，報名狀態請看主辦頁。",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "13:00",
+          "end": "14:00",
+          "source_url": "https://meet.eslite.com/tw/tc/artshow/202611230015"
+        }
+      ]
+    },
+    {
+      "city": "屏東",
+      "district": "恆春鎮",
+      "title": "2026 聲浪藝術節｜聖誕魔幻音符",
+      "venue": "恆春文化中心劇場館表演廳",
+      "summary": "管樂演奏搭配劇場故事；票價及兒童入場規定請看節目頁。",
+      "sessions": [
+        {
+          "date": "2026-12-13",
+          "start": "14:30",
+          "source_url": "https://www.opentix.life/event/2071876226227695617"
+        }
+      ]
+    }
+  ]
+}

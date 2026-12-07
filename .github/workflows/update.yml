@@ -1,11 +1,21 @@
 name: 更新週末小探險
 on:
+  push:
+    paths:
+      - 'research/verified-weekends/**'
+      - 'publish_verified.py'
+      - 'docs/index.html'
+      - '.github/workflows/update.yml'
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       diagnose_openai:
         description: 只測 OpenAI 金鑰與額度（不掃網站、不發布）
+        type: boolean
+        default: false
+      discover:
+        description: 加跑來源及 AI 候選整理（不自動上架候選）
         type: boolean
         default: false
 
@@ -31,10 +41,42 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python main.py --check-openai
 
-  generate:
-    if: ${{ github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai }}
+  discovery:
+    if: github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai && (github.event_name == 'schedule' || inputs.discover)
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 掃描來源並生成待核對候選
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FB_SOURCE_URL: ${{ vars.FB_SOURCE_URL }}
+        run: python main.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-audit
+          path: source-audit.json
+          if-no-files-found: ignore
+      # Candidates stay in the runner workspace, not in the public site or a public artifact.
+      - name: 候選數與審核提示
+        run: echo '候選未發布。請核對活動公告、縣市和場次後才更新核驗檔。' >> "$GITHUB_STEP_SUMMARY"
+
+  generate:
+    if: github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      ready: ${{ steps.build.outputs.ready }}
     permissions:
       contents: write
     steps:
@@ -43,41 +85,37 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: 核驗發布規則
+        run: python -m unittest test_publish_verified.py
       - name: 安裝渲染環境
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-cjk
-      - name: 擷取、整理並繪製圖卡
+      - name: 用同一份已核驗資料生成 JSON 和圖卡
+        id: build
         env:
-          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          FB_SOURCE_URL: ${{ vars.FB_SOURCE_URL }}
           CARD_WIDTH: ${{ vars.CARD_WIDTH || '1080' }}
           CARD_HEIGHT: ${{ vars.CARD_HEIGHT || '1080' }}
-        run: python main.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: source-audit
-          path: source-audit.json
-          if-no-files-found: ignore
+        run: python publish_verified.py --width "$CARD_WIDTH" --height "$CARD_HEIGHT" --github-output "$GITHUB_OUTPUT"
       - name: 提交並推送公開產物
+        if: steps.build.outputs.ready == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- docs/data.json docs/latest_card.png
           if ! git diff --cached --quiet; then
-            git commit -m 'Update weekend activities and card'
+            git commit -m 'Update verified weekend activities and card'
             git push
           fi
       - uses: actions/upload-pages-artifact@v3
+        if: steps.build.outputs.ready == 'true'
         with:
           path: docs
 
   deploy:
     needs: generate
+    if: needs.generate.outputs.ready == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
