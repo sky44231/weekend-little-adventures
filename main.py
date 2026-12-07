@@ -250,9 +250,27 @@ def combine(candidates, today):
     return payload, len(selected)
 
 
-def main():
-    if not os.environ.get("OPENAI_API_KEY", "").strip():
+def openai_key():
+    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not key:
         raise RuntimeError("缺少 OPENAI_API_KEY，請在 GitHub Actions 的 Repository secrets 設定。")
+    return key
+
+
+def check_openai():
+    result = post_json("OpenAI", "https://api.openai.com/v1/responses", openai_key(), {
+        "model": "gpt-4o-mini",
+        "input": "Reply with OK.",
+        "max_output_tokens": 16,
+        "store": False,
+    }, 30)
+    if result.get("status") != "completed":
+        raise RuntimeError("OpenAI 已回應，但測試未完整結束。")
+    print("OpenAI gpt-4o-mini 測試成功。")
+
+
+def main():
+    openai_key()
     width = int(os.environ.get("CARD_WIDTH", "1080"))
     height = int(os.environ.get("CARD_HEIGHT", "1080"))
     if (width, height) not in {(1080, 1080), (1200, 630)}:
@@ -288,6 +306,9 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:] == ["--check-openai"]:
+            check_openai()
+        else:
+            main()
     except (KeyError, RuntimeError, ValueError) as error:
         sys.exit(str(error))

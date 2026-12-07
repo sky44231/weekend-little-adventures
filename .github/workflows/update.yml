@@ -3,14 +3,36 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+    inputs:
+      diagnose_openai:
+        description: 只測 OpenAI 金鑰與額度（不掃網站、不發布）
+        type: boolean
+        default: false
 
 concurrency:
   group: weekend-pages
   cancel-in-progress: false
 
 jobs:
+  diagnose-openai:
+    if: github.ref_name == github.event.repository.default_branch && inputs.diagnose_openai
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: 測試 OpenAI Responses API
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python main.py --check-openai
+
   generate:
-    if: github.ref_name == github.event.repository.default_branch
+    if: ${{ github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
