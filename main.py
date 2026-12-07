@@ -2,6 +2,8 @@ import json
 import os
 import re
 import sys
+import time
+from email.utils import parsedate_to_datetime
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -42,16 +44,68 @@ def facebook_url(value):
     )
 
 
-def post_json(service, endpoint, token, body, timeout, params=None):
+def openai_rate_error(response):
     try:
-        response = requests.post(endpoint, params=params, json=body,
-                                 headers={"Authorization": f"Bearer {token}"},
-                                 timeout=(12, timeout))
-        response.raise_for_status()
-        return response.json()
-    except requests.RequestException as error:
-        status = getattr(error.response, "status_code", None)
-        raise RuntimeError(f"{service} 請求失敗（HTTP {status or '無回應'}）") from None
+        payload = response.json()
+    except ValueError:
+        payload = {}
+    error = payload.get("error") if isinstance(payload, dict) else None
+    if not isinstance(error, dict):
+        return "unknown", False
+    codes = (error.get("code"), error.get("type"))
+    quota_codes = (
+        "insufficient_quota", "billing_hard_limit_reached",
+        "billing_not_active", "organization_usage_limit_exceeded",
+        "api_key_spend_limit_exceeded",
+    )
+    for code in quota_codes:
+        if code in codes:
+            return code, False
+    for code in ("rate_limit_exceeded", "slow_down", "server_is_overloaded", "rate_limit_error"):
+        if code in codes:
+            return code, True
+    return "unknown", False
+
+
+def retry_delay(header, attempt):
+    if header:
+        try:
+            return max(0, int(header))
+        except ValueError:
+            try:
+                return max(0, parsedate_to_datetime(header).timestamp() - time.time())
+            except (ValueError, OverflowError, TypeError):
+                pass
+    return 5 * 2 ** attempt
+
+
+def post_json(service, endpoint, token, body, timeout, params=None):
+    for attempt in range(4):
+        try:
+            response = requests.post(endpoint, params=params, json=body,
+                                     headers={"Authorization": f"Bearer {token}"},
+                                     timeout=(12, timeout))
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as error:
+            result = error.response
+            status = result.status_code if result is not None else None
+            if service == "OpenAI" and status == 429:
+                code, retryable = openai_rate_error(result)
+                delay = max(5 * 2 ** attempt, retry_delay(result.headers.get("Retry-After"), attempt))
+                if retryable and attempt < 3 and delay <= 90:
+                    print(f"OpenAI 暫時限流（{code}），等 {delay:.0f} 秒後重試（{attempt + 1}/3）",
+                          flush=True)
+                    time.sleep(delay)
+                    continue
+                if retryable:
+                    hint = "請查看專案的模型速率限制，稍後重跑。"
+                elif code == "unknown":
+                    hint = "API 未提供可辨識的錯誤碼，請查看 API Billing 和 Limits。"
+                else:
+                    hint = "請確認金鑰對應的組織與專案，並查看 API Billing、用量上限及金鑰支出上限。"
+                raise RuntimeError(f"OpenAI 請求失敗（HTTP 429，{code}）。{hint}") from None
+            raise RuntimeError(f"{service} 請求失敗（HTTP {status or '無回應'}）") from None
 
 
 def collect():
@@ -196,6 +250,8 @@ def combine(candidates, today):
 
 
 def main():
+    if not os.environ.get("OPENAI_API_KEY", "").strip():
+        raise RuntimeError("缺少 OPENAI_API_KEY，請在 GitHub Actions 的 Repository secrets 設定。")
     width = int(os.environ.get("CARD_WIDTH", "1080"))
     height = int(os.environ.get("CARD_HEIGHT", "1080"))
     if (width, height) not in {(1080, 1080), (1200, 630)}:
