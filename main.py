@@ -207,11 +207,19 @@ def render(payload, destination, width, height):
         browser = p.chromium.launch()
         try:
             page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
-            page.set_content(template.render(payload=payload, featured=payload["events"][:3],
-                                             wide=width > height))
-            page.evaluate("document.fonts.ready")
-            if page.locator("main").evaluate("(el) => el.scrollHeight > el.clientHeight"):
+            featured = payload["events"][:3]
+            layouts = [(featured, False), (featured, True)]
+            layouts.extend((featured[:count], True) for count in range(len(featured) - 1, 0, -1))
+            for items, compact in layouts:
+                page.set_content(template.render(payload=payload, featured=items,
+                                                 wide=width > height, compact=compact))
+                page.evaluate("document.fonts.ready")
+                if page.locator("main").evaluate("(el) => el.scrollHeight <= el.clientHeight"):
+                    break
+            else:
                 raise RuntimeError("圖卡內容超出畫布，保留上一版")
+            if len(items) < len(featured):
+                print(f"圖卡顯示 {len(items)} 筆活動，完整清單保留於網站")
             page.screenshot(path=destination, animations="disabled")
         finally:
             browser.close()
