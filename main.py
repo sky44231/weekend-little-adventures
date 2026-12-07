@@ -54,9 +54,10 @@ def openai_rate_error(response):
         return "unknown", False
     codes = (error.get("code"), error.get("type"))
     quota_codes = (
-        "insufficient_quota", "billing_hard_limit_reached",
-        "billing_not_active", "organization_usage_limit_exceeded",
-        "api_key_spend_limit_exceeded",
+        "credit_balance_exhausted", "organization_usage_limit_exceeded",
+        "organization_spend_limit_exceeded", "project_spend_limit_exceeded",
+        "api_key_spend_limit_exceeded", "insufficient_quota",
+        "billing_hard_limit_reached", "billing_not_active",
     )
     for code in quota_codes:
         if code in codes:
