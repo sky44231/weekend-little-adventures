@@ -2,6 +2,8 @@ import json
 import os
 import time
 import re
+import socket
+import ssl
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -10,6 +12,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from page_reader import Reader
 from requests.adapters import HTTPAdapter
+from urllib3.exceptions import NameResolutionError, ConnectTimeoutError, ReadTimeoutError
 from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parent
@@ -124,6 +127,37 @@ def inspect_page(body, url):
     return title, content, ordered
 
 
+def fetch_failure_reason(error):
+    """Classify wrapped transport errors without logging raw request details."""
+    pending = [error]
+    visited = set()
+    reasons = set()
+    while pending:
+        current = pending.pop()
+        if not isinstance(current, BaseException) or id(current) in visited:
+            continue
+        visited.add(id(current))
+        if isinstance(current, (socket.gaierror, NameResolutionError)):
+            reasons.add("dns_resolution")
+        elif isinstance(current, ssl.SSLCertVerificationError):
+            reasons.add("certificate_verification")
+        elif isinstance(current, ConnectionRefusedError):
+            reasons.add("connection_refused")
+        elif isinstance(current, ConnectionResetError):
+            reasons.add("connection_reset")
+        elif isinstance(current, (requests.exceptions.ConnectTimeout, ConnectTimeoutError)):
+            reasons.add("connect_timeout")
+        elif isinstance(current, (requests.exceptions.ReadTimeout, ReadTimeoutError)):
+            reasons.add("read_timeout")
+        elif isinstance(current, (requests.exceptions.SSLError, ssl.SSLError)):
+            reasons.add("tls_error")
+        pending.extend((current.__cause__, current.__context__, getattr(current, "reason", None)))
+        pending.extend(current.args)
+    priority = ("dns_resolution", "certificate_verification", "connection_refused", "connection_reset",
+                "read_timeout", "connect_timeout", "tls_error")
+    return next((reason for reason in priority if reason in reasons), "transport_error")
+
+
 def scan_source(entry):
     root = entry["url"]
     record = dict(entry, status="request_failed", checked_pages=0, candidates=0)
@@ -167,6 +201,7 @@ def scan_source(entry):
         record["status"] = f"http_{error.response.status_code}"
     except requests.RequestException as error:
         record["status"] = type(error).__name__
+        record["failure_reason"] = fetch_failure_reason(error)
     except ValueError as error:
         record["status"] = str(error)
     return record, pages
@@ -214,6 +249,8 @@ def scan():
                     "url": link, "status": alternate["status"], "stage": alternate["stage"]})
                 if alternate["checked_pages"]:
                     record.setdefault("initial_status", record["status"])
+                    if "failure_reason" in record:
+                        record["initial_failure_reason"] = record.pop("failure_reason")
                     record["checked_pages"] += alternate["checked_pages"]
                     record["status"] = alternate["status"]
                     record["stage"] = "alternate"
