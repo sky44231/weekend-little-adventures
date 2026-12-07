@@ -1,176 +1,188 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T14:13:17+08:00",
+  "generated_at": "2026-12-07T23:31:08+08:00",
   "weekend_start": "2026-12-12",
   "weekend_end": "2026-12-13",
   "events": [
     {
-      "title": "歸仁耶誕城聖誕市集",
-      "date": "2026-12-12",
-      "date_label": "2026-12-12 至 2026-12-13",
-      "location": "歸仁文化中心戶外廣場",
+      "title": "2026台南萌市力 萌力爭霸戰",
       "city": "台南",
-      "summary": "親子共度聖誕節的溫馨市集，還有絢麗聖誕樹點燈！",
-      "highlights": [
-        "13米高聖誕樹點燈儀式",
-        "百攤市集帶來多元美食與商品",
-        "適合全家大小共度聖誕佳節"
-      ],
-      "source_url": "https://www.tainanoutlook.com/activities/merry-christmas"
+      "location": "麻豆區｜曾文市政願景園區",
+      "date": "2026-12-12",
+      "date_label": "12/12 10:00–16:00",
+      "summary": "和吉祥物見面、玩氣墊、逛市集。",
+      "highlights": [],
+      "source_url": "https://info.tainan.gov.tw/News_Content.aspx?n=25742&s=8849915",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "10:00",
+          "end": "16:00",
+          "source_url": "https://info.tainan.gov.tw/News_Content.aspx?n=25742&s=8849915"
+        }
+      ]
     },
     {
       "title": "聖誕魔法奇幻夜",
-      "date": "2026-12-12",
-      "date_label": "2026/12/12 - 2026/12/13",
-      "location": "假日廣場",
       "city": "台南",
-      "summary": "親子聖誕活動，透過音樂舞蹈尋找最棒的聖誕禮物。",
-      "highlights": [
-        "免費入場，適合全家大小",
-        "活動時間：16:00",
-        "精彩表演與互動"
-      ],
-      "source_url": "https://www.tmcc.gov.tw/Event/C000014/7847624e-4daf-4075-bbff-96fc1fbaa330"
+      "location": "東區｜臺南文化中心假日廣場",
+      "date": "2026-12-12",
+      "date_label": "12/12 16:00–18:00；12/13 16:00–18:00",
+      "summary": "在戶外看聖誕主題演出。",
+      "highlights": [],
+      "source_url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25538",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "16:00",
+          "end": "18:00",
+          "source_url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25538"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "16:00",
+          "end": "18:00",
+          "source_url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25539"
+        }
+      ]
     },
     {
-      "title": "聖誕小屋手作活動",
-      "date": "2026-12-12",
-      "date_label": "2026-12-12 14:00-15:00",
-      "location": "新總館1樓展示區",
+      "title": "親子廚房聖誕節特別活動：水果夏洛特＆DIY 聖誕珍珠花環",
       "city": "台南",
-      "summary": "來聽故事，共創聖誕小屋，享受親子時光!",
-      "highlights": [
-        "適合3-12歲孩子參加",
-        "邀請作家許茉莉分享故事",
-        "手作活動獨特有趣"
-      ],
-      "source_url": "https://www.tnpl.tn.edu.tw/za5180742576230042940/n1Content"
+      "location": "安平區｜安平兒福中心",
+      "date": "2026-12-12",
+      "date_label": "12/12 10:30–12:00",
+      "summary": "親子一起做水果蛋糕和花環。適合滿 2 歲半至未滿 13 歲，費用及報名見公告。",
+      "highlights": [],
+      "source_url": "https://childcare.tainan.gov.tw/ParentingActDt?a_id=9637",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "10:30",
+          "end": "12:00",
+          "source_url": "https://childcare.tainan.gov.tw/ParentingActDt?a_id=9637"
+        }
+      ]
     },
     {
-      "title": "關西仙草節",
+      "title": "2026 街頭玩童｜鹽埕兒童街區遊戲日",
+      "city": "高雄",
+      "location": "鹽埕區｜鹽埕綠廊",
       "date": "2026-12-12",
-      "date_label": "2026/12/12-12/13",
-      "location": "新竹縣關西鎮",
+      "date_label": "12/12 11:30；12/13 11:30",
+      "summary": "玩木棧板遊具、逛紙箱商店街；遊具及演出免報名。",
+      "highlights": [],
+      "source_url": "https://www.accupass.com/event/2611180246187315645700",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "11:30",
+          "end": null,
+          "source_url": "https://www.accupass.com/event/2611180246187315645700"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "11:30",
+          "end": null,
+          "source_url": "https://www.accupass.com/event/2611180246187315645700"
+        }
+      ]
+    },
+    {
+      "title": "《野，不遠》野生動物保育祭",
+      "city": "高雄",
+      "location": "鹽埕區｜駁二藝術特區 P2 倉庫",
+      "date": "2026-12-12",
+      "date_label": "12/12 12:00–20:00；12/13 12:00–20:00",
+      "summary": "從野生動物主題展示認識台灣生態。",
+      "highlights": [],
+      "source_url": "https://www.wildonetaiwan.org/news/1016",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.wildonetaiwan.org/news/1016"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.wildonetaiwan.org/news/1016"
+        }
+      ]
+    },
+    {
+      "title": "《海象莫雷的漂流日誌》",
+      "city": "高雄",
+      "location": "鳳山區｜衛武營國家藝術文化中心",
+      "date": "2026-12-12",
+      "date_label": "12/12 15:00；12/12 19:30；12/13 11:00；12/13 15:00",
+      "summary": "跟著海象莫雷展開舞台冒險；票價及入場規定以節目頁為準。",
+      "highlights": [],
+      "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "15:00",
+          "end": null,
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        },
+        {
+          "date": "2026-12-12",
+          "start": "19:30",
+          "end": null,
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "11:00",
+          "end": null,
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "15:00",
+          "end": null,
+          "source_url": "https://www.npac-weiwuying.org/programs/6ab0da798697570008853e87"
+        }
+      ]
+    },
+    {
+      "title": "繪本故事時光｜耶誕節特別活動",
       "city": "屏東",
-      "summary": "童趣延續世代同行的仙草文化盛宴！",
-      "highlights": [
-        "有救援小英雄波力現身，親子互動。",
-        "多樣化的DIY農場體驗活動。",
-        "美麗花海及免費茶試飲。"
-      ],
-      "source_url": "https://fae.moa.gov.tw/theme_list.php?theme=news&sub_theme=event_info"
+      "location": "恆春鎮｜誠品書店恆春限定店 1F 主題書展區",
+      "date": "2026-12-12",
+      "date_label": "12/12 13:00–14:00",
+      "summary": "聽《尋找世界上最棒的聖誕樹》，報名狀態請看主辦頁。",
+      "highlights": [],
+      "source_url": "https://meet.eslite.com/tw/tc/artshow/202611230015",
+      "sessions": [
+        {
+          "date": "2026-12-12",
+          "start": "13:00",
+          "end": "14:00",
+          "source_url": "https://meet.eslite.com/tw/tc/artshow/202611230015"
+        }
+      ]
     },
     {
-      "title": "所有一切都是我的風格－郭悅暘、陳亮創作展",
-      "date": "2026-12-12",
-      "date_label": "2026/12/12-03/01",
-      "location": "原住民族文化園區",
+      "title": "2026 聲浪藝術節｜聖誕魔幻音符",
       "city": "屏東",
-      "summary": "這是探索創作風格的展覽，適合家庭參觀。",
-      "highlights": [
-        "探索原住民文化藝術表現。",
-        "互動式展覽讓孩子更投入。",
-        "豐富的文化背景知識分享。"
-      ],
-      "source_url": "https://www.tacp.gov.tw/"
-    },
-    {
-      "title": "親子夜宿海生館",
-      "date": "2026-12-12",
-      "date_label": "待確認",
-      "location": "國立海洋生物博物館",
-      "city": "屏東",
-      "summary": "夜宿活動，讓孩子近距離接觸海洋生物。",
-      "highlights": [
-        "體驗夜間海洋生物的生態。",
-        "教育性和趣味性兼具的活動。",
-        "增強親子間的互動和交流。"
-      ],
-      "source_url": "https://www.nmmba.gov.tw/"
-    },
-    {
-      "title": "小小手作體驗",
-      "date": "2026-12-12",
-      "date_label": "待確認",
-      "location": "高雄市",
-      "city": "高雄",
-      "summary": "結合手作與親子互動的活動。",
-      "highlights": [
-        "引導孩子發揮創意與動手能力。",
-        "開放心靈與藝術的潛能。",
-        "適合各年齡層的家庭參與。"
-      ],
-      "source_url": "https://www.madou.org.tw/"
-    },
-    {
-      "title": "高雄棒球史講座",
-      "date": "2026-12-12",
-      "date_label": "2026-12-12 14:00",
-      "location": "高雄市立歷史博物館203多功能室",
-      "city": "高雄",
-      "summary": "探索高雄的棒球歷史與文化，適合全家參加。",
-      "highlights": [
-        "了解1929年台灣少棒歷史",
-        "名師講授棒球背後故事",
-        "適合全家一起學習"
-      ],
-      "source_url": "https://www.khm.org.tw/tw/event/detail/413"
-    },
-    {
-      "title": "義大遊樂世界聖誕活動",
-      "date": "2026-12-12",
-      "date_label": "2026-12-12 啟動",
-      "location": "義大遊樂世界",
-      "city": "高雄",
-      "summary": "歡慶雪花聖誕季，適合全家游玩，優惠票價等你來！",
-      "highlights": [
-        "穿紅白服裝享票價優惠",
-        "與恐龍近距離互動",
-        "無與倫比的遊樂設施"
-      ],
-      "source_url": "https://www.edathemepark.com.tw/"
-    },
-    {
-      "title": "1212年終盛典",
-      "date": "2026-12-12",
-      "date_label": "2026-12-12",
-      "location": "遠東蘇果百貨高雄店",
-      "city": "高雄",
-      "summary": "全家共享年終優惠，品味各式商品活動。",
-      "highlights": [
-        "滿額優惠活動",
-        "多種家庭商品可選擇",
-        "適合全家一起參加"
-      ],
-      "source_url": "https://www.sogo.com.tw/promotion/"
-    },
-    {
-      "title": "文化政策講座",
-      "date": "2026-12-12",
-      "date_label": "2026-12-12 15:00",
-      "location": "三餘書店3F",
-      "city": "高雄",
-      "summary": "針對文化政策的理解，適合家庭參與。",
-      "highlights": [
-        "自由入場，座位有限",
-        "了解文化與社會的連結",
-        "增進家庭對文化的認識"
-      ],
-      "source_url": "https://www.takaobooks.tw/html/news_info?p_guid=6af41b2a6f485"
-    },
-    {
-      "title": "親子講座：音樂與文化",
+      "location": "恆春鎮｜恆春文化中心劇場館表演廳",
       "date": "2026-12-13",
-      "date_label": "2026-12-13 18:30",
-      "location": "三餘書店3F",
-      "city": "高雄",
-      "summary": "共同理解獨立音樂背後的故事，親子同樂學習。",
-      "highlights": [
-        "適合家長與孩子一起參加",
-        "探討音樂在文化中的角色",
-        "親子交流的好機會"
-      ],
-      "source_url": "https://www.takaobooks.tw/html/main"
+      "date_label": "12/13 14:30",
+      "summary": "管樂演奏搭配劇場故事；票價及兒童入場規定請看節目頁。",
+      "highlights": [],
+      "source_url": "https://www.opentix.life/event/2071876226227695617",
+      "sessions": [
+        {
+          "date": "2026-12-13",
+          "start": "14:30",
+          "end": null,
+          "source_url": "https://www.opentix.life/event/2071876226227695617"
+        }
+      ]
     }
   ]
 }
