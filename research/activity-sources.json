@@ -94,7 +94,7 @@
         "id": 14,
         "category": "親子館、社福與教育",
         "name": "臺南市家庭教育中心",
-        "url": "https://family.tn.edu.tw/"
+        "url": "https://web.tainan.gov.tw/family/default.aspx"
       },
       {
         "id": 15,
@@ -118,7 +118,7 @@
         "id": 18,
         "category": "博物館、文化園區與觀光工廠",
         "name": "奇美博物館",
-        "url": "https://www.chimeimuseum.org/"
+        "url": "https://www.chimeimuseum.com.tw/visit"
       },
       {
         "id": 19,
@@ -214,13 +214,13 @@
         "id": 34,
         "category": "農作、生態與戶外",
         "name": "雲嘉南濱海國家風景區管理處",
-        "url": "https://swcoast-nsa.gov.tw/"
+        "url": "https://www.swcoast-nsa.gov.tw/zh-tw/news"
       },
       {
         "id": 35,
         "category": "農作、生態與戶外",
         "name": "台江國家公園管理處",
-        "url": "https://www.tjnp.gov.tw/"
+        "url": "https://www.tjnp.gov.tw/ch/titlelist/latest-news"
       },
       {
         "id": 36,
@@ -1125,7 +1125,7 @@
         "category": "農漁會與農作",
         "name": "萬丹鄉農會（萬丹紅豆牛奶節/採紅豆與紅豆餅DIY）",
         "search": "公開網站及社群關鍵字",
-        "url": "https://www.pwfa.org.tw/m/"
+        "url": "https://www.pwfa.org.tw/m/404-1023-1711.php?Lang=zh-tw"
       },
       {
         "id": 86,
@@ -1283,7 +1283,7 @@
         "id": 11,
         "category": "親子館、社福與教育",
         "name": "高雄市政府文化局",
-        "url": "https://www.khcc.gov.tw/"
+        "url": "https://khcc.kcg.gov.tw/rwd_home03.aspx?AP=%24M102_TYPE-%5E%24M102_HISTORY-0%5E%24M102_KEYWORD-%5E%24M102_ORG-02&EXEC=L&ID=%24M102&IDK=2"
       },
       {
         "id": 12,
@@ -1361,19 +1361,19 @@
         "id": 24,
         "category": "藝文特區、博物館與科學場館",
         "name": "紅毛港文化園區",
-        "url": "https://hongmaogang.khcc.gov.tw/"
+        "url": "https://hongmaogang.hmg.org.tw/home01.aspx?ID=1"
       },
       {
         "id": 25,
         "category": "藝文特區、博物館與科學場館",
         "name": "鳳儀書院",
-        "url": "https://fongyi.khcc.gov.tw/"
+        "url": "https://fongyiacademy.kcg.gov.tw/home01.aspx?ID=1"
       },
       {
         "id": 26,
         "category": "藝文特區、博物館與科學場館",
         "name": "旗山生活文化園區",
-        "url": "https://cishan.khcc.gov.tw/"
+        "url": "https://cishan88.kcg.gov.tw/cp.aspx?n=FBE7BA79556CF289"
       },
       {
         "id": 27,
@@ -1391,13 +1391,13 @@
         "id": 29,
         "category": "藝文特區、博物館與科學場館",
         "name": "大東文化藝術中心",
-        "url": "https://dadongcenter.khcc.gov.tw/"
+        "url": "https://dadongcenter.kcg.gov.tw/home01.aspx"
       },
       {
         "id": 30,
         "category": "藝文特區、博物館與科學場館",
         "name": "岡山文化中心",
-        "url": "https://gangshan.khcc.gov.tw/"
+        "url": "https://gangshan-center.kcg.gov.tw/home01.aspx?ID=1"
       },
       {
         "id": 31,

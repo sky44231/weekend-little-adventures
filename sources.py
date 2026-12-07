@@ -64,9 +64,14 @@ def domain(url):
     return (urlsplit(url).hostname or "").lower().removeprefix("www.")
 
 
-def robots_for(session, url):
+def origin(url):
     location = urlsplit(url)
-    robots_url = urlunsplit((location.scheme, location.netloc, "/robots.txt", "", ""))
+    return location.scheme, location.netloc.lower()
+
+
+def robots_for(session, url):
+    scheme, netloc = origin(url)
+    robots_url = urlunsplit((scheme, netloc, "/robots.txt", "", ""))
     parser = RobotFileParser()
     try:
         _, body = load_page(session, robots_url)
@@ -194,14 +199,14 @@ def scan():
     for record, candidates in outcomes:
         if candidates:
             continue
-        # Every path on this origin shares its robots file. Rechecking another
-        # page cannot recover a failed policy download during this pass.
-        if record["stage"] == "robots" and record["status"] != "robots_disallowed":
-            continue
+        # Alternate hostnames like www.example.org have their own robots policy.
+        policy_unavailable = record["stage"] == "robots" and record["status"] != "robots_disallowed"
         attempted = set()
         def attempt(links):
             for link in links:
                 if link in attempted or domain(link) != domain(record["url"]):
+                    continue
+                if policy_unavailable and origin(link) == origin(record["url"]):
                     continue
                 attempted.add(link)
                 alternate, matches = scan_source(dict(url=link, cities=record["cities"], names=record["names"]))
@@ -218,7 +223,7 @@ def scan():
                 if matches:
                     break
         attempt(known.get(record["url"], []))
-        if token and not candidates:
+        if token and not candidates and not policy_unavailable:
             try:
                 attempt(discover_entries(record, token))
             except (ValueError, requests.RequestException) as error:
