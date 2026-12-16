@@ -17,7 +17,7 @@ on:
       discover:
         description: 加跑來源及 AI 候選整理（不自動上架候選）
         type: boolean
-        default: false
+        default: true
 
 concurrency:
   group: weekend-pages
@@ -66,8 +66,8 @@ jobs:
         with:
           name: source-audit
           path: source-audit.json
-          if-no-files-found: ignore
-      # Candidates stay in the runner workspace, not in the public site or a public artifact.
+          if-no-files-found: warn
+      # Unverified candidates are never published.
       - name: 候選數與審核提示
         run: echo '候選未發布。請核對活動公告、縣市和場次後才更新核驗檔。' >> "$GITHUB_STEP_SUMMARY"
 
@@ -86,7 +86,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: 核驗發布規則
-        run: python -m unittest test_publish_verified.py
+        run: python -m unittest test_publish_verified.py test_source_report.py
       - name: 安裝渲染環境
         run: |
           pip install -r requirements.txt
@@ -98,6 +98,9 @@ jobs:
           CARD_WIDTH: ${{ vars.CARD_WIDTH || '1080' }}
           CARD_HEIGHT: ${{ vars.CARD_HEIGHT || '1080' }}
         run: python publish_verified.py --width "$CARD_WIDTH" --height "$CARD_HEIGHT" --github-output "$GITHUB_OUTPUT"
+      - name: 驗證公開產物
+        if: steps.build.outputs.ready == 'true'
+        run: python validate_release.py
       - name: 提交並推送公開產物
         if: steps.build.outputs.ready == 'true'
         run: |
@@ -126,3 +129,28 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [discovery, generate, deploy]
+    if: always() && github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai && (needs.discovery.result == 'failure' || needs.generate.result != 'success' || needs.deploy.result != 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 建立或更新異常追蹤 Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DISCOVERY: ${{ needs.discovery.result }}
+          GENERATE: ${{ needs.generate.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          title='週末小探險｜自動更新異常'
+          body="discovery=$DISCOVERY generate=$GENERATE deploy=$DEPLOY; $RUN_URL"
+          number=$(gh issue list --state open --search "$title in:title" --json number,title --jq 'map(select(.title == "週末小探險｜自動更新異常")) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

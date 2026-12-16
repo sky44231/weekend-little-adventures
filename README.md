@@ -1,4 +1,4 @@
-# 週末小探險｜182 個主機、185 個網址自動更新
+# 週末小探險｜南高屏來源自動稽核與核驗發布
 
 每天台灣時間 **08:00** 自動執行，也能在 Actions 手動觸發。平日會查接下來的週六日，週末會查當週六日。GitHub 排程可能延後啟動。
 
@@ -54,3 +54,11 @@
 - 發布來源只有 `research/verified-weekends/YYYY-MM-DD.json`，日期是週六台灣日期。每個活動要核對活動專屬公告、完整名稱、行政區及具體場次；有分場時逐一列出日期、開始時間、各場原始連結。未公告的結束時間不填，不代判尚有名額。請勿把 AI 候選檔改名當作核驗檔。
 - 觸及核驗檔會重建並發布，不消耗 OpenAI 額度。原定 08:00 候選探索仍可執行，與公開產物分離；不會把模型整理結果直接發布。人工觸發時可以額外選候選探索，或使用獨立的來源可讀性稽核。
 - 編輯應確認來源頁的名稱、地點及場次，不是只確認連結可開。發布程式拒收區域矛盾、場次缺漏、重複、不在該週末、或首頁式連結。沒有核驗檔或核驗／圖卡失敗時保留上一個部署，前端會標示過期。JSON 完整列出所有核驗項目，圖卡各縣市最多精選一項。
+
+## 維護補充
+- 來源清單現有 340 筆（台南 110、高雄 114、屏東 116）；實際唯一網址與主機數以每次稽核為準，上文 185 為歷史基準。
+- source-audit.json 的 catalog_rows 逐一對應來源 ID（縣市加原編號），含類型、網址、原始狀態及原因。success_candidate 僅代表候選；no_new_activity_detected 不證明站上沒有活動；restricted 含缺網址、robots、登入或內容限制。
+- 每日排程及手動預設掃描；手動可取消 discover 只發布。缺少本週核驗檔現在明確失敗，不再以成功但跳過部署呈現。仍保留人工核驗閘門，禁止直接發布模型候選。
+- GitHub Issues 異常追蹤：掃描或發布失敗、部署跳過時建立或更新同一 Issue；需啟用 Issues 及 issues:write。通知是否送達個人信箱依 GitHub 訂閱設定。
+- 本機測試：pip install -r requirements.txt；python -m unittest test_publish_verified.py test_source_report.py；核驗檔存在時執行 python publish_verified.py 再執行 python validate_release.py。後者驗證序列化 JSON 與核驗檔一致、時間戳及 PNG 尺寸，不代替人工查核原文。
+- 回復：在 GitHub revert 修改 commit；若須恢復公開產物，還原已確認的 data.json 與 latest_card.png 成對版本，再由具 Pages 權限的維護者部署；不要將候選檔當作核驗檔。

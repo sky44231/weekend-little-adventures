@@ -50,6 +50,13 @@ class PublishTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     approved(data, SAT)
 
+    def test_normalized_duplicate(self):
+        row = deepcopy(self.data["events"][0])
+        row["title"] += "！"
+        self.data["events"].append(row)
+        with self.assertRaisesRegex(ValueError, "重複"):
+            approved(self.data, SAT)
+
     def test_current_week_or_respect_weekend(self):
         self.assertEqual(weekend(date(2026, 12, 7)), SAT)
         self.assertEqual(weekend(date(2026, 12, 13)), SAT)

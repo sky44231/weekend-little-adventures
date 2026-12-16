@@ -15,6 +15,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
 
 from sources import domain, scan
+from source_report import enrich_report
 
 ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo("Asia/Taipei")
@@ -278,7 +279,6 @@ def check_openai():
 
 
 def main():
-    openai_key()
     width = int(os.environ.get("CARD_WIDTH", "1080"))
     height = int(os.environ.get("CARD_HEIGHT", "1080"))
     if (width, height) not in {(1080, 1080), (1200, 630)}:
@@ -290,6 +290,7 @@ def main():
               "host_count": len({domain(r["url"]) for r in audit}),
               "readable_hosts": len({domain(r["url"]) for r in audit if r["checked_pages"]}),
               "discovered_candidate_pages": len(candidates), "sources": audit}
+    enrich_report(report)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if not any(row["checked_pages"] for row in audit):
         raise RuntimeError("沒有成功讀取任何來源，保留上一版")
@@ -298,6 +299,7 @@ def main():
             candidates.extend(collect())
         except (KeyError, RuntimeError, ValueError) as error:
             print(f"略過選用的 Facebook 補充來源：{error}")
+    openai_key()
     payload, selected_count = combine(candidates, datetime.now(TZ).date())
     report.update(selected_for_openai=selected_count, generated_events=len(payload["events"]))
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

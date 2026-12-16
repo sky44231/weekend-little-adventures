@@ -5,6 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import unicodedata
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -58,7 +59,7 @@ def approved(raw, saturday):
         if (city not in DISTRICTS or district.removesuffix("市").removesuffix("區").removesuffix("鎮").removesuffix("鄉") not in DISTRICTS[city]
                 or OUTSIDE.search(whole) or any(f"{x}市" in whole or f"{x}縣" in whole for x in CITY if x != city)):
             raise ValueError(f"縣市與場地不相符：{title}")
-        key = (city, title)
+        key = (city, re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", title).casefold()))
         if key in seen or not row["sessions"]:
             raise ValueError(f"活動重複或沒有已核驗場次：{title}")
         seen.add(key)
@@ -109,7 +110,7 @@ def render(payload, path, width, height):
     footer{{color:#365747;font-size:19px}}
     @media(min-aspect-ratio: 3/2){{main{{padding:26px 36px;gap:14px}}h1{{font-size:58px}} section{{grid-template-columns:repeat({len(featured)},minmax(0,1fr))}} article{{display:block;padding:18px;font-size:19px}} .stamp{{min-height:62px;margin-bottom:13px;font-size:43px}} h2{{font-size:24px}}}}
     </style><main><header><h1>週末小探險</h1><p>{start} ～ {end}｜各地精選，完整場次見網站</p></header>
-    <section>{"".join(cards)}</section><footer>網站共 {len(payload["events"])} 項已核活動｜名額及異動依主辦公告</footer></main>"""
+    <section>{"".join(cards)}</section><footer>網站共 {len(payload["events"])} 項已核活動｜名額及異動依主辦公告<br>更新：{escape(payload["generated_at"][:16].replace("T", " "))}（台灣時間）</footer></main>"""
     import os
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None)
@@ -141,7 +142,7 @@ def main():
         if cli.github_output:
             with cli.github_output.open("a") as f:
                 print("ready=false", file=f)
-        return
+        raise SystemExit("缺少本週核驗檔，停止發布")
     if (cli.width, cli.height) not in {(1080, 1080), (1200, 630)}:
         raise ValueError("不支援的圖卡尺寸")
     payload = approved(json.loads(manifest.read_text(encoding="utf-8")), saturday)
