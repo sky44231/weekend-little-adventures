@@ -13,6 +13,8 @@ on:
       - 'sources.py'
       - 'page_reader.py'
       - 'audit.py'
+      - 'source_report.py'
+      - 'test_source_recovery.py'
 permissions:
   contents: read
 jobs:
@@ -24,7 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install 'requests>=2.32,<3'
+      - run: pip install 'requests>=2.32,<3' 'beautifulsoup4>=4.13,<5'
+      - run: python -m unittest test_source_recovery.py
       - run: python audit.py
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
@@ -52,7 +55,8 @@ jobs:
               "## 來源可讀性稽核", "",
               f"**{status}**。{message}", "",
               f"有活動候選的入口：{audit['status_counts'].get('candidate_found', 0)}。",
-              f"讀到正文的入口：{audit['readable']}/{audit['source_count']}。", "",
+              f"讀到正文的入口：{audit['readable']}/{audit['source_count']}。",
+              f"其他官方入口補回來源：{audit.get('replacement_readable_sources',0)}（不計入原主機可讀數）。", "",
               "| 入口狀態 | 數量 |",
               "|---|---:|",
           ]

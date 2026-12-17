@@ -73,3 +73,9 @@
 - 官網首頁或行事曆只有在活動本身通過核驗時才可發布，以文字片段連結指向活動名稱。未通過仍不可發布。
 - 來源 HTTP 500/502/503/504 最多重試兩次，仍失敗則記錄。原有完整日期、場次、去重與舊版保護保留。
 - 回歸測試：`python -m unittest test_verify_evidence.py`（先安裝 requirements.txt）。
+
+## 主機可讀性改善
+- 連線與讀取逾時上限 10/20 秒；暫時連線錯誤及 HTTP 500/502/503/504 最多重試兩次。DNS/TLS 等故障可嘗試同一網域的 www/非 www 公開入口；不關閉 TLS 驗證、不繞過 robots 或 403/429。
+- 掃描入口及每次重新導向均檢查 robots；薄頁只沿合法活動連結探索，實際讀到正文才列為可讀。獨立稽核使用與正式掃描一致的 BeautifulSoup 解析器。
+- `research/replacement-entries.json` 為經人工確認的其他官方入口。原 URL、原主機分母與失敗原因保留，替代入口另列 `replacement_readable_sources`，不得計入原主機可讀率。替代活動仍須通過既有發布核驗。
+- 回歸測試 `python -m unittest test_source_recovery.py`；驗收以來源可讀性稽核的實際逐站 JSON 為準。

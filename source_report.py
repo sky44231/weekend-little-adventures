@@ -30,7 +30,9 @@ def enrich_report(report, catalog=None):
             url = entry.get("url")
             record = lookup.get(canonical(url)) if url else None
             state, reason = classify(record) if record else ("restricted", "missing_url") if not url else ("failed", "not_scanned")
-            rows.append(dict(source_id=f"{city}:{entry.get('id', index+1)}", city=city, name=entry["name"], source_type=entry.get("category"), url=url, state=state, reason=reason, raw_status=record["status"] if record else None))
+            rows.append(dict(source_id=f"{city}:{entry.get('id', index+1)}", city=city, name=entry["name"], source_type=entry.get("category"), url=url, state=state, reason=reason, raw_status=record["status"] if record else None, replacement_readable=bool(record and record.get("replacement_checked_pages")), replacement_attempts=record.get("replacement_attempts", []) if record else []))
+    report["replacement_readable_sources"] = sum(bool(r.get("replacement_checked_pages")) for r in report["sources"])
+    report["effective_readable_catalog_rows"] = sum(r["state"] in {"success_candidate", "no_new_activity_detected"} or r["replacement_readable"] for r in rows)
     report["catalog_rows"] = rows
     report["catalog_status_counts"] = dict(Counter(r["state"] for r in rows))
     return report

@@ -50,7 +50,7 @@ def load_sources():
 
 
 def load_page(session, url):
-    with session.get(url, timeout=(5, 8), stream=True) as response:
+    with session.get(url, timeout=(10, 20), stream=True) as response:
         response.raise_for_status()
         kind = response.headers.get("Content-Type", "").lower()
         if "html" not in kind and "text/plain" not in kind:
@@ -87,7 +87,7 @@ def robots_for(session, url):
     return parser
 
 
-def inspect_page(body, url):
+def inspect_page(body, url, allow_thin=False):
     try:
         from bs4 import BeautifulSoup
     except ImportError:
@@ -103,13 +103,13 @@ def inspect_page(body, url):
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
         for tag in soup(["script", "style", "noscript", "svg", "footer"]):
             tag.decompose()
-        region = soup.find("main") or soup.body or soup
+        region = soup.find("main") or soup.find("article") or soup.body or soup
         content = " ".join(region.stripped_strings)
+        if len(content) < 40 and soup.body:
+            content = " ".join(soup.body.stripped_strings)
         items = [(a["href"], a.get_text(" ", strip=True)) for a in soup.find_all("a", href=True)]
-    if BLOCK_HINT.search(title) or re.search(r"404 not found|page not found|找不到網頁", title, re.I):
+    if BLOCK_HINT.search(title + " " + content[:250]) or re.search(r"404 not found|page not found|找不到網頁", title, re.I):
         raise ValueError("access_wall_or_missing")
-    if len(content) < 40:
-        raise ValueError("insufficient_text")
     anchors = {}
     for href, label in items:
         target = canonical(urljoin(url, href))
@@ -124,6 +124,8 @@ def inspect_page(body, url):
         bool(DATE_HINT.search(anchors[link])),
         bool(TITLE_HINT.search(anchors[link])),
     ), reverse=True)
+    if len(content) < 40 and not allow_thin:
+        raise ValueError("insufficient_text")
     return title, content, ordered
 
 
@@ -158,6 +160,46 @@ def fetch_failure_reason(error):
     return next((reason for reason in priority if reason in reasons), "transport_error")
 
 
+def load_allowed_page(session, url, rules=None):
+    """Check robots on every navigation, including redirects. Never cross domains implicitly."""
+    start = domain(url)
+    for _ in range(6):
+        if urlsplit(url).scheme != "https" or domain(url) != start:
+            raise ValueError("redirect_outside_origin")
+        policy = rules or robots_for(session, url)
+        if not policy.can_fetch(AGENT, url):
+            raise ValueError("robots_disallowed")
+        with session.get(url, timeout=(10, 20), stream=True, allow_redirects=False) as response:
+            if response.is_redirect:
+                url = urljoin(url, response.headers["Location"])
+                rules = None
+                continue
+            response.raise_for_status()
+            kind = response.headers.get("Content-Type", "").lower()
+            if "html" not in kind and "text/plain" not in kind:
+                raise ValueError("unsupported_content")
+            body = bytearray()
+            for chunk in response.iter_content(16384):
+                body.extend(chunk)
+                if len(body) >= MAX_BYTES:
+                    break
+            return response.url, bytes(body[:MAX_BYTES])
+    raise ValueError("redirect_limit")
+
+
+def recovery_urls(record):
+    """Retry genuine transport failures or obsolete/thin paths, never denial/rate limits."""
+    url = record["url"]
+    p = urlsplit(url)
+    reason = record.get("failure_reason")
+    if reason in {"dns_resolution", "certificate_verification", "connect_timeout", "read_timeout", "connection_reset"} and p.hostname and not p.port:
+        host = p.hostname[4:] if p.hostname.startswith("www.") else "www." + p.hostname
+        return [urlunsplit(p._replace(netloc=host))]
+    if record["stage"] == "entry" and record["status"] in {"http_404", "insufficient_text"} and p.path not in {"", "/"}:
+        return [urlunsplit(p._replace(path="/", query="", fragment=""))]
+    return []
+
+
 def scan_source(entry):
     root = entry["url"]
     record = dict(entry, status="request_failed", checked_pages=0, candidates=0)
@@ -165,7 +207,7 @@ def scan_source(entry):
     try:
         with requests.Session() as session:
             session.headers["User-Agent"] = AGENT
-            retry = Retry(total=1, backoff_factor=1, status_forcelist=(502, 503, 504), respect_retry_after_header=False, raise_on_status=False)
+            retry = Retry(total=2, connect=2, read=2, status=2, backoff_factor=1, status_forcelist=(500, 502, 503, 504), allowed_methods={"GET"}, respect_retry_after_header=False, raise_on_status=False)
             session.mount("https://", HTTPAdapter(max_retries=retry))
             record["stage"] = "robots"
             rules = robots_for(session, root)
@@ -173,21 +215,26 @@ def scan_source(entry):
                 record["status"] = "robots_disallowed"
                 return record, pages
             record["stage"] = "entry"
-            actual, body = load_page(session, root)
-            title, content, links = inspect_page(body, actual)
-            record["checked_pages"] = 1
-            record["resolved_url"] = actual
-            entrypoints = [(actual, title, content)]
+            actual, body = load_allowed_page(session, root, rules)
+            title, content, links = inspect_page(body, actual, allow_thin=True)
+            entrypoints = []
+            if len(content) >= 40:
+                record["checked_pages"] = 1
+                record["resolved_url"] = actual
+                entrypoints.append((actual, title, content))
             for link in links[:4]:
-                if domain(link) != domain(root) or not rules.can_fetch(AGENT, link):
+                if domain(link) != domain(root):
                     continue
                 try:
-                    final, data = load_page(session, link)
+                    final, data = load_allowed_page(session, link, rules if origin(link) == origin(root) else None)
                     heading, body_text, _ = inspect_page(data, final)
                     record["checked_pages"] += 1
+                    record.setdefault("resolved_url", final)
                     entrypoints.append((final, heading, body_text))
                 except (requests.RequestException, ValueError):
                     record["child_failures"] = record.get("child_failures", 0) + 1
+            if not entrypoints:
+                raise ValueError("insufficient_text")
             for link, heading, body_text in entrypoints:
                 match = DATE_HINT.search(body_text)
                 if match and len(body_text) >= 80:
@@ -234,6 +281,8 @@ def scan():
     for record, candidates in outcomes:
         if candidates:
             continue
+        if record["status"] in {"robots_disallowed", "http_401", "http_403", "http_429", "access_wall_or_missing"}:
+            continue
         # Alternate hostnames like www.example.org have their own robots policy.
         policy_unavailable = record["stage"] == "robots" and record["status"] != "robots_disallowed"
         attempted = set()
@@ -259,12 +308,26 @@ def scan():
                     record["candidates"] = len(candidates)
                 if matches:
                     break
-        attempt(known.get(record["url"], []))
+        attempt(known.get(record["url"], []) + recovery_urls(record))
         if token and not candidates and not policy_unavailable:
             try:
                 attempt(discover_entries(record, token))
             except (ValueError, requests.RequestException) as error:
                 record["discovery_error"] = type(error).__name__
+    # Official replacement entrances use their own robots policy and separate metrics.
+    replacements_path = ROOT / "research/replacement-entries.json"
+    replacements = json.loads(replacements_path.read_text()) if replacements_path.exists() else {}
+    for record, candidates in outcomes:
+        if record["checked_pages"]:
+            continue
+        for link in replacements.get(record["url"], []):
+            alt, matches = scan_source(dict(url=link, cities=record["cities"], names=record["names"]))
+            record.setdefault("replacement_attempts", []).append({"url":link,"status":alt["status"],"checked_pages":alt["checked_pages"],"resolved_url":alt.get("resolved_url")})
+            if alt["checked_pages"]:
+                record["replacement_checked_pages"] = alt["checked_pages"]
+                candidates.extend(matches)
+                record["replacement_candidates"] = len(matches)
+                break
     records, pages = [], {}
     for record, candidates in outcomes:
         records.append(record)
