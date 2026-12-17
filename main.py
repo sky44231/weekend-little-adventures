@@ -81,6 +81,26 @@ def retry_delay(header, attempt):
     return 5 * 2 ** attempt
 
 
+def openai_error_detail(response, token):
+    """Expose API error fields, not request bodies or authorization headers."""
+    try:
+        error = response.json().get("error", {})
+        if not isinstance(error, dict):
+            error = {}
+    except (ValueError, AttributeError):
+        error = {}
+    def safe(value):
+        text = str(value or "unknown")
+        if token:
+            text = text.replace(token, "[REDACTED]")
+        text = re.sub(r"sk-[A-Za-z0-9_-]{8,}", "[REDACTED]", text)
+        return " ".join(text.split())[:500]
+    # Only expose message for known request-format errors, not arbitrary upstream data.
+    fields = " ".join(f"{k}={safe(error.get(k))}" for k in ("type", "code", "param"))
+    message = safe(error.get("message"))
+    return f"{fields} request_id={safe(response.headers.get('x-request-id'))} message={message}"
+
+
 def post_json(service, endpoint, token, body, timeout, params=None):
     for attempt in range(4):
         try:
@@ -92,6 +112,10 @@ def post_json(service, endpoint, token, body, timeout, params=None):
         except requests.RequestException as error:
             result = error.response
             status = result.status_code if result is not None else None
+            if service == "OpenAI" and status == 400:
+                detail = openai_error_detail(result, token)
+                print(f"OpenAI HTTP 400: {detail}", flush=True)
+                raise RuntimeError(f"OpenAI 請求失敗（HTTP 400）: {detail}") from None
             if service == "OpenAI" and status == 429:
                 code, retryable = openai_rate_error(result)
                 delay = max(5 * 2 ** attempt, retry_delay(result.headers.get("Retry-After"), attempt))
