@@ -34,7 +34,8 @@ def required_text(v, maximum):
 def source_link(v):
     url = urlsplit(required_text(v, 900))
     if (url.scheme != "https" or not url.hostname or url.username or url.password
-            or "." not in url.hostname or url.path.strip("/") in {"", "main", "home", "index.html", "promotion"}):
+            or "." not in url.hostname or (url.path.strip("/") in {"", "main", "home", "index.html", "promotion"}
+                and not re.search(r"(?:^|&)(?:id|eventid|activityid|newsid|articleid|sn|p|no|cond)=[^&]+", url.query, re.I))):
         raise ValueError("必須填寫活動專屬 HTTPS 公告，不可填首頁")
     return v
 
