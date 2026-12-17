@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-18",
+  "baseline": {
+    "hosts": 206,
+    "readable": 130
+  },
+  "cases": [
+    {
+      "original": "https://nangao.tw/",
+      "reason": "dns",
+      "proposed": "https://sstainan.com/",
+      "type": "publisher",
+      "evidence": "https://sstainan.com/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://epb2.tainan.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://www.tnepb.gov.tw/",
+      "type": "official",
+      "evidence": "https://www.tnepb.gov.tw/01_news_view.aspx?news=20261123133853569",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://bcp.culture.tainan.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://www.twtainan.net/zh-tw/attractions/detail/740/",
+      "type": "directory",
+      "evidence": "https://www.twtainan.net/zh-tw/attractions/detail/740/",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.chiensan.com.tw/",
+      "reason": "dns",
+      "proposed": "https://www.taisugar.com.tw/resting/jianshanpi/index.aspx",
+      "type": "official",
+      "evidence": "https://www.taisugar.com.tw/resting/jianshanpi/index.aspx",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.focus-square.com.tw/",
+      "reason": "dns",
+      "proposed": "https://www.focusquare.com.tw/",
+      "type": "official",
+      "evidence": "https://www.focusquare.com.tw/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.liyi-yachts.com/",
+      "reason": "dns",
+      "proposed": "https://anpingcanal.com.tw/",
+      "type": "official",
+      "evidence": "https://fishingharbor.tainan.gov.tw/News_Content.aspx?n=5562&s=609512",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.pttown.tw/",
+      "reason": "dns",
+      "proposed": "https://news.tw789.net/portal.php",
+      "type": "publisher",
+      "evidence": "https://www.tw789.net/index.php?page=about",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://childcare.pthg.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://data.gov.tw/dataset/136012",
+      "type": "directory",
+      "evidence": "https://data.gov.tw/dataset/136012",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.ptlib.nat.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://www.cultural.pthg.gov.tw/Library/index.aspx",
+      "type": "official",
+      "evidence": "https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000435",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.pt1936.com.tw/",
+      "reason": "dns",
+      "proposed": "https://www.cultural.pthg.gov.tw/pt1936/Default.aspx",
+      "type": "official",
+      "evidence": "https://portal.ptc.edu.tw/bulletin/view.php?sn=B113003181",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.hsien-chuan.com.tw/",
+      "reason": "dns",
+      "proposed": "https://jooshop.url.com.tw/128882/",
+      "type": "official",
+      "evidence": "https://www.ttfa-formosa.org.tw/factory_detail_14_126.htm",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.dalukuan.com.tw/",
+      "reason": "dns",
+      "proposed": "https://www.dalukuanland.com/",
+      "type": "official",
+      "evidence": "https://www.dalukuanland.com/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.fang-herbs.com.tw/",
+      "reason": "dns",
+      "proposed": "https://www.pingtungfarm.org.tw/2-1-1-4.html",
+      "type": "directory",
+      "evidence": "https://www.pingtungfarm.org.tw/2-1-1-4.html",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.mingquan.com.tw/",
+      "reason": "dns",
+      "proposed": "https://ezgo.ardswc.gov.tw/zh-tw/farm/1764/",
+      "type": "directory",
+      "evidence": "https://ezgo.ardswc.gov.tw/zh-tw/farm/1764/",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.paradisedeer.com.tw/",
+      "reason": "dns",
+      "proposed": "https://ljl.uukt.com.tw/",
+      "type": "partner",
+      "evidence": "https://ljl.uukt.com.tw/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.kendingluerdao.com/",
+      "reason": "dns",
+      "proposed": "https://pockenting.uukt.com.tw/",
+      "type": "partner",
+      "evidence": "https://pockenting.uukt.com.tw/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.ktnp.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://www.ktnp.gov.tw/",
+      "type": "same_host_unresolved",
+      "evidence": "https://www.ktnp.gov.tw/",
+      "action": "unresolved",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://liuqiu.pthg.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://www.dbnsa.gov.tw/zh-tw/attraction/AttractionAreaPage?a=142",
+      "type": "directory",
+      "evidence": "https://www.dbnsa.gov.tw/zh-tw/attraction/AttractionAreaPage?a=142",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.shirding.org.tw/",
+      "reason": "dns",
+      "proposed": "https://www.ktnp.gov.tw/Ecology_Detail.aspx?dsn=9BB844180349DC88&n=02ADAAFCEAA4D16A",
+      "type": "official",
+      "evidence": "https://www.ktnp.gov.tw/Ecology_Detail.aspx?dsn=9BB844180349DC88&n=02ADAAFCEAA4D16A",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.pu-cad.com.tw/",
+      "reason": "dns",
+      "proposed": "https://keid.nat.gov.tw/creativelife/information/enjoy_ct?id=98",
+      "type": "directory",
+      "evidence": "https://keid.nat.gov.tw/creativelife/information/enjoy_ct?id=98",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.tkfish.org.tw/",
+      "reason": "dns",
+      "proposed": "https://ezgo.ardswc.gov.tw/zh-tw/spot/1225/",
+      "type": "directory",
+      "evidence": "https://ezgo.ardswc.gov.tw/zh-tw/spot/1225/",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://khfood.tw/",
+      "reason": "dns",
+      "proposed": "https://inmap.tw/",
+      "type": "publisher",
+      "evidence": "https://inmap.tw/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://kfc.kcg.gov.tw/",
+      "reason": "dns",
+      "proposed": "https://ks.familyedu.moe.gov.tw/",
+      "type": "official",
+      "evidence": "https://wwwap.kcg.gov.tw/Organ_Detail.aspx?n=D33B55D537402BAA&s=DF05EC41AFEF9C70&sms=9F779BBA07F163E2",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.hongyuhang.com.tw/",
+      "reason": "dns",
+      "proposed": "https://www.hongyu-food.com.tw/",
+      "type": "official",
+      "evidence": "https://www.ttfa-formosa.org.tw/factory_detail_13_179.htm",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.tda-bag.org.tw/",
+      "reason": "dns",
+      "proposed": "https://debocraft.bestmotion.com/",
+      "type": "official",
+      "evidence": "https://debocraft.bestmotion.com/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.tzukuan.org.tw/",
+      "reason": "dns",
+      "proposed": "https://www.fishermart.com.tw/zh-TW/pages/about-us",
+      "type": "official",
+      "evidence": "https://www.fishermart.com.tw/zh-TW/pages/about-us",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.yungan.org.tw/",
+      "reason": "dns",
+      "proposed": "https://ezgo.ardswc.gov.tw/zh-tw/spot/1297/",
+      "type": "directory",
+      "evidence": "https://ezgo.ardswc.gov.tw/zh-tw/spot/1297/",
+      "action": "reference_only",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.mituo.org.tw/",
+      "reason": "dns",
+      "proposed": "https://shihsiangci.qdm.tw/",
+      "type": "official",
+      "evidence": "https://fishqrc.fa.gov.tw/zh-TW/ProducerSearch/Detail/47",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://fossil.tnc.gov.tw/",
+      "reason": "redirect",
+      "proposed": "https://culture.tainan.gov.tw/theme/content/index?Parser=1%2C51%2C369%2C367",
+      "type": "official",
+      "evidence": "https://culture.tainan.gov.tw/theme/content/index?Parser=1%2C51%2C369%2C367",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.senwho.com/",
+      "reason": "redirect",
+      "proposed": "https://senwho.com.tw/",
+      "type": "official",
+      "evidence": "https://senwho.com.tw/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://hotelcozzi.com/",
+      "reason": "redirect",
+      "proposed": "https://cozzi.cathayhotel.com.tw/cozzi/hotelfaqs/ximen",
+      "type": "official",
+      "evidence": "https://cozzi.cathayhotel.com.tw/cozzi/hotelfaqs/ximen",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://pier2.org/",
+      "reason": "redirect",
+      "proposed": "https://pier2.khcc.gov.tw/",
+      "type": "official",
+      "evidence": "https://pier2.khcc.gov.tw/",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    },
+    {
+      "original": "https://www.hanshinarena.com.tw/",
+      "reason": "redirect",
+      "proposed": "https://www.hanshin.com.tw/%E6%BC%A2%E7%A5%9E%E5%B7%A8%E8%9B%8B/tw/News/all",
+      "type": "official",
+      "evidence": "https://www.hanshin.com.tw/%E6%BC%A2%E7%A5%9E%E5%B7%A8%E8%9B%8B/tw/News/all",
+      "action": "scan_replacement",
+      "verified_by_runner": false
+    }
+  ],
+  "pingtung_additions": [
+    {
+      "id": 53,
+      "name": "港口社區發展協會（滿州採茶/陸蟹生態導覽）",
+      "url": "https://www.ktnp.gov.tw/Ecology_Detail.aspx?dsn=82FC652523030D44&n=06013821F9983579&sms=3728DA0879989694"
+    },
+    {
+      "id": 54,
+      "name": "里德社區發展協會（滿州賞鷹/生態體驗）",
+      "url": "https://www.ktnp.gov.tw/Ecology_Detail.aspx?dsn=C0A9CFFC3BAF2101&n=02ADAAFCEAA4D16A&sms=3728DA0879989694"
+    },
+    {
+      "id": 55,
+      "name": "水蛙窟社區發展協會（恆春草原生態與梅花鹿）",
+      "url": "https://shuiwaku.uukt.com.tw/"
+    },
+    {
+      "id": 86,
+      "name": "高樹鄉農會（蜜棗與鳳梨採果體驗）",
+      "url": "https://www.pthitree.com.tw/"
+    },
+    {
+      "id": 87,
+      "name": "里港鄉農會（檸檬與泰國蝦食農體驗）",
+      "url": "https://www.lgfa.org.tw/main.asp"
+    },
+    {
+      "id": 89,
+      "name": "枋山地區農會（愛文芒果採果與芒果乾DIY）",
+      "url": "https://www.mango.org.tw/"
+    },
+    {
+      "id": 90,
+      "name": "恆春鎮農會（洋蔥採收體驗與洋蔥染DIY）",
+      "url": "https://www.hcfarm.org.tw/"
+    },
+    {
+      "id": 117,
+      "name": "屏東縣政府暑期活動總覽（季節性）",
+      "url": "https://summer.pthg.gov.tw/"
+    },
+    {
+      "id": 118,
+      "name": "屏東青航站活動報名",
+      "url": "https://ycpt.pthg.gov.tw/event/activity"
+    },
+    {
+      "id": 119,
+      "name": "屏東縣休閒農業發展協會",
+      "url": "https://www.pingtungfarm.org.tw/index.html"
+    }
+  ]
+}

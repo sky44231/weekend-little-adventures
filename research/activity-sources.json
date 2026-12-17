@@ -1191,19 +1191,25 @@
         "id": 53,
         "category": "國家公園、林業與農漁村",
         "name": "港口社區發展協會（滿州採茶/陸蟹生態導覽）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.ktnp.gov.tw/Ecology_Detail.aspx?dsn=82FC652523030D44&n=06013821F9983579&sms=3728DA0879989694",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 54,
         "category": "國家公園、林業與農漁村",
         "name": "里德社區發展協會（滿州賞鷹/生態體驗）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.ktnp.gov.tw/Ecology_Detail.aspx?dsn=C0A9CFFC3BAF2101&n=02ADAAFCEAA4D16A&sms=3728DA0879989694",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 55,
         "category": "國家公園、林業與農漁村",
         "name": "水蛙窟社區發展協會（恆春草原生態與梅花鹿）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://shuiwaku.uukt.com.tw/",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 56,
@@ -1418,13 +1424,17 @@
         "id": 86,
         "category": "農漁會與農作",
         "name": "高樹鄉農會（蜜棗與鳳梨採果體驗）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.pthitree.com.tw/",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 87,
         "category": "農漁會與農作",
         "name": "里港鄉農會（檸檬與泰國蝦食農體驗）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.lgfa.org.tw/main.asp",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 88,
@@ -1436,13 +1446,17 @@
         "id": 89,
         "category": "農漁會與農作",
         "name": "枋山地區農會（愛文芒果採果與芒果乾DIY）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.mango.org.tw/",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 90,
         "category": "農漁會與農作",
         "name": "恆春鎮農會（洋蔥採收體驗與洋蔥染DIY）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.hcfarm.org.tw/",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       },
       {
         "id": 91,
@@ -1613,6 +1627,27 @@
         "category": "文化場館",
         "name": "屏東藝術館",
         "search": "屏東 屏東藝術館 公開公告與當週活動"
+      },
+      {
+        "id": 117,
+        "name": "屏東縣政府暑期活動總覽（季節性）",
+        "url": "https://summer.pthg.gov.tw/",
+        "category": "官方及地方活動補充來源",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
+      },
+      {
+        "id": 118,
+        "name": "屏東青航站活動報名",
+        "url": "https://ycpt.pthg.gov.tw/event/activity",
+        "category": "官方及地方活動補充來源",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
+      },
+      {
+        "id": 119,
+        "name": "屏東縣休閒農業發展協會",
+        "url": "https://www.pingtungfarm.org.tw/index.html",
+        "category": "官方及地方活動補充來源",
+        "url_review": "2026-12-18 public source identified; runtime unverified"
       }
     ],
     "高雄": [

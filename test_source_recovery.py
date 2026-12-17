@@ -20,3 +20,8 @@ class RecoveryTests(unittest.TestCase):
     def test_real_content(self):
         raw = b"<html><main>x</main><body><article>"+b"Real public activity announcement. "*4+b"</article></body></html>"
         self.assertGreaterEqual(len(inspect_page(raw,"https://example.org/")[1]),40)
+
+    def test_challenge_is_not_readable(self):
+        raw = b"<html><title>Checking your browser</title><body>"+b"Please wait for verification. "*5+b"</body></html>"
+        with self.assertRaisesRegex(ValueError,"access_wall_or_missing"):
+            inspect_page(raw,"https://example.org/.within.website/")

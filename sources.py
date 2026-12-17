@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 AGENT = "WeekendLittleAdventuresBot"
 TITLE_HINT = re.compile(r"活動|行事曆|報名|親子|講座|手作|市集|展演|展覽|events?|agenda", re.I)
 DATE_HINT = re.compile(r"(?:20\d{2}|11\d)[年./-]\s*\d{1,2}|\d{1,2}\s*月\s*\d{1,2}\s*日|\d{1,2}/\d{1,2}")
-BLOCK_HINT = re.compile(r"just a moment|access denied|verify you are human|登入後才能", re.I)
+BLOCK_HINT = re.compile(r"just a moment|access denied|verify you are human|making sure you.re not a bot|checking your browser|anubis|登入後才能", re.I)
 MAX_BYTES = 1_000_000
 
 
@@ -108,7 +108,7 @@ def inspect_page(body, url, allow_thin=False):
         if len(content) < 40 and soup.body:
             content = " ".join(soup.body.stripped_strings)
         items = [(a["href"], a.get_text(" ", strip=True)) for a in soup.find_all("a", href=True)]
-    if BLOCK_HINT.search(title + " " + content[:250]) or re.search(r"404 not found|page not found|找不到網頁", title, re.I):
+    if "/.within.website/" in urlsplit(url).path or BLOCK_HINT.search(title + " " + content[:250]) or re.search(r"404 not found|page not found|找不到網頁", title, re.I):
         raise ValueError("access_wall_or_missing")
     anchors = {}
     for href, label in items:
@@ -317,17 +317,21 @@ def scan():
     # Official replacement entrances use their own robots policy and separate metrics.
     replacements_path = ROOT / "research/replacement-entries.json"
     replacements = json.loads(replacements_path.read_text()) if replacements_path.exists() else {}
-    for record, candidates in outcomes:
+    def replace_source(outcome):
+        record, candidates = outcome
         if record["checked_pages"]:
-            continue
+            return
         for link in replacements.get(record["url"], []):
             alt, matches = scan_source(dict(url=link, cities=record["cities"], names=record["names"]))
             record.setdefault("replacement_attempts", []).append({"url":link,"status":alt["status"],"checked_pages":alt["checked_pages"],"resolved_url":alt.get("resolved_url")})
             if alt["checked_pages"]:
-                record["replacement_checked_pages"] = alt["checked_pages"]
+                record["replacement_checked_pages"] = record.get("replacement_checked_pages", 0) + alt["checked_pages"]
                 candidates.extend(matches)
-                record["replacement_candidates"] = len(matches)
-                break
+                record["replacement_candidates"] = len(candidates)
+                if matches:
+                    break
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        list(executor.map(replace_source, outcomes))
     records, pages = [], {}
     for record, candidates in outcomes:
         records.append(record)

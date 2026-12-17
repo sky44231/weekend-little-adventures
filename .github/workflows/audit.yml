@@ -56,7 +56,8 @@ jobs:
               f"**{status}**。{message}", "",
               f"有活動候選的入口：{audit['status_counts'].get('candidate_found', 0)}。",
               f"讀到正文的入口：{audit['readable']}/{audit['source_count']}。",
-              f"其他官方入口補回來源：{audit.get('replacement_readable_sources',0)}（不計入原主機可讀數）。", "",
+              f"其他官方入口補回來源：{audit.get('replacement_readable_sources',0)}（不計入原主機可讀數）。",
+              f"來源目錄有效可讀：{audit.get('effective_readable_catalog_rows',0)}/{len(audit.get('catalog_rows',[]))}。", "",
               "| 入口狀態 | 數量 |",
               "|---|---:|",
           ]
