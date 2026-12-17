@@ -1,0 +1,51 @@
+name: 核驗 API 400 診斷
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-api.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: 比較舊 JSON mode 與新 JSON Schema
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          from main import post_json, openai_key
+          from auto_verify import VERIFY_SCHEMA
+          endpoint = "https://api.openai.com/v1/responses"
+          # Synthetic input only. No site data or release files are written.
+          sample = json.dumps({"candidate":{"title":"測試"},"weekend":["2026-12-19","2026-12-20"],"page":"這是測試，不是活動。"},ensure_ascii=False)
+          instructions = "你是嚴格查核員。輸出 JSON object，無法確認則 row=null。"
+          base = {"model":"gpt-4o-mini","store":False,"instructions":instructions,"input":sample,"max_output_tokens":2200}
+          tests = [
+              ("old_json_mode", {"type":"json_object"}, sample),
+              ("json_mode_explicit_input", {"type":"json_object"}, "Return a JSON object only. "+sample),
+              ("new_json_schema", {"type":"json_schema","name":"verification","strict":True,"schema":VERIFY_SCHEMA}, "Return a JSON object only. "+sample),
+          ]
+          new_ok = False
+          for name, fmt, inp in tests:
+              try:
+                  result = post_json("OpenAI", endpoint, openai_key(), {**base,"input":inp,"text":{"format":fmt}}, 40)
+                  status = result.get("status")
+                  print(f"{name}: HTTP 200 status={status}", flush=True)
+                  if name == "new_json_schema":
+                      parts = [p["text"] for i in result.get("output", []) for p in i.get("content", []) if p.get("type") == "output_text"]
+                      new_ok = status == "completed" and len(parts) == 1 and json.loads(parts[0]) == {"row":None,"evidence":[]}
+              except (RuntimeError, ValueError, KeyError) as e:
+                  print(f"{name}: {e}", flush=True)
+          if not new_ok:
+              raise SystemExit("New verification schema probe failed")
+          print("New verification schema probe passed")
+          PY
