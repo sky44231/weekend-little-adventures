@@ -4,6 +4,8 @@ on:
     paths:
       - 'research/verified-weekends/**'
       - 'publish_verified.py'
+      - 'main.py'
+      - 'auto_verify.py'
       - 'docs/index.html'
       - '.github/workflows/update.yml'
   schedule:
