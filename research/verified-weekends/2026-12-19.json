@@ -1,0 +1,41 @@
+{
+  "weekend_start": "2026-12-19",
+  "weekend_end": "2026-12-20",
+  "events": [
+    {
+      "title": "第三屆香港人權作品展",
+      "city": "高雄",
+      "district": "鹽埕區",
+      "venue": "高雄市立歷史博物館",
+      "summary": "邀請小朋友認識香港的歷史與故事，享受專場導覽！",
+      "sessions": [
+        {
+          "date": "2026-12-19",
+          "start": "11:30",
+          "end": "12:00",
+          "source_url": "https://www.khm.org.tw/tw/event/detail/416"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "13:30",
+          "end": "16:00",
+          "source_url": "https://www.khm.org.tw/tw/event/detail/416"
+        }
+      ]
+    },
+    {
+      "title": "玩繪本:追追追",
+      "city": "台南",
+      "district": "歸仁",
+      "venue": "歸仁文化中心兒童故事屋",
+      "summary": "透過繪本讓孩子發揮創意與想像，探索奇妙情境。",
+      "sessions": [
+        {
+          "date": "2026-12-20",
+          "start": "10:00",
+          "source_url": "https://gueirencultural.tainan.gov.tw/calendar/3DkyPCqmrWqt"
+        }
+      ]
+    }
+  ]
+}
