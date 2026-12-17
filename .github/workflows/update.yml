@@ -6,6 +6,7 @@ on:
       - 'publish_verified.py'
       - 'main.py'
       - 'auto_verify.py'
+      - 'test_verify_evidence.py'
       - 'docs/index.html'
       - '.github/workflows/update.yml'
   schedule:
@@ -56,6 +57,8 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: 核驗引擎回歸測試
+        run: python -m unittest test_verify_evidence.py
       - name: 掃描來源並生成待核對候選
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}

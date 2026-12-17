@@ -31,10 +31,10 @@ def required_text(v, maximum):
     return v.strip()
 
 
-def source_link(v):
+def source_link(v, allow_listing=False):
     url = urlsplit(required_text(v, 900))
     if (url.scheme != "https" or not url.hostname or url.username or url.password
-            or "." not in url.hostname or (url.path.strip("/") in {"", "main", "home", "index.html", "promotion"}
+            or "." not in url.hostname or (not allow_listing and not url.fragment.startswith(":~:text=") and url.path.strip("/") in {"", "main", "home", "index.html", "promotion"}
                 and not re.search(r"(?:^|&)(?:id|eventid|activityid|newsid|articleid|sn|p|no|cond)=[^&]+", url.query, re.I))):
         raise ValueError("必須填寫活動專屬 HTTPS 公告，不可填首頁")
     return v
