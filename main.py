@@ -329,8 +329,13 @@ def main():
               "readable_hosts": len({domain(r["url"]) for r in audit if r["checked_pages"]}),
               "discovered_candidate_pages": len(candidates), "sources": audit}
     enrich_report(report)
+    from culture_feed import collect as culture_collect
+    sat, _ = weekend(datetime.now(TZ).date())
+    api_rows, api_report = culture_collect(sat)
+    report["structured_feeds"] = [api_report]
+    (ROOT / "culture-verified.json").write_text(json.dumps({"weekend_start":str(sat),"events":api_rows},ensure_ascii=False),encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if not any(row["checked_pages"] for row in audit):
+    if not any(row["checked_pages"] or row.get("replacement_checked_pages") for row in audit) and not api_rows:
         raise RuntimeError("沒有成功讀取任何來源，保留上一版")
     if os.environ.get("FB_SOURCE_URL", "").strip():
         try:

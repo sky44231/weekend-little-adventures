@@ -76,5 +76,9 @@
   ],
   "https://www.hanshinarena.com.tw/": [
     "https://www.hanshin.com.tw/%E6%BC%A2%E7%A5%9E%E5%B7%A8%E8%9B%8B/tw/News/all"
+  ],
+  "https://www.chimeimuseum.com.tw/visit": [
+    "https://www.chimeimuseum.org/event",
+    "https://www.chimeimuseum.tw/event/6ad5dd0ae827d"
   ]
 }

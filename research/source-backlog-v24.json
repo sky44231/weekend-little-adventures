@@ -1,0 +1,415 @@
+{
+  "baseline_date": "2026-12-18",
+  "baseline": {
+    "hosts": 214,
+    "readable": 137,
+    "replacement_readable_sources": 16,
+    "missing_urls": 68
+  },
+  "missing_url_rows": [
+    {
+      "city": "台南",
+      "id": 73,
+      "name": "原印臺南 IMPRINT TAINAN",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 74,
+      "name": "又又美 FotoShop",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 75,
+      "name": "小房子書舖",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 78,
+      "name": "新化區農會（種苗節）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 79,
+      "name": "善化區農會（草莓季）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 80,
+      "name": "下營區農會（桑椹季）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 81,
+      "name": "七股區農會（海鮮節）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 82,
+      "name": "將軍區農會（紅蘿蔔木棉道）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 83,
+      "name": "後壁區農會（菁寮無米樂社區）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 84,
+      "name": "楠西區梅嶺休閒農業區",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 85,
+      "name": "玉井區農會（芒果節）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 86,
+      "name": "大內石子瀨社區（酪梨採果）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 87,
+      "name": "七股潟湖生態遊船（龍海號/永順號）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 88,
+      "name": "台江漁樂園",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 90,
+      "name": "森山市集",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 91,
+      "name": "草木森花之市",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 92,
+      "name": "小人類市集",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 93,
+      "name": "散步計畫市集",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 94,
+      "name": "愛開玩笑的人市集",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 95,
+      "name": "西門淺草青春新天地",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 96,
+      "name": "海安商圈",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 99,
+      "name": "FB社團：台南親子玩樂團 / 台南親子好去處",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "台南",
+      "id": 100,
+      "name": "FB社團：台南大小事 / 台南媽媽大小事",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 65,
+      "name": "驛前大和咖啡館 / 屏東火車站商場（假日市集）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 71,
+      "name": "大鵬灣東方渡假酒店（帆船與濕地體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 72,
+      "name": "繫。本屋（屏東市獨立書店/繪本與文化手作）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 73,
+      "name": "小陽。日栽書屋（勝利星村獨立書店/親子共讀與手繪）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 74,
+      "name": "永勝5號（勝利星村藝文空間）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 75,
+      "name": "竹田驛園 / 頓物所（竹田釀造與客家手作體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 78,
+      "name": "禮納里部落（瑪家/好茶/大社原民工藝與烘焙體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 79,
+      "name": "吾拉魯滋部落（泰武咖啡與排灣族手作體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 80,
+      "name": "恆春鎮獨立手作工作室（手捏陶、藍染、衝浪板彩繪）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 83,
+      "name": "枋寮區漁會（吻仔魚與漁村體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 84,
+      "name": "恆春區漁會（後壁湖海洋生態與漁村活動）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 88,
+      "name": "九如鄉農會（檸檬與花卉園區體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 91,
+      "name": "車城地區農會（紅仁鴨蛋與洋蔥食農體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 92,
+      "name": "滿州鄉農會（黑豆與港口茶採茶體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 93,
+      "name": "屏東三大日音樂節 / 屏東夏日狂歡祭（遊行與氣墊樂園）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 94,
+      "name": "屏東聖誕節 / 屏東燈節（萬年溪、勝利星村、縣民公園遊行與市集）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 95,
+      "name": "潮州春節市集 / 屏東市集聯盟",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 96,
+      "name": "恆春半島慢生活市集 / 墾丁大街主題快閃",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 98,
+      "name": "屏東縣愛鄉協會 / 在地文史導覽團隊",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 99,
+      "name": "FB社團：屏東親子玩樂團 / 屏東親子好去處",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 100,
+      "name": "FB社團：屏東大小事 / 屏東人屏東事 / 潮州大小事",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 102,
+      "name": "台電南部展示館",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 114,
+      "name": "Threads @dear.shunshun（屏東親子五六日快報，待核）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 115,
+      "name": "屏東縣婦幼館",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "屏東",
+      "id": 116,
+      "name": "屏東藝術館",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 53,
+      "name": "林園區紅樹林保育學會（濕地生態與夜觀）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 83,
+      "name": "蒲公英故事閱讀推廣協會（高雄親子繪本與手作）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 84,
+      "name": "豆皮文藝咖啡館 / 鹽埕區獨立藝文空間",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 87,
+      "name": "大樹區農會（玉荷包荔枝節、鳳梨採收與鳳梨酥DIY）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 88,
+      "name": "旗山區農會（香蕉文化節、蕉農體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 89,
+      "name": "燕巢區農會（芭樂與蜜棗採果體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 90,
+      "name": "六龜區農會（蓮霧、金煌芒果與山茶體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 91,
+      "name": "杉林區農會（瓜果文化節、向日葵花海迷宮）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 92,
+      "name": "內門區農會（宋江陣文化季、總舖師辦桌體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 93,
+      "name": "甲仙區農會（芋筍節、貓巷彩繪與生態遊）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 94,
+      "name": "大寮區農會（紅豆節、菱角採收與控窯體驗）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 95,
+      "name": "邊緣人市集（駁二、流行音樂中心主力市集）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 96,
+      "name": "雄店市集（高雄大型主題市集與快閃活動）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 97,
+      "name": "好好手感微笑市集（常駐衛武營、美術館草地）",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 99,
+      "name": "FB社團：高雄親子玩樂團 / 高雄親子好去處",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 100,
+      "name": "FB社團：高雄大小事 / 高雄媽媽寶寶交流團",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 101,
+      "name": "運動發展局",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 112,
+      "name": "旗糖農創園區",
+      "status": "needs_verified_activity_endpoint"
+    },
+    {
+      "city": "高雄",
+      "id": 113,
+      "name": "大魯閣楠梓（名稱與地點待核）",
+      "status": "needs_verified_activity_endpoint"
+    }
+  ],
+  "restricted_policy": "No proxy, CAPTCHA solving, TLS bypass, or retry of denied routes. Official licensed feeds and independently published organizer pages only.",
+  "notes": "Static directories are reference-only; no bulk search results promoted without identity checks."
+}

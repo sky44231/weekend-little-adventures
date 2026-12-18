@@ -7,6 +7,8 @@ on:
       - 'main.py'
       - 'auto_verify.py'
       - 'test_verify_evidence.py'
+      - 'culture_feed.py'
+      - 'test_v24.py'
       - 'docs/index.html'
       - '.github/workflows/update.yml'
   schedule:
@@ -57,14 +59,16 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
       - name: 核驗引擎回歸測試
-        run: python -m unittest test_verify_evidence.py
+        run: python -m unittest test_verify_evidence.py test_source_recovery.py test_v24.py
       - name: 掃描來源並生成待核對候選
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FB_SOURCE_URL: ${{ vars.FB_SOURCE_URL }}
+          ENABLE_PUBLIC_RENDER: "1"
         run: python main.py
       - uses: actions/upload-artifact@v4
         if: always()

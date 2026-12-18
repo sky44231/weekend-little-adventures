@@ -15,6 +15,9 @@ on:
       - 'audit.py'
       - 'source_report.py'
       - 'test_source_recovery.py'
+      - 'culture_feed.py'
+      - 'network_diagnostics.py'
+      - 'test_v24.py'
 permissions:
   contents: read
 jobs:
@@ -26,11 +29,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install 'requests>=2.32,<3' 'beautifulsoup4>=4.13,<5'
-      - run: python -m unittest test_source_recovery.py
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest test_source_recovery.py test_v24.py
       - run: python audit.py
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          ENABLE_PUBLIC_RENDER: "1"
       - uses: actions/upload-artifact@v4
         with:
           name: source-audit
@@ -62,7 +67,7 @@ jobs:
               "|---|---:|",
           ]
           lines += [f"| {key} | {value} |" for key, value in audit["status_counts"].items()]
-          lines += ["", "逐站結果請下載 Artifacts 裡的 source-audit。"]
+          lines += ["", f"文化部結構化活動：{audit.get('structured_feeds', [])}", "", "逐站結果請下載 Artifacts 裡的 source-audit。"]
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
               summary.write("\n".join(lines) + "\n")
 

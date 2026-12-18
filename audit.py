@@ -15,5 +15,11 @@ if __name__ == "__main__":
                                                        if r.get("failure_reason") and not r["checked_pages"])),
                   discovered_candidate_pages=len(pages), keyword_only=missing, sources=records)
     enrich_report(result)
+    from culture_feed import collect
+    from publish_verified import weekend
+    from network_diagnostics import diagnose
+    _, feed = collect(weekend(datetime.now(ZoneInfo("Asia/Taipei")).date()))
+    result["structured_feeds"] = [feed]
+    result["network_diagnostics"] = diagnose(records)
     (ROOT / "source-audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print({k: v for k, v in result.items() if k != "sources"})

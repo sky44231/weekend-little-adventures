@@ -200,6 +200,42 @@ def recovery_urls(record):
     return []
 
 
+def render_public_page(url, rules):
+    """Render only allowlisted public thin pages after a successful HTTP fetch."""
+    if not rules.can_fetch(AGENT, url):
+        raise ValueError("robots_disallowed")
+    from playwright.sync_api import sync_playwright
+    allowed = origin(url)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            context = browser.new_context(user_agent=AGENT, ignore_https_errors=False,
+                                          service_workers="block", accept_downloads=False)
+            def route_request(route):
+                request = route.request
+                if (request.method != "GET" or origin(request.url) != allowed
+                        or not rules.can_fetch(AGENT, request.url)
+                        or request.resource_type in {"image","media","font"}):
+                    route.abort()
+                else:
+                    route.continue_()
+            context.route("**/*", route_request)
+            page = context.new_page()
+            response = page.goto(url, wait_until="domcontentloaded", timeout=20000)
+            if not response or response.status != 200 or origin(page.url) != allowed:
+                raise ValueError("render_http_or_redirect")
+            page.wait_for_timeout(1800)
+            body = page.content().encode("utf-8")
+            if len(body) > MAX_BYTES:
+                raise ValueError("render_too_large")
+            return page.url, body
+        finally:
+            browser.close()
+
+
+DYNAMIC_HOSTS = {"chacha.tainan.gov.tw", "www.argoyacht.com", "www.carpenter.com.tw",
+                 "www.i-pingtung.com", "www.amazing-pingtung.com"}
+
 def scan_source(entry):
     root = entry["url"]
     record = dict(entry, status="request_failed", checked_pages=0, candidates=0)
@@ -233,6 +269,17 @@ def scan_source(entry):
                     entrypoints.append((final, heading, body_text))
                 except (requests.RequestException, ValueError):
                     record["child_failures"] = record.get("child_failures", 0) + 1
+            if not entrypoints and urlsplit(actual).hostname in DYNAMIC_HOSTS and os.environ.get("ENABLE_PUBLIC_RENDER") == "1":
+                record["render_attempted"] = True
+                try:
+                    final, rendered = render_public_page(actual, rules if origin(actual)==origin(root) else robots_for(session,actual))
+                    heading, body_text, _ = inspect_page(rendered, final)
+                    record["checked_pages"] = 1
+                    record["resolved_url"] = final
+                    record["render_readable"] = True
+                    entrypoints.append((final, heading, body_text))
+                except Exception as error:
+                    record["render_error"] = type(error).__name__
             if not entrypoints:
                 raise ValueError("insufficient_text")
             for link, heading, body_text in entrypoints:

@@ -141,6 +141,17 @@ def main():
         raise ValueError("stale_candidates")
     rows, report = [], []
     manifest = {"weekend_start":str(sat),"weekend_end":str(sat+timedelta(days=1)),"events":rows}
+    feed_path = ROOT / "culture-verified.json"
+    if feed_path.exists():
+        feed = json.loads(feed_path.read_text())
+        if feed.get("weekend_start") == str(sat):
+            for row in feed.get("events", []):
+                try:
+                    approved({**manifest, "events":rows+[row]},sat)
+                    rows.append(row)
+                    report.append({"url":row['sessions'][0]['source_url'],"title":row['title'],"status":"evidence_checked","method":"culture_open_data"})
+                except (ValueError, KeyError, TypeError) as exc:
+                    report.append({"title":row.get('title'),"status":"rejected","method":"culture_open_data","reason":str(exc)[:200]})
     for candidate in draft["events"]:
         try:
             row = verify(candidate, sat)
@@ -151,11 +162,18 @@ def main():
             report.append({"url":candidate.get("source_url"),"title":candidate.get("title"),"status":"rejected","reason":str(exc)[:200]})
     (ROOT/"verification-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if rows and not path.exists():
+        manifest["verification_mode"] = "automatic"
         path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    elif rows and path.exists():
+        # Preserve any existing reviewed or legacy manifest. Refresh explicitly automatic only.
+        existing = json.loads(path.read_text())
+        if existing.get("verification_mode") == "automatic":
+            manifest["verification_mode"] = "automatic"
+            path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     from collections import Counter
     for reason, count in Counter(x.get("reason") for x in report if x["status"] == "rejected").items():
         print(f"Rejected {count}: {reason}")
-    print(f"Automatic evidence checks: {len(rows)}/{len(report)}; existing reviewed manifest retained if present")
+    print(f"Automatic evidence checks: {len(rows)}/{len(report)}; reviewed/legacy manifest retained if present")
 
 if __name__ == "__main__":
     main()

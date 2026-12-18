@@ -1399,7 +1399,9 @@
         "id": 82,
         "category": "農漁會與農作",
         "name": "林邊區漁會（石斑魚與蓮霧食農體驗）",
-        "search": "公開網站及社群關鍵字"
+        "search": "公開網站及社群關鍵字",
+        "url": "https://www.linfish.org.tw/page/p.asp?id=6",
+        "url_review": "2026-12-18 identified public association site; runtime unverified"
       },
       {
         "id": 83,
@@ -1648,6 +1650,13 @@
         "url": "https://www.pingtungfarm.org.tw/index.html",
         "category": "官方及地方活動補充來源",
         "url_review": "2026-12-18 public source identified; runtime unverified"
+      },
+      {
+        "id": 120,
+        "name": "HappenHere 屏東活動資訊（候選，須核對主辦原文）",
+        "url": "https://happenhere.tw/pingtung/events/",
+        "category": "週末活動與媒體",
+        "url_review": "2026-12-18 public index; runtime unverified"
       }
     ],
     "高雄": [
