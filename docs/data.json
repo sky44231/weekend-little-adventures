@@ -1,44 +1,63 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T12:15:20+08:00",
+  "generated_at": "2026-12-22T00:32:22+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
     {
-      "title": "影片放映:天外飛來一隻豬",
-      "city": "台南",
-      "location": "歸仁｜歸仁文化中心兒童故事屋",
+      "title": "《聲之響宴:宮崎駿動畫音樂會》",
+      "city": "高雄",
+      "location": "苓雅區｜高雄市文化中心至善廳",
       "date": "2026-12-26",
-      "date_label": "12/26 10:00",
-      "summary": "家庭友善的影片放映，適合大小朋友。",
+      "date_label": "12/26 14:30–16:00",
+      "summary": "活動內容請參考文化部公開資料。｜資料：文化部",
       "highlights": [],
-      "source_url": "https://gueirencultural.tainan.gov.tw/calendar",
+      "source_url": "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7e&method=doFindActivityById",
       "sessions": [
         {
           "date": "2026-12-26",
-          "start": "10:00",
-          "end": null,
-          "source_url": "https://gueirencultural.tainan.gov.tw/calendar"
+          "start": "14:30",
+          "end": "16:00",
+          "source_url": "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7e&method=doFindActivityById"
         }
       ]
     },
     {
-      "title": "南區村史寫作分享會",
-      "city": "屏東",
-      "location": "內埔鄉｜六堆客家文化園區第一會議室",
+      "title": "《聲動漫:ACG音樂祭》",
+      "city": "高雄",
+      "location": "苓雅區｜高雄市文化中心至善廳",
       "date": "2026-12-26",
-      "date_label": "12/26 13:00–16:00",
-      "summary": "邀請鄉親分享家鄉文化故事，增進地方歷史了解。",
+      "date_label": "12/26 19:00–21:00",
+      "summary": "活動內容請參考文化部公開資料。｜資料：文化部",
       "highlights": [],
-      "source_url": "https://thcdc.hakka.gov.tw/12205/12214/12215/176612/post",
+      "source_url": "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById",
       "sessions": [
         {
           "date": "2026-12-26",
-          "start": "13:00",
-          "end": "16:00",
-          "source_url": "https://thcdc.hakka.gov.tw/12205/12214/12215/176612/post"
+          "start": "19:00",
+          "end": "21:00",
+          "source_url": "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById"
+        }
+      ]
+    },
+    {
+      "title": "《聲動漫:ACG音樂祭》",
+      "city": "高雄",
+      "location": "苓雅區｜高雄市文化中心至德堂",
+      "date": "2026-12-26",
+      "date_label": "12/26 19:30–21:00",
+      "summary": "活動內容請參考文化部公開資料。｜資料：文化部",
+      "highlights": [],
+      "source_url": "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "19:30",
+          "end": "21:00",
+          "source_url": "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById"
         }
       ]
     }
-  ]
+  ],
+  "card_sha256": "b115d378f7a930caf1bd37eed1e5b2853b27f20547fde13e705091d2fb8ce768"
 }
