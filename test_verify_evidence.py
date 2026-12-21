@@ -1,8 +1,9 @@
 from copy import deepcopy
-from datetime import date
+from datetime import date, timedelta
 import unittest
-from auto_verify import validate_evidence, source_blocks, supports_date, supports_time, verification_session
+from auto_verify import validate_evidence, source_blocks, supports_date, supports_time, verification_session, validate_candidate, keep_unreachable_sessions
 from publish_verified import source_link
+from sources import candidate_excerpt
 
 SAT = date(2026,12,19)
 
@@ -47,3 +48,30 @@ class EvidenceTests(unittest.TestCase):
         with verification_session() as s:
             self.assertIn(500,s.get_adapter("https://example.org").max_retries.status_forcelist)
             self.assertEqual(s.get_adapter("https://example.org").max_retries.total,2)
+
+    def test_needs_matching_title_and_family_evidence(self):
+        row = sample()
+        row["family_evidence"] = "親子・手作活動"
+        validate_candidate(row, {"title":"親子手作活動"}, self.blocks)
+        with self.assertRaisesRegex(ValueError, "candidate_title_mismatch"):
+            validate_candidate(row, {"title":"南區村史寫作分享會"}, self.blocks)
+        with self.assertRaisesRegex(ValueError, "family_evidence_missing"):
+            validate_candidate(row, {"title":"親子手作活動"}, source_blocks("測試場館 村史交流"))
+
+    def test_retains_only_unreachable_previous_slots(self):
+        old = sample()["row"]
+        for slot in old["sessions"]:
+            slot["source_url"] = "https://example.org/event#:~:text=親子手作活動"
+        old["sessions"].append({"date":"2026-12-20","start":"09:00",
+                                "source_url":"https://example.org/other-event"})
+        urls = {"https://example.org/event"}
+        self.assertEqual(len(keep_unreachable_sessions([], [old], urls)[0]["sessions"]), 1)
+        self.assertEqual(keep_unreachable_sessions([deepcopy(old)], [old], urls), [])
+        self.assertEqual(keep_unreachable_sessions([], [old], set()), [])
+
+    def test_target_dates_beyond_early_calendar_entries(self):
+        body = "12/01 舊活動 " + "其他資料 " * 1400 + "12/19 週六親子場" + "內容 " * 800 + "12月20日 週日親子場"
+        excerpt = candidate_excerpt(body, (SAT, SAT + timedelta(days=1)))
+        self.assertIn("週六親子場", excerpt)
+        self.assertIn("週日親子場", excerpt)
+        self.assertNotIn("舊活動", excerpt)

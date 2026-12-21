@@ -1,8 +1,10 @@
 """Publish only the separately reviewed event records. Never consumes model output."""
 import argparse
+from hashlib import sha256
 from datetime import date, datetime, time, timedelta
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 import unicodedata
@@ -23,6 +25,21 @@ OUTSIDE = re.compile(r"新竹[縣市]|苗栗縣|彰化縣|南投縣|雲林縣|�
 
 def weekend(today):
     return today - timedelta(days=1) if today.weekday() == 6 else today + timedelta(days=5 - today.weekday())
+
+
+def run_date():
+    pinned = os.environ.get("WEEKEND_RUN_DATE")
+    return date.fromisoformat(pinned) if pinned else datetime.now(TZ).date()
+
+
+def clean_identity(value):
+    value = unicodedata.normalize("NFKC", value).replace("臺", "台")
+    return re.sub(r"[\W_]", "", value.casefold())
+
+
+def event_identity(row):
+    return (row["city"], clean_identity(row["district"]).removesuffix("區").removesuffix("鎮")
+            .removesuffix("鄉").removesuffix("市"), clean_identity(row["venue"]), clean_identity(row["title"]))
 
 
 def required_text(v, maximum):
@@ -60,7 +77,7 @@ def approved(raw, saturday):
         if (city not in DISTRICTS or district.removesuffix("市").removesuffix("區").removesuffix("鎮").removesuffix("鄉") not in DISTRICTS[city]
                 or OUTSIDE.search(whole) or any(f"{x}市" in whole or f"{x}縣" in whole for x in CITY if x != city)):
             raise ValueError(f"縣市與場地不相符：{title}")
-        key = (city, re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", title).casefold()))
+        key = event_identity(row)
         if key in seen or not row["sessions"]:
             raise ValueError(f"活動重複或沒有已核驗場次：{title}")
         seen.add(key)
@@ -112,7 +129,6 @@ def render(payload, path, width, height):
     @media(min-aspect-ratio: 3/2){{main{{padding:26px 36px;gap:14px}}h1{{font-size:58px}} section{{grid-template-columns:repeat({len(featured)},minmax(0,1fr))}} article{{display:block;padding:18px;font-size:19px}} .stamp{{min-height:62px;margin-bottom:13px;font-size:43px}} h2{{font-size:24px}}}}
     </style><main><header><h1>週末小探險</h1><p>{start} ～ {end}｜各地精選，完整場次見網站</p></header>
     <section>{"".join(cards)}</section><footer>網站共 {len(payload["events"])} 項已核活動｜名額及異動依主辦公告<br>更新：{escape(payload["generated_at"][:16].replace("T", " "))}（台灣時間）</footer></main>"""
-    import os
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None)
         try:
@@ -131,7 +147,7 @@ def render(payload, path, width, height):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--today", type=date.fromisoformat, default=datetime.now(TZ).date())
+    parser.add_argument("--today", type=date.fromisoformat, default=run_date())
     parser.add_argument("--width", type=int, default=1080)
     parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--github-output", type=Path)
@@ -151,6 +167,7 @@ def main():
     with TemporaryDirectory(dir=docs) as folder:
         temp = Path(folder)
         render(payload, temp / "latest_card.png", cli.width, cli.height)
+        payload["card_sha256"] = sha256((temp / "latest_card.png").read_bytes()).hexdigest()
         (temp / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         for name in ("data.json", "latest_card.png"):
             (temp / name).replace(docs / name)

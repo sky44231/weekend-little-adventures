@@ -92,3 +92,9 @@
 - DNS 診斷以 Runner 實測 getaddrinfo 狀態為準；不等同於台灣 ISP 測試。原始主機、替代來源、結構化活動各別計數。
 - `research/source-backlog-v24.json` 保存未補齊來源；未確認的 API、RSS、社群權限及其他 403 不直接繞過。新增來源需逐筆核對與實測。
 - 回歸測試 `python -m unittest test_v24.py test_source_recovery.py test_verify_evidence.py`。還需核對實際稽核與發布紀錄；回復可 revert 本次 commit。
+
+## 週次、場次與公開格式
+- workflow 啟動時固定台灣日期。來源探索、文化部資料、核驗與發版使用相同週次，跨午夜也沿用該週次。手動點選 `Run workflow` 的既有選項不變。
+- 爬蟲優先節錄目標週六日附近的多段正文。自動核驗要求候選與原文活動名稱對應，並回查活動本身的親子或兒童證據。核驗與探索共用公開頁面讀取規則。測試可執行 `python -m unittest discover`。
+- 當輪有合格新結果時，只沿用同一週、來源網址明確發生暫時網路錯誤的舊場次。已重新核實的活動優先。來源受限、內文證據不足和未巡查分別處理。沿用項目可在 verification-audit 的 retained_unreachable 狀態追查。
+- `data.json` 保留既有欄位並增加 `card_sha256`。發版前驗證它與同一個圖卡相符。清單可按地區、日期和時段過濾，圖卡在展開後載入。

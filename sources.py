@@ -5,6 +5,7 @@ import re
 import socket
 import ssl
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
@@ -236,7 +237,24 @@ def render_public_page(url, rules):
 DYNAMIC_HOSTS = {"chacha.tainan.gov.tw", "www.argoyacht.com", "www.carpenter.com.tw",
                  "www.i-pingtung.com", "www.amazing-pingtung.com"}
 
-def scan_source(entry):
+def candidate_excerpt(body, weekend=()):
+    first_date = DATE_HINT.search(body)
+    if not first_date:
+        return ""
+    patterns = [rf"(?<!\d)0?{day.month}\s*(?:月|[./-])\s*0?{day.day}(?!\d)" for day in weekend]
+    matches = list(re.finditer("|".join(patterns), body)) if patterns else []
+    if not matches:
+        return body[max(0, first_date.start() - 400):][:4200]
+    anchors = []
+    for match in matches:
+        if not anchors or match.start() - anchors[-1] > 500:
+            anchors.append(match.start())
+        if len(anchors) == 4:
+            break
+    return "\n…\n".join(body[max(0, anchor - 395):anchor + 605] for anchor in anchors)
+
+
+def scan_source(entry, weekend=()):
     root = entry["url"]
     record = dict(entry, status="request_failed", checked_pages=0, candidates=0)
     pages = []
@@ -283,11 +301,10 @@ def scan_source(entry):
             if not entrypoints:
                 raise ValueError("insufficient_text")
             for link, heading, body_text in entrypoints:
-                match = DATE_HINT.search(body_text)
-                if match and len(body_text) >= 80:
-                    start = max(0, match.start() - 400)
+                excerpt = candidate_excerpt(body_text, weekend)
+                if excerpt and len(body_text) >= 80:
                     context = "；".join(entry["names"] + entry["cities"])
-                    pages.append({"url": link, "text": f"{context}\n{heading}\n{body_text[start:start + 4200]}"})
+                    pages.append({"url": link, "text": f"{context}\n{heading}\n{excerpt}"})
             record["stage"] = "complete"
             record["candidates"] = len(pages)
             record["status"] = "candidate_found" if pages else "read_no_candidate"
@@ -318,10 +335,11 @@ def discover_entries(record, token):
     return links[:2]
 
 
-def scan():
+def scan(weekend=()):
     sources, keywords = load_sources()
+    scan_entry = partial(scan_source, weekend=weekend) if weekend else scan_source
     with ThreadPoolExecutor(max_workers=10) as executor:
-        outcomes = list(executor.map(scan_source, sources))
+        outcomes = list(executor.map(scan_entry, sources))
     token = os.environ.get("BRAVE_SEARCH_API_KEY")
     alternatives_path = ROOT / "research/alternate-entries.json"
     known = json.loads(alternatives_path.read_text()) if alternatives_path.exists() else {}
@@ -340,7 +358,7 @@ def scan():
                 if policy_unavailable and origin(link) == origin(record["url"]):
                     continue
                 attempted.add(link)
-                alternate, matches = scan_source(dict(url=link, cities=record["cities"], names=record["names"]))
+                alternate, matches = scan_entry(dict(url=link, cities=record["cities"], names=record["names"]))
                 record.setdefault("alternate_attempts", []).append({
                     "url": link, "status": alternate["status"], "stage": alternate["stage"]})
                 if alternate["checked_pages"]:
@@ -369,7 +387,7 @@ def scan():
         if record["checked_pages"]:
             return
         for link in replacements.get(record["url"], []):
-            alt, matches = scan_source(dict(url=link, cities=record["cities"], names=record["names"]))
+            alt, matches = scan_entry(dict(url=link, cities=record["cities"], names=record["names"]))
             record.setdefault("replacement_attempts", []).append({"url":link,"status":alt["status"],"checked_pages":alt["checked_pages"],"resolved_url":alt.get("resolved_url")})
             if alt["checked_pages"]:
                 record["replacement_checked_pages"] = record.get("replacement_checked_pages", 0) + alt["checked_pages"]
