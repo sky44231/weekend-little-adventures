@@ -14,8 +14,9 @@ import requests
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
 
-from sources import domain, scan
+from sources import canonical, domain, scan
 from source_report import enrich_report
+from publish_verified import run_date, weekend as target_saturday
 
 ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo("Asia/Taipei")
@@ -168,9 +169,7 @@ def clean(value, limit):
 
 
 def weekend(today):
-    saturday = today + timedelta(days=(5 - today.weekday()) % 7)
-    if today.weekday() == 6:
-        saturday = today - timedelta(days=1)
+    saturday = target_saturday(today)
     sunday = saturday + timedelta(days=1)
     return saturday, sunday
 
@@ -185,7 +184,7 @@ def summarize(posts, today):
                 "只收指定週末日期內、位於台南高雄屏東且適合 0–12 歲任一階段的活動。"
                 "每頁可選多項不同活動，完整列出符合條件者，排除取消、廣告與無法確認活動日期或縣市的資訊。"
                 "date 用 YYYY-MM-DD，寫本週末有活動的第一天。date_label 寫實際日期時間，"
-                "如有兩天可列兩天。未知時間地點標明待確認，勿猜測。title 精簡，summary 40字內，"
+                "如有兩天可列兩天。未知時間地點標明待確認，勿猜測。title 保留原文完整名稱，summary 40字內，"
                 "highlights 最多3點，每點25字內。不要輸出私人的姓名、電話或個資。"
                 "city 僅限台南、高雄、屏東。source_index 必須照輸入值。不設固定活動筆數上限，無則回空陣列。"
             ),
@@ -207,8 +206,8 @@ def summarize(posts, today):
     for item in json.loads(outputs[0])["events"]:
         event_date = date.fromisoformat(item["date"])
         idx, city = item["source_index"], item["city"]
-        title = clean(item["title"], 42)
-        key = (city, event_date, re.sub(r"[\W_]", "", title))
+        title = clean(item["title"], 150)
+        key = (idx, city, event_date, re.sub(r"[\W_]", "", title), item["location"])
         if (not saturday <= event_date <= sunday or not 0 <= idx < len(posts)
                 or city not in {"台南", "高雄", "屏東"} or not title or key in seen):
             continue
@@ -290,7 +289,7 @@ def combine(candidates, today):
         print(f"AI batch {offset // 12 + 1}/{(len(selected) + 11) // 12}: {len(batch)} pages", flush=True)
         for event in summarize_complete(batch, today)["events"]:
             normalized = re.sub(r"[\W_]", "", event["title"])
-            events.setdefault((event["date"], event["city"], normalized), event)
+            events.setdefault((canonical(event["source_url"]), event["date"], event["city"], normalized, event["location"]), event)
     payload = {"schema_version": 1, "generated_at": datetime.now(TZ).isoformat(timespec="seconds"),
                "weekend_start": str(saturday), "weekend_end": str(sunday),
                "events": sorted(events.values(), key=lambda event: (event["date"], event["city"]))}
@@ -321,7 +320,9 @@ def main():
     height = int(os.environ.get("CARD_HEIGHT", "1080"))
     if (width, height) not in {(1080, 1080), (1200, 630)}:
         raise ValueError("CARD_WIDTH / CARD_HEIGHT 請設為 1080×1080 或 1200×630")
-    audit, candidates, keywords = scan()
+    today = run_date()
+    sat, sun = weekend(today)
+    audit, candidates, keywords = scan((sat, sun))
     report_path = ROOT / "source-audit.json"
     report = {"checked_at": datetime.now(TZ).isoformat(timespec="seconds"),
               "source_count": len(audit), "keyword_only": keywords,
@@ -330,7 +331,6 @@ def main():
               "discovered_candidate_pages": len(candidates), "sources": audit}
     enrich_report(report)
     from culture_feed import collect as culture_collect
-    sat, _ = weekend(datetime.now(TZ).date())
     api_rows, api_report = culture_collect(sat)
     report["structured_feeds"] = [api_report]
     (ROOT / "culture-verified.json").write_text(json.dumps({"weekend_start":str(sat),"events":api_rows},ensure_ascii=False),encoding="utf-8")
@@ -343,7 +343,7 @@ def main():
         except (KeyError, RuntimeError, ValueError) as error:
             print(f"略過選用的 Facebook 補充來源：{error}")
     openai_key()
-    payload, selected_count = combine(candidates, datetime.now(TZ).date())
+    payload, selected_count = combine(candidates, today)
     report.update(selected_for_openai=selected_count, generated_events=len(payload["events"]))
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Discovery deliberately cannot overwrite public data or the image.

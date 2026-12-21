@@ -7,7 +7,7 @@
 <meta name="description" content="用大圖卡探索台南、高雄、屏東的週末親子活動。">
 <style>
 :root{color-scheme:light;--paper:#f9f6ea;--card:#fffff8;--green:#1f5e48;--ink:#15372c;--muted:#4d6257;--line:#d8ddca;--amber:#ffdb76;--soft:#e7efdd;font:100%/1.55 system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}.wrap{max-width:1080px;width:calc(100% - 32px);margin:auto}.sitebar{background:var(--card);border-bottom:1px solid var(--line)}.bar{display:flex;min-height:64px;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.15rem;font-weight:850}.spark{color:var(--green);background:var(--amber);border-radius:8px;padding:2px 6px}.regions{color:var(--muted);font-size:.9rem}.intro{padding:32px 0 12px}.eyebrow{color:var(--green);font-weight:800;margin:0}.intro h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1.15;margin:4px 0 14px;letter-spacing:-.05em}.status,.week{color:var(--muted);margin:4px 0 0}.hero{margin:8px auto 28px;max-width:760px}.hero img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 3px 12px #113c2615}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.result-head h2{font-size:1.4rem;margin:0}.result-head select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:5px 10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 3px 8px #113c2610;padding:17px}.card h3{font-size:1.23rem;line-height:1.35;margin:7px 0 11px;overflow-wrap:anywhere}.city{align-self:flex-start;background:var(--amber);padding:2px 10px;border-radius:999px;font-size:.9rem;font-weight:750}.facts{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px}.facts p,.summary{margin:0}.facts span{color:var(--green);font-weight:750;margin-right:.45em}.summary{color:var(--muted);margin-top:12px}.card ul{margin:7px 0 12px;padding-left:1.3em}.card a{align-self:flex-start;margin-top:auto;padding-top:8px;font-weight:750;color:var(--green);text-underline-offset:3px}.empty{padding:15px;background:var(--soft);border-radius:12px}footer{margin:28px 0;color:var(--muted);font-size:.9rem}
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}.wrap{max-width:1080px;width:calc(100% - 32px);margin:auto}.sitebar{background:var(--card);border-bottom:1px solid var(--line)}.bar{display:flex;min-height:64px;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.15rem;font-weight:850}.spark{color:var(--green);background:var(--amber);border-radius:8px;padding:2px 6px}.regions{color:var(--muted);font-size:.9rem}.intro{padding:32px 0 12px}.eyebrow{color:var(--green);font-weight:800;margin:0}.intro h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1.15;margin:4px 0 14px;letter-spacing:-.05em}.status,.week{color:var(--muted);margin:4px 0 0}.hero{margin:24px 0;max-width:540px}.hero summary{cursor:pointer;font-weight:750;color:var(--green);padding:10px 0}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.filters label{font-weight:750;color:var(--green)}.filters select{display:block;width:100%;margin-top:4px}.card a{min-height:44px;display:inline-flex;align-items:center}.status[data-state="warning"]{padding:10px 12px;background:#fff1c5;border-radius:9px}.hero img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 3px 12px #113c2615}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.result-head h2{font-size:1.4rem;margin:0}.result-head select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:5px 10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 3px 8px #113c2610;padding:17px}.card h3{font-size:1.23rem;line-height:1.35;margin:7px 0 11px;overflow-wrap:anywhere}.city{align-self:flex-start;background:var(--amber);padding:2px 10px;border-radius:999px;font-size:.9rem;font-weight:750}.facts{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px}.facts p,.summary{margin:0}.facts span{color:var(--green);font-weight:750;margin-right:.45em}.summary{color:var(--muted);margin-top:12px}.card ul{margin:7px 0 12px;padding-left:1.3em}.card a{align-self:flex-start;margin-top:auto;padding-top:8px;font-weight:750;color:var(--green);text-underline-offset:3px}.empty{padding:15px;background:var(--soft);border-radius:12px}footer{margin:28px 0;color:var(--muted);font-size:.9rem}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.grid{grid-template-columns:1fr}.intro{padding-top:24px}.bar{min-height:56px}}
 </style>
@@ -19,21 +19,27 @@
 <p class="eyebrow">南高屏限定 · 親子週末提案</p>
 <h1 id="main-title">這週末去哪玩？</h1>
 <p id="week" class="week" hidden></p>
-<p id="status" class="status" role="status">正在載入最新週末情報...</p>
-</section>
-<section class="hero" aria-label="最新週末圖卡" id="hero" hidden>
-<img id="latest-card" alt="本週末親子活動資訊圖卡">
+<p id="status" class="status" role="status">正在載入週末活動…</p>
 </section>
 <section aria-labelledby="results-title">
-<div class="result-head"><h2 id="results-title">週末親子活動</h2>
-<label>地區 <select id="city"><option value="">全部地區</option><option>台南</option><option>高雄</option><option>屏東</option></select></label></div>
+<div class="result-head"><h2 id="results-title">週末親子活動</h2><span id="count" aria-live="polite"></span></div>
+<div class="filters result-head" aria-label="篩選活動">
+<label>地區 <select id="city"><option value="">全部地區</option><option>台南</option><option>高雄</option><option>屏東</option></select></label>
+<label>日期 <select id="day"><option value="">兩天</option><option value="saturday">週六</option><option value="sunday">週日</option></select></label>
+<label>時段 <select id="period"><option value="">不限</option><option value="morning">早上</option><option value="afternoon">下午</option><option value="evening">晚上</option></select></label>
+</div>
 <div id="cards" class="grid">
 <article class="card"><span class="city">台南</span><h3>台江文化中心・親子活動</h3><p class="summary">可查圖書館繪本與電影放映公告。</p><a href="https://tkcc.tnc.gov.tw/" target="_blank" rel="noopener noreferrer">查看場館公告</a></article>
 <article class="card"><span class="city">高雄</span><h3>衛武營・親子節目</h3><p class="summary">可查親子表演與北廣場活動。</p><a href="https://www.npac-weiwuying.org/" target="_blank" rel="noopener noreferrer">查看場館公告</a></article>
 <article class="card"><span class="city">屏東</span><h3>屏東縣立圖書館・親子共讀</h3><p class="summary">可查說故事、親子手作與報名消息。</p><a href="https://www.cultural.pthg.gov.tw/library/" target="_blank" rel="noopener noreferrer">查看場館公告</a></article>
 </div>
-<p id="empty" class="empty" hidden>這個地區目前沒有符合的活動。</p>
+<p id="empty" class="empty" hidden>目前查無符合篩選的已核驗場次，可調整地區、日期或時段。</p>
 </section>
+<details class="hero" id="hero" hidden>
+<summary>查看週末圖卡</summary>
+<img id="latest-card" alt="本週末親子活動資訊圖卡">
+<p id="card-status" role="status"></p>
+</details>
 <footer>活動場次及報名以主辦方最新公告為準。</footer>
 </main>
 <noscript><div class="wrap">請啟用 JavaScript 以讀取最新資訊，或查閱上方場館公告。</div></noscript>
@@ -55,7 +61,12 @@ const city = document.getElementById("city");
 const week = document.getElementById("week");
 const empty = document.getElementById("empty");
 const fallback = [...cards.children];
-let events = null;
+const day = document.getElementById("day");
+const period = document.getElementById("period");
+const count = document.getElementById("count");
+const periods = {morning:[0,720], afternoon:[720,1020], evening:[1020,1440]};
+let release = null;
+day.disabled = period.disabled = true;
 const allowedCities = new Set(["台南", "高雄", "屏東"]);
 
 function sourceLink(value) {
@@ -65,10 +76,25 @@ function sourceLink(value) {
   } catch { return null; }
   return null;
 }
-function makeCard(event) {
+function matchingSlots(event) {
+  const date = day.value === "saturday" ? release.weekend_start :
+    day.value === "sunday" ? release.weekend_end : "";
+  const band = periods[period.value];
+  const minute = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+  return event.sessions.filter(slot => {
+    if (date && slot.date !== date) return false;
+    if (!band) return true;
+    const start = minute(slot.start);
+    return start < band[1] && (slot.end ? minute(slot.end) > band[0] : start >= band[0]);
+  });
+}
+
+function makeCard(event, slots) {
   const card = node("article", "", "card");
   const facts = node("div", "", "facts");
-  for (const [label, value] of [["日期", event.date_label || event.date], ["地點", event.location]]) {
+  const dates = slots.map(slot => slot.date.slice(5).replace("-", "/") + " " + slot.start +
+    (slot.end ? "–" + slot.end : " 起"));
+  for (const [label, value] of [["日期", dates.join("；")], ["地點", event.location]]) {
     const line = node("p");
     line.append(node("span", label), document.createTextNode(value));
     facts.append(line);
@@ -80,13 +106,10 @@ function makeCard(event) {
     for (const line of event.highlights.slice(0, 3)) list.append(node("li", line));
     card.append(list);
   }
-  const sources = new Map([[sourceLink(event.source_url), "查看原始公告"]]);
-  if (Array.isArray(event.sessions)) {
-    for (const slot of event.sessions) {
-      if (slot && sourceLink(slot.source_url)) sources.set(sourceLink(slot.source_url), "查看 " + slot.date.slice(5).replace("-", "/") + " 公告");
-    }
-    if (sources.size === 1) sources.set(sourceLink(event.source_url), "查看原始公告");
-  }
+  const sources = new Map(slots.map(slot => [
+    sourceLink(slot.source_url), "查看 " + slot.date.slice(5).replace("-", "/") + " 公告"
+  ]));
+  if (sources.size === 1) sources.set(sources.keys().next().value, "查看活動公告");
   for (const [href, label] of sources) {
     const source = node("a", label);
     source.href = href;
@@ -97,13 +120,50 @@ function makeCard(event) {
   return card;
 }
 function render() {
-  const matches = events
-    ? events.filter(event => !city.value || event.city === city.value).map(makeCard)
+  const matches = release
+    ? release.events.filter(event => !city.value || event.city === city.value)
+      .map(event => ({event, slots: matchingSlots(event)}))
+      .filter(({slots}) => slots.length)
+      .map(({event, slots}) => makeCard(event, slots))
     : fallback.filter(card => !city.value || card.querySelector(".city").textContent === city.value);
   cards.replaceChildren(...matches);
-  empty.hidden = matches.length !== 0;
+  count.textContent = release ? matches.length + " 項活動" : "";
+  empty.hidden = !release || matches.length !== 0;
 }
-city.addEventListener("change", render);
+for (const control of [city, day, period]) control.addEventListener("change", render);
+
+async function loadCard(data) {
+  const hero = document.getElementById("hero");
+  const image = document.getElementById("latest-card");
+  const note = document.getElementById("card-status");
+  hero.hidden = false;
+  hero.addEventListener("toggle", async () => {
+    if (!hero.open || image.src || note.textContent) return;
+    note.textContent = "載入圖卡中…";
+    try {
+      const url = new URL("latest_card.png", base);
+      url.searchParams.set("v", data.generated_at);
+      const response = await fetch(url, {signal: AbortSignal.timeout(10000)});
+      if (!response.ok || !response.headers.get("content-type")?.includes("image/png")) throw Error();
+      const bytes = await response.arrayBuffer();
+      if (data.card_sha256) {
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        if (hex !== data.card_sha256) throw Error();
+      }
+      const imageUrl = URL.createObjectURL(new Blob([bytes], {type:"image/png"}));
+      image.addEventListener("load", () => URL.revokeObjectURL(imageUrl), {once:true});
+      image.addEventListener("error", () => {
+        URL.revokeObjectURL(imageUrl);
+        note.textContent = "暫時無法顯示圖卡。";
+      }, {once:true});
+      image.src = imageUrl;
+      note.textContent = "";
+    } catch {
+      note.textContent = "暫時無法顯示與本次活動清單相符的圖卡。";
+    }
+  });
+}
 
 async function load() {
   try {
@@ -112,40 +172,40 @@ async function load() {
     if (!response.ok) throw new Error("資料讀取失敗");
     const data = await response.json();
     const isDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+    const isClock = value => typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
     if (data.schema_version !== 1 || !Array.isArray(data.events) ||
-        !isDate(data.weekend_start) || !isDate(data.weekend_end) ||
+        !isDate(data.weekend_start) || !isDate(data.weekend_end) || !Number.isFinite(Date.parse(data.generated_at)) ||
+        (data.card_sha256 !== undefined && !/^[a-f0-9]{64}$/.test(data.card_sha256)) ||
         !data.events.every(event => event && allowedCities.has(event.city) &&
           ["title", "date_label", "location", "summary"].every(key => typeof event[key] === "string") &&
           isDate(event.date) && Array.isArray(event.highlights) &&
-          event.highlights.every(line => typeof line === "string") && sourceLink(event.source_url))) {
+          event.highlights.every(line => typeof line === "string") && sourceLink(event.source_url) &&
+          Array.isArray(event.sessions) && event.sessions.length && event.sessions.every(slot =>
+            slot && [data.weekend_start, data.weekend_end].includes(slot.date) &&
+            isClock(slot.start) && (slot.end == null || isClock(slot.end) && slot.end > slot.start) &&
+            sourceLink(slot.source_url)))) {
       throw new Error("資料格式錯誤");
     }
-    events = data.events;
+    release = data;
+    day.disabled = period.disabled = false;
     week.textContent = data.weekend_start + " 至 " + data.weekend_end;
     week.hidden = false;
     const todayParts = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Taipei", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts();
     const getPart = type => todayParts.find(part => part.type === type).value;
     const today = [getPart("year"), getPart("month"), getPart("day")].join("-");
+    const stamp = new Intl.DateTimeFormat("zh-TW", {timeZone:"Asia/Taipei", dateStyle:"short", timeStyle:"short"}).format(new Date(data.generated_at));
     if (data.weekend_end < today) {
-      status.textContent = "新一週仍在核對，目前顯示的是上一版，場次已過期。";
+      status.dataset.state = "warning";
+      status.textContent = "新一週仍在查核。以下為已結束的場次｜最後更新 " + stamp;
     } else {
-      status.textContent = events.length ? "" : "本次未找到可確認的週末活動。";
+      status.textContent = "最後更新 " + stamp + "｜場次與報名請確認主辦公告";
+      if (allowedCities.size > new Set(data.events.map(event => event.city)).size)
+        status.textContent += "｜部分地區查無已核驗場次";
     }
-    status.hidden = !status.textContent;
     render();
-
-    const image = document.getElementById("latest-card");
-    const hero = document.getElementById("hero");
-    image.addEventListener("load", () => { hero.hidden = false; }, { once: true });
-    image.addEventListener("error", () => {
-      hero.hidden = true;
-      status.hidden = false;
-      status.textContent = [status.textContent, "圖卡暫時無法載入。"].filter(Boolean).join(" ");
-    }, { once: true });
-    const imageUrl = new URL("latest_card.png", base);
-    image.src = `${imageUrl.href}?t=${Date.now()}`;
+    loadCard(data);
   } catch {
-    status.hidden = false;
+    status.dataset.state = "warning";
     status.textContent = "暫時無法取得最新週末情報，以下是場館公告入口。";
     render();
   }

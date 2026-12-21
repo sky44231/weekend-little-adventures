@@ -6,6 +6,8 @@ on:
       - 'publish_verified.py'
       - 'main.py'
       - 'auto_verify.py'
+      - 'sources.py'
+      - 'validate_release.py'
       - 'test_verify_evidence.py'
       - 'culture_feed.py'
       - 'test_v24.py'
@@ -29,6 +31,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  prepare:
+    if: github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai
+    runs-on: ubuntu-latest
+    outputs:
+      run_date: ${{ steps.date.outputs.value }}
+    steps:
+      - id: date
+        run: echo "value=$(TZ=Asia/Taipei date +%F)" >> "$GITHUB_OUTPUT"
+
   diagnose-openai:
     if: github.ref_name == github.event.repository.default_branch && inputs.diagnose_openai
     runs-on: ubuntu-latest
@@ -47,6 +58,9 @@ jobs:
         run: python main.py --check-openai
 
   discovery:
+    needs: prepare
+    env:
+      WEEKEND_RUN_DATE: ${{ needs.prepare.outputs.run_date }}
     if: github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.discover)
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -79,6 +93,7 @@ jobs:
       - name: 自動原文核驗
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ENABLE_PUBLIC_RENDER: "1"
         run: python auto_verify.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -93,8 +108,10 @@ jobs:
           if-no-files-found: error
 
   generate:
-    needs: discovery
-    if: always() && github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai && (needs.discovery.result == 'success' || needs.discovery.result == 'skipped')
+    needs: [prepare, discovery]
+    env:
+      WEEKEND_RUN_DATE: ${{ needs.prepare.outputs.run_date }}
+    if: always() && needs.prepare.result == 'success' && github.ref_name == github.event.repository.default_branch && !inputs.diagnose_openai && (needs.discovery.result == 'success' || needs.discovery.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
