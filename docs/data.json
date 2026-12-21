@@ -1,48 +1,42 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T11:56:35+08:00",
-  "weekend_start": "2026-12-19",
-  "weekend_end": "2026-12-20",
+  "generated_at": "2026-12-21T12:15:20+08:00",
+  "weekend_start": "2026-12-26",
+  "weekend_end": "2026-12-27",
   "events": [
     {
-      "title": "第三屆香港人權作品展",
-      "city": "高雄",
-      "location": "鹽埕區｜高雄市立歷史博物館",
-      "date": "2026-12-19",
-      "date_label": "12/19 11:30–12:00；12/19 13:30–16:00",
-      "summary": "邀請小朋友認識香港的歷史與故事，享受專場導覽！",
+      "title": "影片放映:天外飛來一隻豬",
+      "city": "台南",
+      "location": "歸仁｜歸仁文化中心兒童故事屋",
+      "date": "2026-12-26",
+      "date_label": "12/26 10:00",
+      "summary": "家庭友善的影片放映，適合大小朋友。",
       "highlights": [],
-      "source_url": "https://www.khm.org.tw/tw/event/detail/416",
+      "source_url": "https://gueirencultural.tainan.gov.tw/calendar",
       "sessions": [
         {
-          "date": "2026-12-19",
-          "start": "11:30",
-          "end": "12:00",
-          "source_url": "https://www.khm.org.tw/tw/event/detail/416"
-        },
-        {
-          "date": "2026-12-19",
-          "start": "13:30",
-          "end": "16:00",
-          "source_url": "https://www.khm.org.tw/tw/event/detail/416"
+          "date": "2026-12-26",
+          "start": "10:00",
+          "end": null,
+          "source_url": "https://gueirencultural.tainan.gov.tw/calendar"
         }
       ]
     },
     {
-      "title": "玩繪本:追追追",
-      "city": "台南",
-      "location": "歸仁｜歸仁文化中心兒童故事屋",
-      "date": "2026-12-20",
-      "date_label": "12/20 10:00",
-      "summary": "透過繪本讓孩子發揮創意與想像，探索奇妙情境。",
+      "title": "南區村史寫作分享會",
+      "city": "屏東",
+      "location": "內埔鄉｜六堆客家文化園區第一會議室",
+      "date": "2026-12-26",
+      "date_label": "12/26 13:00–16:00",
+      "summary": "邀請鄉親分享家鄉文化故事，增進地方歷史了解。",
       "highlights": [],
-      "source_url": "https://gueirencultural.tainan.gov.tw/calendar/3DkyPCqmrWqt",
+      "source_url": "https://thcdc.hakka.gov.tw/12205/12214/12215/176612/post",
       "sessions": [
         {
-          "date": "2026-12-20",
-          "start": "10:00",
-          "end": null,
-          "source_url": "https://gueirencultural.tainan.gov.tw/calendar/3DkyPCqmrWqt"
+          "date": "2026-12-26",
+          "start": "13:00",
+          "end": "16:00",
+          "source_url": "https://thcdc.hakka.gov.tw/12205/12214/12215/176612/post"
         }
       ]
     }
