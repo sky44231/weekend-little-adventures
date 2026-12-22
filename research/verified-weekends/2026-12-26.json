@@ -254,7 +254,7 @@
       ]
     }
   ],
-  "verification_mode": "reviewed",
+  "verification_mode": "automatic",
   "reviewed_at": "2026-12-22T02:02:44Z",
   "superseded_sources": [
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7e&method=doFindActivityById",
