@@ -115,14 +115,28 @@
           "reviewed": true
         }
       ]
+    },
+    {
+      "title": "日王市集",
+      "city": "屏東",
+      "district": "東港鎮",
+      "venue": "東港鎮",
+      "summary": "日王市集將於12月26日舉行，時間為11:00至18:00，是適合家庭參加的市集活動。",
+      "category": "市集",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "11:00",
+          "end": "18:00",
+          "source_url": "https://happenhere.tw/pingtung/markets/"
+        }
+      ]
     }
   ],
-  "verification_mode": "reviewed",
+  "verification_mode": "automatic",
   "reviewed_at": "2026-12-22T09:16:34+08:00",
-  "recheck_run_id": 50943484943,
   "superseded_sources": [
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7e&method=doFindActivityById",
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById"
-  ],
-  "recheck_only": true
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:44:50+08:00",
+  "generated_at": "2026-12-22T09:57:19+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -112,6 +112,25 @@
       ]
     },
     {
+      "title": "日王市集",
+      "city": "屏東",
+      "location": "東港鎮｜東港鎮",
+      "category": "市集",
+      "date": "2026-12-26",
+      "date_label": "12/26 11:00–18:00",
+      "summary": "日王市集將於12月26日舉行，時間為11:00至18:00，是適合家庭參加的市集活動。",
+      "highlights": [],
+      "source_url": "https://happenhere.tw/pingtung/markets/",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "11:00",
+          "end": "18:00",
+          "source_url": "https://happenhere.tw/pingtung/markets/"
+        }
+      ]
+    },
+    {
       "title": "玩繪本：砰！",
       "city": "台南",
       "location": "歸仁區｜歸仁文化中心兒童故事屋",
@@ -131,5 +150,5 @@
       ]
     }
   ],
-  "card_sha256": "a9a4c75fb5c8dca3ab47f0416d089dfd6c17ea8b06d747aac3e8027790b6d00c"
+  "card_sha256": "53a1bc09dc37d07aa5dd28fcc9bfa5c42cbc28bd6c21f245e1c2ae06f42f36a5"
 }
