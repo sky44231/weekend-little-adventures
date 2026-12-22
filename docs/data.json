@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T08:51:58+08:00",
+  "generated_at": "2026-12-22T09:44:50+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -8,6 +8,7 @@
       "title": "影片放映：天外飛來一隻豬",
       "city": "台南",
       "location": "歸仁區｜歸仁文化中心兒童故事屋",
+      "category": "表演",
       "date": "2026-12-26",
       "date_label": "12/26 10:00",
       "summary": "歸仁文化中心 12 月兒童故事屋的週六電影放映。",
@@ -26,6 +27,7 @@
       "title": "《聲之響宴:宮崎駿動畫音樂會》",
       "city": "高雄",
       "location": "苓雅區｜高雄市文化中心至善廳",
+      "category": "表演",
       "date": "2026-12-26",
       "date_label": "12/26 14:30–15:40",
       "summary": "聲動室內樂團演出宮崎駿動畫配樂。",
@@ -44,6 +46,7 @@
       "title": "《聲動漫:ACG音樂祭》",
       "city": "高雄",
       "location": "苓雅區｜高雄市文化中心至善廳",
+      "category": "表演",
       "date": "2026-12-26",
       "date_label": "12/26 19:00–20:40",
       "summary": "聲動室內樂團演出多部動漫作品的配樂。",
@@ -59,9 +62,60 @@
       ]
     },
     {
+      "title": "衛武營黃昏市集：遇見冬日「聖誕夢」",
+      "city": "高雄",
+      "location": "鳳山區｜衛武營國家藝術文化中心北廣場",
+      "category": "市集",
+      "date": "2026-12-26",
+      "date_label": "12/26 15:00–20:00；12/27 15:00–20:00",
+      "summary": "在衛武營北廣場逛冬季市集。",
+      "highlights": [],
+      "source_url": "https://www.npac-weiwuying.org/programs/6b091b715373604a97aa5bf7?lang=zh",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "15:00",
+          "end": "20:00",
+          "source_url": "https://www.npac-weiwuying.org/programs/6b091b715373604a97aa5bf7?lang=zh"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "15:00",
+          "end": "20:00",
+          "source_url": "https://www.npac-weiwuying.org/programs/6b091b715373604a97aa5bf7?lang=zh"
+        }
+      ]
+    },
+    {
+      "title": "2026屏東聖誕節：屏東公園燈展",
+      "city": "屏東",
+      "location": "屏東市｜屏東公園",
+      "category": "節慶",
+      "date": "2026-12-26",
+      "date_label": "12/26 17:30–22:00；12/27 17:30–22:00",
+      "summary": "晚間可看屏東公園的聖誕燈飾與定時主燈展演。",
+      "highlights": [],
+      "source_url": "https://www.amazing-pingtung.com/ptcm",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "17:30",
+          "end": "22:00",
+          "source_url": "https://www.amazing-pingtung.com/ptcm"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "17:30",
+          "end": "22:00",
+          "source_url": "https://www.amazing-pingtung.com/ptcm"
+        }
+      ]
+    },
+    {
       "title": "玩繪本：砰！",
       "city": "台南",
       "location": "歸仁區｜歸仁文化中心兒童故事屋",
+      "category": "體驗",
       "date": "2026-12-27",
       "date_label": "12/27 10:00",
       "summary": "歸仁文化中心的週日繪本活動，故事從小刺蝟弄破朋友的氣球開始。",
@@ -77,5 +131,5 @@
       ]
     }
   ],
-  "card_sha256": "91fcbfe1ab9948cd1d8912cf389fca7d08072d993401fb1b0294e3074267d4e0"
+  "card_sha256": "a9a4c75fb5c8dca3ab47f0416d089dfd6c17ea8b06d747aac3e8027790b6d00c"
 }
