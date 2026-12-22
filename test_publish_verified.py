@@ -50,6 +50,16 @@ class PublishTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     approved(data, SAT)
 
+    def test_known_date_does_not_require_announced_time(self):
+        row = self.data["events"][0]
+        row["category"] = "市集"
+        slot = row["sessions"][0]
+        slot.update(start=None, end=None)
+        event = next(x for x in approved(self.data, SAT)["events"] if x["title"] == row["title"])
+        self.assertEqual(event["category"], "市集")
+        self.assertIn("時間未公告", event["date_label"])
+        self.assertIsNone(event["sessions"][0]["start"])
+
     def test_normalized_duplicate(self):
         row = deepcopy(self.data["events"][0])
         row["title"] += "！"

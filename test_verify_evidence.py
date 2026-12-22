@@ -1,7 +1,7 @@
 from copy import deepcopy
 from datetime import date, timedelta
 import unittest
-from auto_verify import validate_evidence, source_blocks, supports_date, supports_time, verification_session, validate_candidate, keep_unreachable_sessions
+from auto_verify import validate_evidence, source_blocks, supports_date, supports_time, verification_session, validate_candidate, keep_unreachable_sessions, merge_verified, recheck_candidates
 from publish_verified import source_link
 from sources import candidate_excerpt
 
@@ -85,3 +85,41 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn("週六親子場", excerpt)
         self.assertIn("週日親子場", excerpt)
         self.assertNotIn("舊活動", excerpt)
+
+
+class WeekendRecoveryTests(unittest.TestCase):
+    def test_recurring_announcement_and_closure_exceptions(self):
+        sat, sun = date(2026, 12, 26), date(2026, 12, 27)
+        self.assertTrue(supports_date("115/11/6-116/1/3，每日17:30–22:00", sun))
+        self.assertTrue(supports_date("2026/12/1-12/30，每日開放，週一休館", sun))
+        self.assertTrue(supports_date("2026/12/1-12/30，每日開放，週日休館", sat))
+        self.assertFalse(supports_date("2026/12/1-12/30，每日開放，週日休館", sun))
+        self.assertFalse(supports_date("2026/12/1-12/30，每日開放，115/12/27休園", sun))
+        self.assertFalse(supports_date("報名期間：2026/12/1-12/30，每日受理", sun))
+        self.assertFalse(supports_date("展期2026/12/1-12/30，詳情另案公告", sun))
+
+    def test_human_review_protects_slots_and_admits_new_events(self):
+        old = sample()["row"]
+        old["sessions"][0].update(source_url="https://example.org/program")
+        changed = deepcopy(old)
+        changed["sessions"][0]["start"] = "11:00"
+        changed["sessions"].append({"date": "2026-12-20", "start": "11:00",
+                                    "source_url": "https://example.org/program"})
+        added = deepcopy(old)
+        added["title"] = "另場體驗"
+        events = merge_verified([changed, added], {"events": [old], "verification_mode": "reviewed"}, set())
+        self.assertEqual(len(events), 2)
+        self.assertEqual([slot["start"] for slot in events[0]["sessions"]], ["10:00", "11:00"])
+        self.assertTrue(events[0]["sessions"][0]["reviewed"])
+        self.assertNotIn("reviewed", events[0]["sessions"][1])
+
+    def test_recheck_uses_previous_rejections_without_duplicate_requests(self):
+        fresh = [{"source_url": "https://example.org/a", "title": "手作"}]
+        prior = [
+            {"url": "https://example.org/a", "title": "手作", "status": "rejected"},
+            {"url": "https://example.org/b", "title": "繪本", "status": "rejected"},
+            {"url": "https://example.org/c", "title": "已收活動", "status": "evidence_checked"},
+        ]
+        items, count, added = recheck_candidates(fresh, prior)
+        self.assertEqual((count, added), (2, 1))
+        self.assertEqual([item["title"] for item in items], ["手作", "繪本"])

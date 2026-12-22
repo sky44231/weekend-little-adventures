@@ -53,7 +53,7 @@ jobs:
           saturday=$(python -c 'from publish_verified import run_date, weekend; print(weekend(run_date()))')
           path="research/verified-weekends/$saturday.json"
           if git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null \
-            && git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$path" | grep -Fxq "$path" \
+            && test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")" = "$path" \
             && test -f "$path" \
             && jq -e '.verification_mode == "reviewed"' "$path" > /dev/null; then
             echo "value=true" >> "$GITHUB_OUTPUT"
@@ -85,6 +85,7 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -109,6 +110,25 @@ jobs:
           name: source-audit
           path: source-audit.json
           if-no-files-found: warn
+      - name: 檢查當週是否有待重核的前次候選
+        id: recheck
+        run: |
+          saturday=$(python -c 'from publish_verified import run_date, weekend; print(weekend(run_date()))')
+          path="research/verified-weekends/$saturday.json"
+          if test -f "$path"; then
+            value=$(jq -r '.recheck_run_id // empty' "$path")
+            if [[ "$value" =~ ^[0-9]+$ ]]; then
+              echo "run_id=$value" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: 讀取前次原文核驗紀錄
+        if: steps.recheck.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-audit
+          path: historical-audit
+          run-id: ${{ steps.recheck.outputs.run_id }}
+          github-token: ${{ github.token }}
       - name: 自動原文核驗
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
