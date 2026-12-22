@@ -119,9 +119,10 @@
   ],
   "verification_mode": "reviewed",
   "reviewed_at": "2026-12-22T09:16:34+08:00",
-  "recheck_run_id": 50843098559,
+  "recheck_run_id": 50943484943,
   "superseded_sources": [
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7e&method=doFindActivityById",
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById"
-  ]
+  ],
+  "recheck_only": true
 }
