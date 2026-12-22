@@ -117,24 +117,145 @@
       ]
     },
     {
-      "title": "日王市集",
-      "city": "屏東",
-      "district": "東港鎮",
-      "venue": "東港鎮",
-      "summary": "日王市集將於12月26日舉行，時間為11:00至18:00，是適合家庭參加的市集活動。",
-      "category": "市集",
+      "title": "台南聖誕燈節：新營文化中心暨綠川廊帶",
+      "city": "台南",
+      "district": "新營區",
+      "venue": "新營文化中心暨綠川廊帶",
+      "category": "節慶",
+      "summary": "沿著新營文化中心與綠川廊帶看聖誕樹和節慶燈飾。",
       "sessions": [
         {
           "date": "2026-12-26",
-          "start": "11:00",
-          "end": "18:00",
-          "source_url": "https://happenhere.tw/pingtung/markets/"
+          "start": "17:30",
+          "end": "22:30",
+          "source_url": "https://www.twtainan.net/zh-tw/event/activitydetail/7632/",
+          "reviewed": true
+        },
+        {
+          "date": "2026-12-27",
+          "start": "17:30",
+          "end": "22:30",
+          "source_url": "https://www.twtainan.net/zh-tw/event/activitydetail/7632/",
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "title": "2027龍崎光節：空山祭《山息共鳴》",
+      "city": "台南",
+      "district": "龍崎區",
+      "venue": "虎形山公園",
+      "category": "展覽",
+      "summary": "在虎形山公園看夜間光影藝術展。需購票，最後入場時間為21:00。",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "18:00",
+          "end": "22:00",
+          "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852247&sms=9748",
+          "reviewed": true
+        },
+        {
+          "date": "2026-12-27",
+          "start": "18:00",
+          "end": "22:00",
+          "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852247&sms=9748",
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "title": "2026森之市：森誕小村",
+      "city": "台南",
+      "district": "南區",
+      "venue": "水交社文化園區戶外園區",
+      "category": "市集",
+      "summary": "水交社文化園區戶外聖誕市集，可逛繪本、手作與文創攤位。",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "14:00",
+          "end": "20:00",
+          "source_url": "https://www.tncvs.tn.edu.tw/sub/latestevent/index-1.asp?Parser=22,5,130,30,,,24600",
+          "reviewed": true
+        },
+        {
+          "date": "2026-12-27",
+          "start": "14:00",
+          "end": "20:00",
+          "source_url": "https://www.tncvs.tn.edu.tw/sub/latestevent/index-1.asp?Parser=22,5,130,30,,,24600",
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "title": "走馬瀨農場聖誕踩街派對：艾維思魔術秀",
+      "city": "台南",
+      "district": "大內區",
+      "venue": "走馬瀨農場",
+      "category": "表演",
+      "summary": "走馬瀨農場聖誕踩街派對週六安排魔術表演。",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "13:30",
+          "end": null,
+          "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852595",
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "title": "2026高流聖誕趴：聖誕市集",
+      "city": "高雄",
+      "district": "鹽埕區",
+      "venue": "高雄流行音樂中心珊瑚礁群、鯨魚堤岸",
+      "category": "市集",
+      "summary": "在港邊逛聖誕市集，聽音樂演出。官方公告演出預計至20:30。",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "16:00",
+          "end": "21:00",
+          "source_url": "https://khh.travel/zh-tw/event/calendardetail/8188/",
+          "reviewed": true
+        },
+        {
+          "date": "2026-12-27",
+          "start": "16:00",
+          "end": "21:00",
+          "source_url": "https://khh.travel/zh-tw/event/calendardetail/8188/",
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "title": "屏青學堂《屏凡不凡》專題實作成果展",
+      "city": "屏東",
+      "district": "屏東市",
+      "venue": "屏東縣青少年中心二館",
+      "category": "展覽",
+      "summary": "走進聚展空間與讀享空間，參觀多媒體設計與餐飲管理科學生的專題作品。",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.amazing-pingtung.com/ptcm#:~:text=%E5%B1%8F%E5%87%A1%E4%B8%8D%E5%87%A1",
+          "reviewed": true
+        },
+        {
+          "date": "2026-12-27",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.amazing-pingtung.com/ptcm#:~:text=%E5%B1%8F%E5%87%A1%E4%B8%8D%E5%87%A1",
+          "reviewed": true
         }
       ]
     }
   ],
-  "verification_mode": "automatic",
-  "reviewed_at": "2026-12-22T09:16:34+08:00",
+  "verification_mode": "reviewed",
+  "reviewed_at": "2026-12-22T02:02:44Z",
   "superseded_sources": [
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7e&method=doFindActivityById",
     "https://cloud.culture.tw/frontsite/opendata/activityOpenDataJsonAction.do?id=69c1724e26b3242a48a9dd7f&method=doFindActivityById"
