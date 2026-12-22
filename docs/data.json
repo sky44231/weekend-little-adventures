@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T00:39:22+08:00",
+  "generated_at": "2026-12-22T08:51:58+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -57,7 +57,25 @@
           "source_url": "https://khcc.kcg.gov.tw/rwd_home02.aspx?AP=%24M501_DATE-115%2F12%2F26%5E%24M501_START-1900%5E%24M501_END-2040&DATA=40221&EXEC=D&ID=%24M501&IDK=2"
         }
       ]
+    },
+    {
+      "title": "玩繪本：砰！",
+      "city": "台南",
+      "location": "歸仁區｜歸仁文化中心兒童故事屋",
+      "date": "2026-12-27",
+      "date_label": "12/27 10:00",
+      "summary": "歸仁文化中心的週日繪本活動，故事從小刺蝟弄破朋友的氣球開始。",
+      "highlights": [],
+      "source_url": "https://gueirencultural.tainan.gov.tw/calendar/rmXjBcBBKfkx",
+      "sessions": [
+        {
+          "date": "2026-12-27",
+          "start": "10:00",
+          "end": null,
+          "source_url": "https://gueirencultural.tainan.gov.tw/calendar/rmXjBcBBKfkx"
+        }
+      ]
     }
   ],
-  "card_sha256": "9bfb5e9cf48730995b0ee631bb08ebda78a5c94c0a8e39b995e3fcc539d9ed79"
+  "card_sha256": "91fcbfe1ab9948cd1d8912cf389fca7d08072d993401fb1b0294e3074267d4e0"
 }
