@@ -20,6 +20,7 @@ DISTRICTS = {
     "屏東": "屏東 潮州 東港 恆春 萬丹 長治 麟洛 九如 里港 鹽埔 高樹 萬巒 內埔 竹田 新埤 枋寮 新園 崁頂 林邊 南州 佳冬 琉球 車城 滿州 枋山 霧臺 三地門 瑪家 泰武 來義 春日 獅子 牡丹".split(),
 }
 CITY = ("台南", "高雄", "屏東")
+CATEGORIES = ("遊行", "農作", "展覽", "表演", "手作", "體驗", "節慶", "市集", "其他")
 OUTSIDE = re.compile(r"新竹[縣市]|苗栗縣|彰化縣|南投縣|雲林縣|嘉義[縣市]|台中市|台東縣|台北市|新北市|桃園市|基隆市|宜蘭縣|花蓮縣|澎湖縣|金門縣|連江縣")
 
 
@@ -84,15 +85,21 @@ def approved(raw, saturday):
         sessions, slot_keys = [], set()
         for slot in row["sessions"]:
             day = date.fromisoformat(slot["date"])
-            start = clock(slot["start"])
-            end = clock(slot["end"]) if "end" in slot else None
-            if day not in {saturday, sunday} or (end is not None and end <= start) or (day, start) in slot_keys:
+            start = clock(slot["start"]) if slot.get("start") is not None else None
+            end = clock(slot["end"]) if slot.get("end") is not None else None
+            if day not in {saturday, sunday} or (end is not None and (start is None or end <= start)) or (day, start) in slot_keys:
                 raise ValueError(f"場次重複、時間倒置或不屬指定週末：{title}")
             slot_keys.add((day, start))
-            sessions.append({"date": str(day), "start": slot["start"], "end": slot.get("end"), "source_url": source_link(slot["source_url"])})
-        sessions.sort(key=lambda s: (s["date"], s["start"]))
-        labels = [f'{s["date"][5:].replace("-", "/")} {s["start"]}' + (f'–{s["end"]}' if s["end"] else "") for s in sessions]
-        events.append({"title": title, "city": city, "location": f"{district}｜{venue}",
+            sessions.append({"date": str(day), "start": slot.get("start"), "end": slot.get("end"), "source_url": source_link(slot["source_url"])})
+        sessions.sort(key=lambda s: (s["date"], s["start"] or "99:99"))
+        labels = [
+            f'{slot["date"][5:].replace("-", "/")} {slot["start"] or "時間未公告"}'
+            + (f'–{slot["end"]}' if slot["end"] else "") for slot in sessions
+        ]
+        category = row.get("category", "其他")
+        if category not in CATEGORIES:
+            raise ValueError(f"活動類型無效：{title}")
+        events.append({"title": title, "city": city, "location": f"{district}｜{venue}", "category": category,
                        "date": sessions[0]["date"], "date_label": "；".join(labels),
                        "summary": required_text(row["summary"], 180), "highlights": [],
                        "source_url": sessions[0]["source_url"], "sessions": sessions})

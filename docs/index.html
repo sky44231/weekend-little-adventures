@@ -84,6 +84,7 @@ function matchingSlots(event) {
   return event.sessions.filter(slot => {
     if (date && slot.date !== date) return false;
     if (!band) return true;
+    if (!slot.start) return false;
     const start = minute(slot.start);
     return start < band[1] && (slot.end ? minute(slot.end) > band[0] : start >= band[0]);
   });
@@ -92,8 +93,8 @@ function matchingSlots(event) {
 function makeCard(event, slots) {
   const card = node("article", "", "card");
   const facts = node("div", "", "facts");
-  const dates = slots.map(slot => slot.date.slice(5).replace("-", "/") + " " + slot.start +
-    (slot.end ? "–" + slot.end : " 起"));
+  const dates = slots.map(slot => slot.date.slice(5).replace("-", "/") + " " +
+    (slot.start ? slot.start + (slot.end ? "–" + slot.end : " 起") : "時間未公告"));
   for (const [label, value] of [["日期", dates.join("；")], ["地點", event.location]]) {
     const line = node("p");
     line.append(node("span", label), document.createTextNode(value));
@@ -182,7 +183,8 @@ async function load() {
           event.highlights.every(line => typeof line === "string") && sourceLink(event.source_url) &&
           Array.isArray(event.sessions) && event.sessions.length && event.sessions.every(slot =>
             slot && [data.weekend_start, data.weekend_end].includes(slot.date) &&
-            isClock(slot.start) && (slot.end == null || isClock(slot.end) && slot.end > slot.start) &&
+            (slot.start == null || isClock(slot.start)) &&
+            (slot.end == null || isClock(slot.start) && isClock(slot.end) && slot.end > slot.start) &&
             sourceLink(slot.source_url)))) {
       throw new Error("資料格式錯誤");
     }
