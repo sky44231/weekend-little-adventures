@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:57:19+08:00",
+  "generated_at": "2026-12-22T10:03:31+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -112,21 +112,146 @@
       ]
     },
     {
-      "title": "日王市集",
-      "city": "屏東",
-      "location": "東港鎮｜東港鎮",
-      "category": "市集",
+      "title": "台南聖誕燈節：新營文化中心暨綠川廊帶",
+      "city": "台南",
+      "location": "新營區｜新營文化中心暨綠川廊帶",
+      "category": "節慶",
       "date": "2026-12-26",
-      "date_label": "12/26 11:00–18:00",
-      "summary": "日王市集將於12月26日舉行，時間為11:00至18:00，是適合家庭參加的市集活動。",
+      "date_label": "12/26 17:30–22:30；12/27 17:30–22:30",
+      "summary": "沿著新營文化中心與綠川廊帶看聖誕樹和節慶燈飾。",
       "highlights": [],
-      "source_url": "https://happenhere.tw/pingtung/markets/",
+      "source_url": "https://www.twtainan.net/zh-tw/event/activitydetail/7632/",
       "sessions": [
         {
           "date": "2026-12-26",
-          "start": "11:00",
-          "end": "18:00",
-          "source_url": "https://happenhere.tw/pingtung/markets/"
+          "start": "17:30",
+          "end": "22:30",
+          "source_url": "https://www.twtainan.net/zh-tw/event/activitydetail/7632/"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "17:30",
+          "end": "22:30",
+          "source_url": "https://www.twtainan.net/zh-tw/event/activitydetail/7632/"
+        }
+      ]
+    },
+    {
+      "title": "2027龍崎光節：空山祭《山息共鳴》",
+      "city": "台南",
+      "location": "龍崎區｜虎形山公園",
+      "category": "展覽",
+      "date": "2026-12-26",
+      "date_label": "12/26 18:00–22:00；12/27 18:00–22:00",
+      "summary": "在虎形山公園看夜間光影藝術展。需購票，最後入場時間為21:00。",
+      "highlights": [],
+      "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852247&sms=9748",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "18:00",
+          "end": "22:00",
+          "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852247&sms=9748"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "18:00",
+          "end": "22:00",
+          "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852247&sms=9748"
+        }
+      ]
+    },
+    {
+      "title": "2026森之市：森誕小村",
+      "city": "台南",
+      "location": "南區｜水交社文化園區戶外園區",
+      "category": "市集",
+      "date": "2026-12-26",
+      "date_label": "12/26 14:00–20:00；12/27 14:00–20:00",
+      "summary": "水交社文化園區戶外聖誕市集，可逛繪本、手作與文創攤位。",
+      "highlights": [],
+      "source_url": "https://www.tncvs.tn.edu.tw/sub/latestevent/index-1.asp?Parser=22,5,130,30,,,24600",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "14:00",
+          "end": "20:00",
+          "source_url": "https://www.tncvs.tn.edu.tw/sub/latestevent/index-1.asp?Parser=22,5,130,30,,,24600"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "14:00",
+          "end": "20:00",
+          "source_url": "https://www.tncvs.tn.edu.tw/sub/latestevent/index-1.asp?Parser=22,5,130,30,,,24600"
+        }
+      ]
+    },
+    {
+      "title": "走馬瀨農場聖誕踩街派對：艾維思魔術秀",
+      "city": "台南",
+      "location": "大內區｜走馬瀨農場",
+      "category": "表演",
+      "date": "2026-12-26",
+      "date_label": "12/26 13:30",
+      "summary": "走馬瀨農場聖誕踩街派對週六安排魔術表演。",
+      "highlights": [],
+      "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852595",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "13:30",
+          "end": null,
+          "source_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8852595"
+        }
+      ]
+    },
+    {
+      "title": "2026高流聖誕趴：聖誕市集",
+      "city": "高雄",
+      "location": "鹽埕區｜高雄流行音樂中心珊瑚礁群、鯨魚堤岸",
+      "category": "市集",
+      "date": "2026-12-26",
+      "date_label": "12/26 16:00–21:00；12/27 16:00–21:00",
+      "summary": "在港邊逛聖誕市集，聽音樂演出。官方公告演出預計至20:30。",
+      "highlights": [],
+      "source_url": "https://khh.travel/zh-tw/event/calendardetail/8188/",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "16:00",
+          "end": "21:00",
+          "source_url": "https://khh.travel/zh-tw/event/calendardetail/8188/"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "16:00",
+          "end": "21:00",
+          "source_url": "https://khh.travel/zh-tw/event/calendardetail/8188/"
+        }
+      ]
+    },
+    {
+      "title": "屏青學堂《屏凡不凡》專題實作成果展",
+      "city": "屏東",
+      "location": "屏東市｜屏東縣青少年中心二館",
+      "category": "展覽",
+      "date": "2026-12-26",
+      "date_label": "12/26 12:00–20:00；12/27 12:00–20:00",
+      "summary": "走進聚展空間與讀享空間，參觀多媒體設計與餐飲管理科學生的專題作品。",
+      "highlights": [],
+      "source_url": "https://www.amazing-pingtung.com/ptcm#:~:text=%E5%B1%8F%E5%87%A1%E4%B8%8D%E5%87%A1",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.amazing-pingtung.com/ptcm#:~:text=%E5%B1%8F%E5%87%A1%E4%B8%8D%E5%87%A1"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "12:00",
+          "end": "20:00",
+          "source_url": "https://www.amazing-pingtung.com/ptcm#:~:text=%E5%B1%8F%E5%87%A1%E4%B8%8D%E5%87%A1"
         }
       ]
     },
@@ -150,5 +275,5 @@
       ]
     }
   ],
-  "card_sha256": "53a1bc09dc37d07aa5dd28fcc9bfa5c42cbc28bd6c21f245e1c2ae06f42f36a5"
+  "card_sha256": "98e59811a0fcc4b8a8e8300328d48f987046eea06094fb2af3b3761dda98facb"
 }
