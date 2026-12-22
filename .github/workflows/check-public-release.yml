@@ -1,0 +1,44 @@
+name: 公開版本驗收
+on:
+  push:
+    branches: [verify/public-release-20261226]
+    paths: ['.github/workflows/check-public-release.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 核對公開清單與圖卡
+        run: |
+          python - <<'PY'
+          import collections, hashlib, json, time
+          from urllib.error import URLError
+          from urllib.request import Request, urlopen
+          base = 'https://sky44231.github.io/weekend-little-adventures/'
+          digest = '98e59811a0fcc4b8a8e8300328d48f987046eea06094fb2af3b3761dda98facb'
+          def read(path):
+              with urlopen(Request(base + path, headers={'Cache-Control': 'no-cache'}), timeout=15) as response:
+                  return response.read()
+          for attempt in range(12):
+              try:
+                  release = json.loads(read('data.json?v=' + digest))
+                  assert release['card_sha256'] == digest, 'JSON version not propagated'
+                  image = read('latest_card.png?v=' + digest)
+                  assert hashlib.sha256(image).hexdigest() == digest, 'Public PNG version differs'
+                  assert ('2026-12-26', '2026-12-27') == (release['weekend_start'], release['weekend_end'])
+                  cities = collections.Counter(x['city'] for x in release['events'])
+                  assert cities == {'台南': 6, '高雄': 4, '屏東': 2}, cities
+                  sessions = sum(len(x['sessions']) for x in release['events'])
+                  assert sessions == 19
+                  assert '週末小探險' in read('?v=' + digest).decode()
+                  print(f'Public Pages verified: {len(release["events"])} activities, {sessions} sessions. PNG matches.')
+                  print(dict(cities))
+                  break
+              except (URLError, AssertionError, ValueError) as exc:
+                  if attempt == 11:
+                      raise
+                  print(str(exc))
+                  time.sleep(5)
+          PY
