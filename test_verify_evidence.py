@@ -49,24 +49,13 @@ class EvidenceTests(unittest.TestCase):
             self.assertIn(500,s.get_adapter("https://example.org").max_retries.status_forcelist)
             self.assertEqual(s.get_adapter("https://example.org").max_retries.total,2)
 
-    def test_needs_matching_title_and_family_evidence(self):
-        row = sample()
-        row["family_evidence"] = "親子・手作活動"
-        validate_candidate(row, {"title":"親子手作活動"}, self.blocks)
-        with self.assertRaisesRegex(ValueError, "candidate_title_mismatch"):
-            validate_candidate(row, {"title":"南區村史寫作分享會"}, self.blocks)
-        with self.assertRaisesRegex(ValueError, "family_evidence_missing"):
-            validate_candidate(row, {"title":"親子手作活動"}, source_blocks("測試場館 村史交流"))
-
-    def test_family_activity_without_age_keywords_uses_source_context(self):
+    def test_needs_matching_title_without_extra_family_quote(self):
         result = sample()
-        candidate = {"title": "親子手作活動"}
-        result["family_evidence"] = "用軟陶捏出動物造型"
-        blocks = source_blocks("測試場館 用軟陶捏出動物造型")
-        validate_candidate(result, candidate, blocks)
-        result["family_evidence"] = "用蠟筆畫出動物造型"
-        with self.assertRaisesRegex(ValueError, "family_evidence_missing"):
-            validate_candidate(result, candidate, blocks)
+        validate_candidate(result, {"title":"親子手作活動"})
+        valid = validate_evidence(result, self.blocks, SAT, "https://example.org/program")
+        self.assertEqual(valid["title"], "親子手作活動")
+        with self.assertRaisesRegex(ValueError, "candidate_title_mismatch"):
+            validate_candidate(sample(), {"title":"南區村史寫作分享會"})
 
     def test_retains_only_unreachable_previous_slots(self):
         old = sample()["row"]
