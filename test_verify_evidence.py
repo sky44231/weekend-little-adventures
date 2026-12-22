@@ -58,6 +58,16 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "family_evidence_missing"):
             validate_candidate(row, {"title":"親子手作活動"}, source_blocks("測試場館 村史交流"))
 
+    def test_family_activity_without_age_keywords_uses_source_context(self):
+        result = sample()
+        candidate = {"title": "親子手作活動"}
+        result["family_evidence"] = "用軟陶捏出動物造型"
+        blocks = source_blocks("測試場館 用軟陶捏出動物造型")
+        validate_candidate(result, candidate, blocks)
+        result["family_evidence"] = "用蠟筆畫出動物造型"
+        with self.assertRaisesRegex(ValueError, "family_evidence_missing"):
+            validate_candidate(result, candidate, blocks)
+
     def test_retains_only_unreachable_previous_slots(self):
         old = sample()["row"]
         for slot in old["sessions"]:

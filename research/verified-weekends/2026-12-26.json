@@ -45,8 +45,22 @@
           "end": "20:40"
         }
       ]
+    },
+    {
+      "title": "玩繪本：砰！",
+      "city": "台南",
+      "district": "歸仁區",
+      "venue": "歸仁文化中心兒童故事屋",
+      "summary": "歸仁文化中心的週日繪本活動，故事從小刺蝟弄破朋友的氣球開始。",
+      "sessions": [
+        {
+          "date": "2026-12-27",
+          "start": "10:00",
+          "source_url": "https://gueirencultural.tainan.gov.tw/calendar/rmXjBcBBKfkx"
+        }
+      ]
     }
   ],
   "verification_mode": "reviewed",
-  "reviewed_at": "2026-12-22T00:37:26+08:00"
+  "reviewed_at": "2026-12-22T08:50:29+08:00"
 }
