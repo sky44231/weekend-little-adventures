@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T13:52:10+08:00",
+  "generated_at": "2026-12-23T13:07:00+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -256,6 +256,63 @@
       ]
     },
     {
+      "title": "屏東勝利星村五教會聯合聖誕市集「緣來有愛」",
+      "city": "屏東",
+      "location": "屏東｜屏東原百貨廣場",
+      "category": "市集",
+      "date": "2026-12-26",
+      "date_label": "12/26 14:00–18:00",
+      "summary": "聖誕市集，適合全家出遊。",
+      "highlights": [],
+      "source_url": "https://happenhere.tw/pingtung/markets/",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "14:00",
+          "end": "18:00",
+          "source_url": "https://happenhere.tw/pingtung/markets/"
+        }
+      ]
+    },
+    {
+      "title": "屏東野馬戲市集",
+      "city": "屏東",
+      "location": "屏東｜屏東縣民公園",
+      "category": "市集",
+      "date": "2026-12-26",
+      "date_label": "12/26 時間未公告",
+      "summary": "多樣化的市集活動，親子必訪。",
+      "highlights": [],
+      "source_url": "https://happenhere.tw/pingtung/markets/",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": null,
+          "end": null,
+          "source_url": "https://happenhere.tw/pingtung/markets/"
+        }
+      ]
+    },
+    {
+      "title": "日王市集",
+      "city": "屏東",
+      "location": "東港鎮｜東港鎮",
+      "category": "其他",
+      "date": "2026-12-26",
+      "date_label": "12/26 11:00–18:00",
+      "summary": "多元市集，適合親子家庭。",
+      "highlights": [],
+      "source_url": "https://happenhere.tw/pingtung/markets/",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "11:00",
+          "end": "18:00",
+          "source_url": "https://happenhere.tw/pingtung/markets/"
+        }
+      ]
+    },
+    {
       "title": "玩繪本：砰！",
       "city": "台南",
       "location": "歸仁區｜歸仁文化中心兒童故事屋",
@@ -275,5 +332,5 @@
       ]
     }
   ],
-  "card_sha256": "091c5e0fa2f265a6f514f6bc767b9067c8d8c1379d7cc995a31dcc76afe39036"
+  "card_sha256": "30df1f10271757e0edee37fbbc66c2dd191c5eff4036e2a0bf2443181d5b434f"
 }
