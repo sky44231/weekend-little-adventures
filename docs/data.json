@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T13:07:00+08:00",
+  "generated_at": "2026-12-24T13:13:26+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -256,57 +256,38 @@
       ]
     },
     {
+      "title": "《歲闌歸聽·一聲不留》古琴雅集",
+      "city": "台南",
+      "location": "官田｜烏山頭水庫",
+      "category": "表演",
+      "date": "2026-12-26",
+      "date_label": "12/26 14:30–16:30",
+      "summary": "音樂活動，在聖誕期間感受古琴的優雅氛圍。",
+      "highlights": [],
+      "source_url": "https://www.siraya-nsa.gov.tw/zh-tw/event/news/14566",
+      "sessions": [
+        {
+          "date": "2026-12-26",
+          "start": "14:30",
+          "end": "16:30",
+          "source_url": "https://www.siraya-nsa.gov.tw/zh-tw/event/news/14566"
+        }
+      ]
+    },
+    {
       "title": "屏東勝利星村五教會聯合聖誕市集「緣來有愛」",
       "city": "屏東",
       "location": "屏東｜屏東原百貨廣場",
       "category": "市集",
       "date": "2026-12-26",
       "date_label": "12/26 14:00–18:00",
-      "summary": "聖誕市集，適合全家出遊。",
+      "summary": "參加聖誕市集，享受親子活動與節日氣氛。",
       "highlights": [],
       "source_url": "https://happenhere.tw/pingtung/markets/",
       "sessions": [
         {
           "date": "2026-12-26",
           "start": "14:00",
-          "end": "18:00",
-          "source_url": "https://happenhere.tw/pingtung/markets/"
-        }
-      ]
-    },
-    {
-      "title": "屏東野馬戲市集",
-      "city": "屏東",
-      "location": "屏東｜屏東縣民公園",
-      "category": "市集",
-      "date": "2026-12-26",
-      "date_label": "12/26 時間未公告",
-      "summary": "多樣化的市集活動，親子必訪。",
-      "highlights": [],
-      "source_url": "https://happenhere.tw/pingtung/markets/",
-      "sessions": [
-        {
-          "date": "2026-12-26",
-          "start": null,
-          "end": null,
-          "source_url": "https://happenhere.tw/pingtung/markets/"
-        }
-      ]
-    },
-    {
-      "title": "日王市集",
-      "city": "屏東",
-      "location": "東港鎮｜東港鎮",
-      "category": "其他",
-      "date": "2026-12-26",
-      "date_label": "12/26 11:00–18:00",
-      "summary": "多元市集，適合親子家庭。",
-      "highlights": [],
-      "source_url": "https://happenhere.tw/pingtung/markets/",
-      "sessions": [
-        {
-          "date": "2026-12-26",
-          "start": "11:00",
           "end": "18:00",
           "source_url": "https://happenhere.tw/pingtung/markets/"
         }
@@ -332,5 +313,5 @@
       ]
     }
   ],
-  "card_sha256": "30df1f10271757e0edee37fbbc66c2dd191c5eff4036e2a0bf2443181d5b434f"
+  "card_sha256": "7c08abd186c80f243b56909723082fa6caa17a3860ca0591e7e96682681b7033"
 }
