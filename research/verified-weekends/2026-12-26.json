@@ -252,38 +252,6 @@
           "reviewed": true
         }
       ]
-    },
-    {
-      "title": "《歲闌歸聽·一聲不留》古琴雅集",
-      "city": "台南",
-      "district": "官田",
-      "venue": "烏山頭水庫",
-      "summary": "音樂活動，在聖誕期間感受古琴的優雅氛圍。",
-      "category": "表演",
-      "sessions": [
-        {
-          "date": "2026-12-26",
-          "start": "14:30",
-          "end": "16:30",
-          "source_url": "https://www.siraya-nsa.gov.tw/zh-tw/event/news/14566"
-        }
-      ]
-    },
-    {
-      "title": "屏東勝利星村五教會聯合聖誕市集「緣來有愛」",
-      "city": "屏東",
-      "district": "屏東",
-      "venue": "屏東原百貨廣場",
-      "summary": "參加聖誕市集，享受親子活動與節日氣氛。",
-      "category": "市集",
-      "sessions": [
-        {
-          "date": "2026-12-26",
-          "start": "14:00",
-          "end": "18:00",
-          "source_url": "https://happenhere.tw/pingtung/markets/"
-        }
-      ]
     }
   ],
   "verification_mode": "automatic",
