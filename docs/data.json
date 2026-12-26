@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T12:58:11+08:00",
+  "generated_at": "2026-12-26T12:56:59+08:00",
   "weekend_start": "2026-12-26",
   "weekend_end": "2026-12-27",
   "events": [
@@ -275,5 +275,5 @@
       ]
     }
   ],
-  "card_sha256": "5db1d37274af99b5a49eacb74ae239796d45bc6b2848e2265661ac7249dd25fb"
+  "card_sha256": "311bb41a958c0b8ae6345d9d5d46257821393819943e34f195c04e8ced83a5d4"
 }
